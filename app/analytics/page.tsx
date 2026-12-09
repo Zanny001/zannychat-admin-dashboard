@@ -88,7 +88,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       </section>
       <section className="people-results"><div className="people-results-head"><div><span className="section-kicker">DAILY ACTIVITY</span><h2>Engagement trend</h2><p>Daily new accounts, messages, calls and LIVE starts.</p></div><span className="section-meta">{activity.length} DAILY BUCKETS</span></div>
         <div className="analytics-chart-legend"><span><i className="users"/>New accounts</span><span><i className="messages"/>Messages</span><span><i className="calls"/>Calls</span><span><i className="live"/>LIVE starts</span></div>
-        <div className="analytics-chart">{activity.map(day=> <div className="analytics-day" key={day.day}><div className="analytics-bars" aria-label={day.day + " activity"}>
+        <div className={days===30?"analytics-chart analytics-chart-30":"analytics-chart"}>{activity.map(day=> <div className="analytics-day" key={day.day}><div className="analytics-bars" aria-label={day.day + " activity"}>
           <span className="analytics-bar users" style={{height:day.new_users>0?Math.max(3,day.new_users/maxActivity*100)+"%":"0%"}} title={"New accounts: "+day.new_users}/>
           <span className="analytics-bar messages" style={{height:day.messages_sent>0?Math.max(3,day.messages_sent/maxActivity*100)+"%":"0%"}} title={"Messages: "+day.messages_sent}/>
           <span className="analytics-bar calls" style={{height:day.calls_started>0?Math.max(3,day.calls_started/maxActivity*100)+"%":"0%"}} title={"Calls: "+day.calls_started}/>
