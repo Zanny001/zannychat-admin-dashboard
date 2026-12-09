@@ -21,3 +21,5 @@
 @media(max-width:700px){.auth-card{padding:24px}.staff-email{display:none}.share-grid{grid-template-columns:1fr}.share-card{display:flex;align-items:center;justify-content:space-between;gap:8px}.share-card strong{font-size:27px}.tier-picker{grid-template-columns:1fr}.tier-option{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:8px 12px}.tier-option strong{font-size:16px}.tier-option span{margin:0}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .signout-wrap{display:inline-flex;align-items:center;gap:7px}.signout-wrap .form-error{max-width:180px}
+
+.health-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.status-unknown{background:rgba(148,163,184,.12);color:var(--muted,#aab4c8)}.status-danger{background:rgba(239,68,68,.12);color:#ff8f8f}.health-grid .module-bottom{margin-top:22px}
