@@ -112,3 +112,26 @@ Visual direction: Crown Aurora — deep ink/navy foundations, restrained violet-
 - Connected backend admin routes currently include admin auth, LIVE reward policy, LIVE Spark catalogue, LIVE economy reconciliation and payout review. Payout review remains separately permissioned.
 - Existing general routes for safety reports, account deletion, calls, channels and discovery are user-facing APIs, not a complete staff-admin API.
 - Therefore user management, moderation case management, support, broad analytics, content operations, staff RBAC and full observability require designed backend contracts and tests before corresponding UI controls can be called operational.
+
+## Live milestone tracker — 2026-12-09
+
+This is the canonical continuation point. Continue from the first incomplete item; do not restart the architecture or treat a phase list as completion.
+
+| Workstream | State | Evidence |
+|---|---|---|
+| Platform command-centre architecture | Complete | Admin PR #8 merged as `189cd0be76d971a8413ca6dab82cfa0aa3a583d3` |
+| Crown Aurora shell and responsive overview | Complete | Admin PR #9 merged as `d23ca2c0f53aea58807494cd5556bd2c6d8dfe3d`; Vercel production deployment READY |
+| Backend platform-admin access and aggregate overview | Merged; production rollout in progress | Backend PR #279 merged as `93867d6e03ca9af75948135dfc958dc4a99d5273`; `PLATFORM_ADMIN_USER_IDS` saved in Render; env-pickup deploy `dep-dccn8r0ae00c73a9naq0` |
+| Dashboard platform-access integration and real overview totals | CI passed; awaiting backend rollout before merge | Admin PR #10; preview deployment READY; do not merge until backend deploy is live |
+| Trust & Safety case lifecycle | Not started | Existing `reports` table is intake-only; it has no staff case workflow |
+| People and creator operations | Not started | Need scoped read model and explicit action APIs |
+| LIVE operations expansion | Not started | Existing economy controls remain; full room operations require dedicated staff APIs |
+| Finance, support, staff governance and audit explorer | Not started | Requires separate scopes, audit model and maker-checker controls |
+
+### Exact continuation point
+
+1. Finish and verify Render deployment `dep-dccn8r0ae00c73a9naq0`, which must pick up `PLATFORM_ADMIN_USER_IDS`.
+2. Merge Admin PR #10 only after backend production is live; verify dashboard production deploy and platform access.
+3. Continue implementing the staff Trust & Safety case lifecycle with immutable report intake, restricted internal notes, scoped review actions and append-only audit. Do not expose the current user-facing report table as an admin queue.
+4. Continue People/Creators and LIVE operations using the same backend-enforced permission and audit pattern.
+5. Keep this tracker updated with merged commit IDs, CI results and deployment IDs after each meaningful completion.

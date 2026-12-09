@@ -4,11 +4,19 @@ import { getAdminContext } from "@/lib/auth/admin";
 import { AdminShell } from "@/components/AdminShell";
 
 type Probe = { status?: string; supabaseReachable?: boolean; time?: string; diagnostic?: string };
+type Overview = { observedAt?: string; metrics?: { registeredUsers?: { value: number | null; available: boolean; label: string }; reportsReceived?: { value: number | null; available: boolean; label: string } } };
 async function probe(url: string): Promise<Probe | null> {
   try {
     const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(8000) });
     if (!response.ok) return null;
     return await response.json() as Probe;
+  } catch { return null; }
+}
+async function overview(url: string, token: string): Promise<Overview | null> {
+  try {
+    const response = await fetch(url + "/admin/platform/overview", { headers: { Authorization: "Bearer " + token }, cache: "no-store", signal: AbortSignal.timeout(8000) });
+    if (!response.ok) return null;
+    return await response.json() as Overview;
   } catch { return null; }
 }
 function State({ ok, label }: { ok: boolean | null; label: string }) {
@@ -34,7 +42,11 @@ export default async function Home() {
     if (context.kind === "setup") redirect("/setup-required");
     return <main className="auth-page"><section className="auth-card"><span className="brand-mark">♛</span><span className="eyebrow">SERVICE UNAVAILABLE</span><h1>Secure access<br /><em>is paused.</em></h1><p className="hero-copy">{context.message}</p><Link className="primary-button link-button" href="/sign-in">Try again</Link></section></main>;
   }
-  const [live, ready] = await Promise.all([probe(context.backendUrl + "/health/live"), probe(context.backendUrl + "/health/ready")]);
+  const [live, ready, platformOverview] = await Promise.all([
+    probe(context.backendUrl + "/health/live"),
+    probe(context.backendUrl + "/health/ready"),
+    overview(context.backendUrl, context.accessToken),
+  ]);
   const backendOk = live?.status === "ok";
   const databaseOk = ready?.supabaseReachable === true;
   const checkedAt = ready?.time || live?.time;
@@ -49,6 +61,13 @@ export default async function Home() {
       <div className="status-strip-item"><span>Database readiness</span><State ok={ready ? databaseOk : null} label={ready ? databaseOk ? "REACHABLE" : "NOT READY" : "UNAVAILABLE"} /></div>
       <div className="status-strip-item"><span>Admin session</span><State ok={true} label="VERIFIED" /></div>
     </section>
+    <div className="section-heading command-section-heading"><div><span className="section-kicker">PLATFORM SNAPSHOT</span><h2>Verified platform totals</h2></div><span className="section-meta">{platformOverview?.observedAt ? "OBSERVED · " + new Date(platformOverview.observedAt).toLocaleTimeString("en-NG") : "DATA SOURCE UNAVAILABLE"}</span></div>
+    <div className="metric-grid command-metrics">
+      {(["registeredUsers", "reportsReceived"] as const).map(key => {
+        const metric = platformOverview?.metrics?.[key];
+        return <article className="metric command-metric" key={key}><span>{metric?.label || (key === "registeredUsers" ? "Registered users" : "Reports received")}</span><strong>{metric?.available && typeof metric.value === "number" ? metric.value.toLocaleString("en-NG") : "Unavailable"}</strong><small>{metric?.available ? "Exact database aggregate" : "No verified value returned"}</small></article>;
+      })}
+    </div>
     <div className="section-heading command-section-heading"><div><span className="section-kicker">OPERATIONAL WORKSPACE</span><h2>Connected systems</h2></div><span className="section-meta">LIVE BACKEND DATA · NO MOCK METRICS</span></div>
     <div className="command-module-grid">{modules.map((item,index)=><Link className="command-module-card" href={item.href} key={item.href}><div className="command-module-top"><span className="command-module-icon">{item.icon}</span><span className="module-index">0{index+1} / 02</span></div><div><span className="module-live-label"><i />{item.state}</span><h3>{item.title}</h3><p>{item.desc}</p></div><span className="command-module-open">OPEN MODULE <b>↗</b></span></Link>)}</div>
     <div className="section-heading command-section-heading"><div><span className="section-kicker">PLATFORM-WIDE COVERAGE</span><h2>Operations domains</h2></div><span className="section-meta">CAPABILITY BUILDOUT</span></div>

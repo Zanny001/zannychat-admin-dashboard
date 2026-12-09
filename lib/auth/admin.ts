@@ -16,11 +16,11 @@ export async function getAdminContext(): Promise<AdminContext> {
     if (sessionResponse.status === 401) return { ok: false, kind: "unauthenticated", message: "Your administrator session expired or was disabled. Sign in again." };
     if (!sessionResponse.ok) return { ok: false, kind: "unavailable", message: "The administrator authentication service is temporarily unavailable." };
     const session = await sessionResponse.json();
-    const accessResponse = await fetch(backendUrl + "/live/admin/reward-policy/access", { headers, cache: "no-store", signal: AbortSignal.timeout(10000) });
+    const accessResponse = await fetch(backendUrl + "/admin/platform/access", { headers, cache: "no-store", signal: AbortSignal.timeout(10000) });
     if (accessResponse.status === 401) return { ok: false, kind: "unauthenticated", message: "Your administrator session is no longer valid. Sign in again." };
-    if (!accessResponse.ok) return { ok: false, kind: "unavailable", message: "The ZannyChat authorization service is temporarily unavailable." };
+    if (!accessResponse.ok) return { ok: false, kind: "unavailable", message: "The platform administrator authorization service is temporarily unavailable." };
     const access = await accessResponse.json();
-    if (access?.isAdmin !== true) return { ok: false, kind: "forbidden", message: "This administrator identity is not authorized for LIVE economy operations." };
+    if (access?.isAdmin !== true) return { ok: false, kind: "forbidden", message: "This administrator identity is not authorized for platform operations." };
     return { ok: true, user: { email: session?.admin?.email || "Authorized administrator", role: "admin" }, accessToken, backendUrl };
   } catch { return { ok: false, kind: "unavailable", message: "The ZannyChat backend could not be reached. No operational data or actions are available." }; }
 }
