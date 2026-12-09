@@ -128,3 +128,15 @@ test("creator operations directory uses the audited creator endpoint without exp
   assert.doesNotMatch(page, /net_minor|gross_minor|bank_account|account_number|provider_transfer_code/);
   assert.match(shell, /href: "\/creators"/);
 });
+
+test("LIVE operations directory uses the scoped backend room inventory and excludes media credentials", () => {
+  const page = read("../app/live-operations/page.tsx");
+  const shell = read("../components/AdminShell.tsx");
+  assert.match(page, /\/admin\/platform\/live\/rooms/);
+  assert.match(page, /active_participants/);
+  assert.match(page, /report_count/);
+  assert.match(page, /experience_mode/);
+  assert.match(page, /room_name|media tokens/);
+  assert.match(shell, /href: "\/live-operations"/);
+  assert.doesNotMatch(page, /livekit_token|room_name\s*:/i);
+});
