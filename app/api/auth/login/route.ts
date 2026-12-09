@@ -5,7 +5,7 @@ import { isSameOriginMutation } from "@/lib/backend/proxy";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   if (!isSameOriginMutation(request)) return NextResponse.json({ error: "Cross-origin sign-in rejected." }, { status: 403 });
-  const backendUrl = process.env.ZANNYCHAT_BACKEND_URL?.replace(/\\/+$/, "");
+  const backendUrl = process.env.ZANNYCHAT_BACKEND_URL?.replace(/\/+$/, "");
   if (!backendUrl) return NextResponse.json({ error: "Administrator authentication is not configured." }, { status: 503 });
   const body = await request.json().catch(() => null);
   if (!body || typeof body.email !== "string" || typeof body.password !== "string") {
