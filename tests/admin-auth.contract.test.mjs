@@ -92,7 +92,7 @@ test("Trust and Safety console uses authenticated backend proxies for report and
   assert.match(consoleSource, /severities\.map/);
   assert.match(consoleSource, /categories\.map/);
   assert.match(consoleSource, /Internal case note/);
-  assert.match(consoleSource, /Save status/);
+  assert.match(consoleSource, /Save case changes/);
   assert.match(proxy, /"GET" \| "POST" \| "PATCH"/);
   assert.match(caseRoute, /isSameOriginMutation/);
   assert.match(caseRoute, /proxyAdminRequest/);
