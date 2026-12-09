@@ -352,3 +352,9 @@ test("LIVE moderation reports push acceptance without claiming push delivery", (
   assert.match(manager, /no registered push device/);
   assert.match(manager, /push delivery was not confirmed/);
 });
+
+test("LIVE participant controls are disabled for ended rooms", () => {
+  const manager = read("../components/LiveParticipantManager.tsx");
+  assert.match(manager, /roomStatus==="live"/);
+  assert.match(manager, /This room has ended\. Participant actions are disabled/);
+});
