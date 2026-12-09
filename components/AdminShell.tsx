@@ -3,7 +3,7 @@ import { SignOutButton } from "@/components/SignOutButton";
 
 const groups = [
   { label: "COMMAND", items: [{ href: "/", icon: "⌂", label: "Overview" }] },
-  { label: "PEOPLE", items: [{ href: "/people", icon: "♙", label: "People & creators" }] },
+  { label: "PEOPLE", items: [{ href: "/people", icon: "♙", label: "People directory" }, { href: "/creators", icon: "✧", label: "Creator operations" }] },
   { label: "TRUST & SAFETY", items: [{ href: "/safety", icon: "◇", label: "Safety operations" }] },
   { label: "PLATFORM", items: [{ href: "/platform-health", icon: "◉", label: "Platform health" }] },
   { label: "LIVE & REVENUE", items: [{ href: "/live-economy", icon: "◈", label: "LIVE economy" }] },

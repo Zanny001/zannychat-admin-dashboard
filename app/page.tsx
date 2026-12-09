@@ -23,16 +23,20 @@ function State({ ok, label }: { ok: boolean | null; label: string }) {
   return <span className={ok === true ? "state-pill state-good" : ok === false ? "state-pill state-bad" : "state-pill state-unknown"}><i />{label}</span>;
 }
 const modules = [
+  { icon: "♙", title: "People directory", desc: "Search platform accounts with bounded profile fields and pagination.", href: "/people", state: "CONNECTED", tone: "good" },
+  { icon: "✧", title: "Creator operations", desc: "Creator identity, LIVE activity, stream history and assigned tier.", href: "/creators", state: "CONNECTED", tone: "good" },
+  { icon: "◇", title: "Trust & Safety", desc: "Report intake, tracked investigations, reasons and private case notes.", href: "/safety", state: "CONNECTED", tone: "good" },
   { icon: "◈", title: "LIVE economy", desc: "Creator share policy, tiers, ledger integrity and reconciliation.", href: "/live-economy", state: "CONNECTED", tone: "good" },
   { icon: "◉", title: "Platform health", desc: "Backend liveness and database-backed readiness diagnostics.", href: "/platform-health", state: "CONNECTED", tone: "good" },
+  { icon: "⌁", title: "Audit trail", desc: "Append-only administrator access and operational read history.", href: "/audit", state: "CONNECTED", tone: "good" },
 ];
 const roadmap = [
-  ["♙", "People & creators", "User lookup, account status, creator eligibility and history."],
-  ["◇", "Trust & Safety", "Report queues, investigations, moderation decisions and appeals."],
+  ["◈", "LIVE room operations", "Room oversight, creator/guest controls, reports and room-level moderation."],
   ["▣", "Content & channels", "Channel oversight, discovery placements and content reports."],
   ["◌", "Calls & realtime", "Call quality, media infrastructure and connection diagnostics."],
   ["▤", "Support centre", "Case assignment, user context and resolution timelines."],
-  ["⌁", "Staff & audit", "Role governance, access reviews and append-only action history."],
+  ["♧", "Staff access governance", "Scoped roles, access reviews, MFA and permission lifecycle."],
+  ["⌗", "Advanced platform intelligence", "Trends, operational alerts, reliability and business analytics."],
 ];
 export default async function Home() {
   const context = await getAdminContext();
@@ -71,7 +75,7 @@ export default async function Home() {
     <div className="section-heading command-section-heading"><div><span className="section-kicker">OPERATIONAL WORKSPACE</span><h2>Connected systems</h2></div><span className="section-meta">LIVE BACKEND DATA · NO MOCK METRICS</span></div>
     <div className="command-module-grid">{modules.map((item,index)=><Link className="command-module-card" href={item.href} key={item.href}><div className="command-module-top"><span className="command-module-icon">{item.icon}</span><span className="module-index">0{index+1} / 02</span></div><div><span className="module-live-label"><i />{item.state}</span><h3>{item.title}</h3><p>{item.desc}</p></div><span className="command-module-open">OPEN MODULE <b>↗</b></span></Link>)}</div>
     <div className="section-heading command-section-heading"><div><span className="section-kicker">PLATFORM-WIDE COVERAGE</span><h2>Operations domains</h2></div><span className="section-meta">CAPABILITY BUILDOUT</span></div>
-    <div className="roadmap-grid">{roadmap.map(([icon,title,desc],index)=><article className="roadmap-card" key={title}><div className="roadmap-card-top"><span className="roadmap-icon">{icon}</span><span className="roadmap-number">{String(index+3).padStart(2,"0")}</span></div><h3>{title}</h3><p>{desc}</p><span className="roadmap-status">NOT YET CONNECTED <i /></span></article>)}</div>
+    <div className="roadmap-grid">{roadmap.map(([icon,title,desc],index)=><article className="roadmap-card" key={title}><div className="roadmap-card-top"><span className="roadmap-icon">{icon}</span><span className="roadmap-number">{String(index+modules.length+1).padStart(2,"0")}</span></div><h3>{title}</h3><p>{desc}</p><span className="roadmap-status">NOT YET CONNECTED <i /></span></article>)}</div>
     <section className="command-principles"><div><span className="section-kicker">NON-NEGOTIABLE STANDARD</span><h2>Operational truth.<br/><em>Accountable action.</em></h2></div><p>Every metric must have a real source. Every administrative action must be authorized by the backend, capture a reason where appropriate, and leave an auditable outcome. Sensitive finance, safety and staff permissions remain separated.</p></section>
     <footer className="page-footer"><span>© ZannyChat · Platform Control Room</span><span>CROWN AURORA · SECURE OPERATIONS</span></footer>
   </AdminShell>;

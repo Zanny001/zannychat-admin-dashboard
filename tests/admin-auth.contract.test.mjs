@@ -116,3 +116,15 @@ test("Trust and Safety mutations are same-origin proxied and never expose backen
   assert.match(consoleSource, /View internal note history/);
   assert.match(consoleSource, /append-only case history/i);
 });
+
+test("creator operations directory uses the audited creator endpoint without exposing finance fields", () => {
+  const page = read("../app/creators/page.tsx");
+  const shell = read("../components/AdminShell.tsx");
+  assert.match(page, /\/admin\/platform\/creators/);
+  assert.match(page, /total_streams/);
+  assert.match(page, /active_streams/);
+  assert.match(page, /tier_key/);
+  assert.match(page, /Earnings and payout details remain/);
+  assert.doesNotMatch(page, /net_minor|gross_minor|bank_account|account_number|provider_transfer_code/);
+  assert.match(shell, /href: "\/creators"/);
+});
