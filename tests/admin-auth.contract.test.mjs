@@ -299,3 +299,22 @@ test("Support case workspace includes a server-audited lifecycle timeline", () =
   assert.match(manager, /event\.reason/);
   assert.match(manager, /event\.actor_name/);
 });
+
+test("Support Centre displays only backend-calculated backlog and response metrics", () => {
+  const page = read("../app/support/page.tsx");
+  assert.match(page, /\/admin\/platform\/support\/metrics\?days=7/);
+  assert.match(page, /OPEN BACKLOG/);
+  assert.match(page, /URGENT BACKLOG/);
+  assert.match(page, /UNASSIGNED/);
+  assert.match(page, /MEDIAN FIRST RESPONSE/);
+  assert.match(page, /MEDIAN RESOLUTION/);
+  assert.match(page, /Metrics are not fabricated/);
+  assert.match(page, /No response yet/);
+});
+
+test("Support queue exposes an explicit refresh control for new customer requests", () => {
+  const manager = read("../components/SupportCaseManager.tsx");
+  assert.match(manager, /Refresh queue/);
+  assert.match(manager, /router\.refresh\(\)/);
+  assert.match(manager, /aria-label="Refresh support queue"/);
+});
