@@ -79,3 +79,40 @@ test("audit explorer reads only the protected append-only audit API", () => {
   assert.match(page, /append-only/i);
   assert.match(shell, /href: "\/audit"/);
 });
+
+test("Trust and Safety console uses authenticated backend proxies for report and case workflows", () => {
+  const page = read("../app/safety/page.tsx");
+  const consoleSource = read("../components/SafetyCaseConsole.tsx");
+  const proxy = read("../lib/backend/proxy.ts");
+  const caseRoute = read("../app/api/platform-safety/cases/[caseId]/route.ts");
+  assert.match(page, /\/admin\/platform\/safety\/reports/);
+  assert.match(page, /\/admin\/platform\/safety\/cases/);
+  assert.match(consoleSource, /Create investigation case/);
+  assert.match(consoleSource, /reportDrafts/);
+  assert.match(consoleSource, /severities\.map/);
+  assert.match(consoleSource, /categories\.map/);
+  assert.match(consoleSource, /Internal case note/);
+  assert.match(consoleSource, /Save status/);
+  assert.match(proxy, /"GET" \| "POST" \| "PATCH"/);
+  assert.match(caseRoute, /isSameOriginMutation/);
+  assert.match(caseRoute, /proxyAdminRequest/);
+  assert.match(consoleSource, /reportsAvailable/);
+  assert.match(consoleSource, /casesAvailable/);
+});
+
+test("Trust and Safety mutations are same-origin proxied and never expose backend credentials", () => {
+  const proxy = read("../lib/backend/proxy.ts");
+  const cases = read("../app/api/platform-safety/cases/route.ts");
+  const update = read("../app/api/platform-safety/cases/[caseId]/route.ts");
+  const notes = read("../app/api/platform-safety/cases/[caseId]/notes/route.ts");
+  const consoleSource = read("../components/SafetyCaseConsole.tsx");
+  assert.match(proxy, /getAdminContext/);
+  assert.match(proxy, /Authorization: "Bearer " \+ context\.accessToken/);
+  assert.match(proxy, /"GET" \| "POST" \| "PATCH"/);
+  assert.match(cases, /isSameOriginMutation/);
+  assert.match(update, /isSameOriginMutation/);
+  assert.match(notes, /isSameOriginMutation/);
+  assert.match(consoleSource, /platform-safety\/cases/);
+  assert.match(consoleSource, /View internal note history/);
+  assert.match(consoleSource, /append-only case history/i);
+});

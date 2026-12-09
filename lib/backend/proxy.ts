@@ -1,13 +1,13 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { adminFailureStatus, getAdminContext } from "@/lib/auth/admin";
-export async function proxyAdminRequest(path: string, method: "GET" | "POST", body?: unknown) {
+export async function proxyAdminRequest(path: string, method: "GET" | "POST" | "PATCH", body?: unknown) {
   const context = await getAdminContext();
   if (!context.ok) return NextResponse.json({ error: context.message }, { status: adminFailureStatus(context.kind) });
   try {
     const response = await fetch(context.backendUrl + path, {
-      method, headers: { Authorization: "Bearer " + context.accessToken, ...(method === "POST" ? { "Content-Type": "application/json" } : {}) },
-      ...(method === "POST" ? { body: JSON.stringify(body ?? {}) } : {}),
+      method, headers: { Authorization: "Bearer " + context.accessToken, ...(method !== "GET" ? { "Content-Type": "application/json" } : {}) },
+      ...(method !== "GET" ? { body: JSON.stringify(body ?? {}) } : {}),
       cache: "no-store", signal: AbortSignal.timeout(15000),
     });
     const payload = await response.json().catch(() => ({ error: "The backend returned an unreadable response." }));
