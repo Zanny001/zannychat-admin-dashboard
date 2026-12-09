@@ -318,3 +318,11 @@ test("Support queue exposes an explicit refresh control for new customer request
   assert.match(manager, /router\.refresh\(\)/);
   assert.match(manager, /aria-label="Refresh support queue"/);
 });
+
+test("Support staff sees push acceptance status without claiming delivery", () => {
+  const manager = read("../components/SupportCaseManager.tsx");
+  assert.match(manager, /Expo accepted/);
+  assert.match(manager, /delivery is not guaranteed/);
+  assert.match(manager, /no registered push device/);
+  assert.match(manager, /push delivery could not be confirmed/);
+});
