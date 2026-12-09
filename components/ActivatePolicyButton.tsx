@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-export function ActivatePolicyButton({ ruleId }: { ruleId: string }) {
+export function ActivatePolicyButton({ ruleId, disabled = false }: { ruleId: string; disabled?: boolean }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -22,5 +22,5 @@ export function ActivatePolicyButton({ ruleId }: { ruleId: string }) {
       setError(cause instanceof Error ? cause.message : "Policy activation failed.");
     } finally { setBusy(false); }
   }
-  return <div className="action-stack"><button className="secondary-button" type="button" onClick={activate} disabled={busy}>{busy ? "Activating…" : "Review and activate"}</button>{error ? <span className="form-error">{error}</span> : null}</div>;
+  return <div className="action-stack"><button className="secondary-button" type="button" onClick={activate} disabled={busy || disabled}>{busy ? "Activating…" : disabled ? "Activation blocked pending settlement verification" : "Review and activate"}</button>{error ? <span className="form-error">{error}</span> : null}</div>;
 }
