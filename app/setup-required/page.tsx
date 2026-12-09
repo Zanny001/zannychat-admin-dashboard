@@ -1,0 +1,3 @@
+export default function SetupRequiredPage() {
+  return <main className="auth-page"><section className="auth-card"><span className="brand-mark">♛</span><span className="eyebrow">SECURE SETUP</span><h1>Connect the<br /><em>control room.</em></h1><p className="hero-copy">The dashboard is not operational yet. Configure the public Supabase project URL, Supabase anon/publishable key and server-only ZannyChat backend URL in the deployment environment. Never add a service-role key to this application.</p><p className="auth-foot">Required: NEXT_PUBLIC_SUPABASE_URL · NEXT_PUBLIC_SUPABASE_ANON_KEY · ZANNYCHAT_BACKEND_URL</p></section></main>;
+}
