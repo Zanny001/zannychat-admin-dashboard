@@ -242,7 +242,7 @@ test("administrator session security uses scoped backend permissions and same-or
   const shell = read("../components/AdminShell.tsx");
   const overview = read("../app/page.tsx");
   assert.match(page, /\/admin-auth\/sessions/);
-  assert.match(page, /platform.security.sessions.read/);
+  assert.match(shell, /platform.security.sessions.read/);
   assert.match(manager, /Revoke session/);
   assert.match(manager, /Revoke & sign out/);
   assert.match(manager, /reason/);
