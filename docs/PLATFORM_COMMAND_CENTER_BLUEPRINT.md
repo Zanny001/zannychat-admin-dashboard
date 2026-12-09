@@ -113,50 +113,56 @@ Visual direction: Crown Aurora — deep ink/navy foundations, restrained violet-
 - Existing general routes for safety reports, account deletion, calls, channels and discovery are user-facing APIs, not a complete staff-admin API.
 - Therefore user management, moderation case management, support, broad analytics, content operations, staff RBAC and full observability require designed backend contracts and tests before corresponding UI controls can be called operational.
 
-## Live milestone tracker — 2026-12-09
+## Live milestone tracker — 2026-12-09 (continuation checkpoint)
 
-This is the canonical continuation point. Continue from the first incomplete item; do not restart the architecture or treat a phase list as completion.
+Continue from the first incomplete workstream. Do not restart completed modules or claim a page is operational until its backend contract, authorization, CI, deployment and production smoke test are verified.
 
 | Workstream | State | Evidence |
 |---|---|---|
-| Platform command-centre architecture | Complete | Admin PR #8 merged |
-| Crown Aurora shell and responsive overview | Complete | Admin PR #9 merged |
-| Platform-admin access and overview API | Complete | Backend PR #279 merged; Render deployment LIVE |
-| Dashboard platform access and verified totals | Production READY | Admin PR #10 merged; deployment `dpl_M6qVcBTuYYoEAgHH2a44aXuEy6dq` READY |
-| People & creators read-only directory | Code merged; production deployment pending | Backend PR #280 and #283 merged; Render creator deployment `dep-dccnidrm8hqs73dirk7g` LIVE. Admin PR #11 and #16 merged |
-| Private append-only admin audit ledger | Complete in production | Supabase migration `20261209153633`; backend PR #281 merged; service-role write/read verification passed |
-| Audit trail explorer | Code merged; production deployment pending | Admin PR #12 merged |
-| Trust & Safety case lifecycle | Backend live; dashboard code merged | Supabase migrations `20261209154123` and `20261209154507`; backend PR #282 merged; Render deployment LIVE. Admin PR #14 merged |
-| LIVE room operations and report review | Backend live; dashboard code merged | Supabase migrations `20261209155359` and `20261209155628`; backend PR #284 and #285 merged; Render deployments `dep-dccnk1rtqb8s73bh2gt0` and `dep-dccnl4btqb8s73bh4o40` LIVE. Admin PR #17 merged |
-| Creator operations directory | Code merged; production deployment pending | Supabase migration `20261209155020`; backend PR #283 merged; 7 creator records returned in bounded smoke query |
-| People account actions and staff RBAC | Not started | Read-only identity/creator lookup exists; no suspension/restriction controls or staff role registry |
-| Expanded LIVE moderation and room controls | Not started | Report status review exists; no room termination/participant removal controls |
-| Content/channels, calls/realtime, support and advanced analytics | Not started | Dedicated scoped APIs and audited workflows required |
+| Crown Aurora command-centre shell and responsive overview | Merged; production READY | Admin PR #8/#9; latest pre-Calls production deployment dpl_9ac76p2b5Q7HFPzfCR7LCU8NnJmd READY |
+| Platform-admin authentication and overview aggregates | Complete | Backend PR #279; dashboard PR #10 |
+| People directory | Merged; production code | Backend PR #280; dashboard PR #11 |
+| Creator Operations directory | Merged; production code | Supabase migration 20261209155020; backend PR #283; dashboard PR #16 |
+| Append-only admin audit ledger and explorer | Merged; production code | Migration 20261209153633; backend PR #281; dashboard PR #12 |
+| Trust & Safety investigations | Merged; production code | Migrations 20261209154123, 20261209154507; backend PR #282; dashboard PR #14 |
+| LIVE room directory and report review | Merged; production code | Migrations 20261209155359, 20261209155628; backend PRs #284/#285; dashboard PR #17 |
+| Staff access governance and scoped RBAC | Merged; production code | Backend PR #286; dashboard main commit 7122acfc535fcf9725f82a84bf41956831a689e1; CI passed |
+| Channels & Content operations | Merged; production READY | Backend PR #287; dashboard PR #20; Vercel deployment dpl_9ac76p2b5Q7HFPzfCR7LCU8NnJmd READY |
+| Calls & Realtime operations register | Backend merged and Render LIVE; dashboard merged, Vercel rollout pending | Supabase migration 20261209162000; backend PR #288 merged as 049c03477d4a990f2dc8f3b7ffccecbea1276e4d; Render deploy dep-dcco66sipgvc73a30uog LIVE; dashboard PR #21 merged as aae9a0f73424ca94185a43d21bfb381f00659b68; dashboard CI run 48350747499 success |
+| Live ICE/TURN quality telemetry and incident drill-down | Not started | Current calls register shows call lifecycle only; no verified per-call network quality telemetry contract |
+| Support case management | Not started | No dedicated production support-case intake schema/API found in current schema audit |
+| Account restriction and appeal workflows | Not started | No complete audited enforcement + appeal/reversal workflow |
+| LIVE room termination and participant moderation | Not started | Room inventory and report review exist; no safe enforcement action APIs |
+| Security operations (MFA/step-up, session review, incident response) | Partial / not complete | Scoped RBAC exists; strong step-up and access-review workflows still required |
+| Operational alert inbox and advanced platform intelligence | Not started | Requires verified telemetry, alert ownership, severity and runbook contracts |
 
-### Current deployment state
+### Current verified deployment state
 
-- Current admin main commit: `500ecc901ec0b59573665bf13204ff611869cff1`.
-- Latest verified Vercel production deployment remains `dpl_71w6xerVspmjCAH6dMogTegSFeTM`, READY, commit `c554eddf1a1b180e35f92fef36b76f664cd59cca` (Trust & Safety console release).
-- Admin PR #16 (creator directory and connected overview modules) and PR #17 (LIVE operations and report review console) are merged to main, but no newer Vercel production deployment is visible yet.
-- A manual Vercel deployment request returned HTTP 402 because the free API deployment allowance exceeded 100 deployments for the day. Git integration produced the PR #14 production deployment automatically, but later main commits have not yet appeared in the deployment list. Do not repeatedly retry manual deployment creation; wait for quota reset or a new Git integration deployment.
-- Render backend includes creator directory, LIVE room directory and LIVE report review endpoints; latest deployments are LIVE.
-- Supabase safety smoke tests were rolled back: no persistent cases, notes or LIVE report fixtures were created.
+- Admin main commit: aae9a0f73424ca94185a43d21bfb381f00659b68.
+- Latest verified Vercel production deployment before the Calls merge: dpl_9ac76p2b5Q7HFPzfCR7LCU8NnJmd, READY, commit f194ae767e49e66c0707aa5257119b5a92ca4c0e (Channels & Content console).
+- Calls dashboard PR #21 is merged and CI passed, but a production deployment for commit aae9a0f73424ca94185a43d21bfb381f00659b68 had not yet appeared at this checkpoint. Do not claim the Calls page is live until Vercel reports READY.
+- Backend main includes staff RBAC, content operations and calls operations. Latest Calls backend Render deployment dep-dcco66sipgvc73a30uog is LIVE on commit 049c03477d4a990f2dc8f3b7ffccecbea1276e4d.
+- The Calls RPC is SECURITY INVOKER and only executable by service_role; anon/authenticated execution was verified false. A production read-only smoke query returned 50 of 105 records.
+- Supabase has no support/ticket/incident case table in the schema audit. Do not invent support metrics or claim a support queue exists.
+- Vercel's manual deployment API previously returned HTTP 402 due daily API deployment allowance. Prefer the connected Git integration; do not repeatedly retry manual deployment creation.
 
 ### Exact continuation point
 
-1. Verify Vercel production deployment for current admin main commit `500ecc901ec0b59573665bf13204ff611869cff1` when the deployment allowance permits; then smoke-test People, Creator Operations, Audit, Trust & Safety and LIVE Operations.
-2. Continue the People/Creators domain with read-only account detail and creator performance context, then implement account restriction only after full backend enforcement, permissions, reason capture, appeal/reversal, idempotency and audit.
-3. Expand LIVE room operations with scoped participant moderation and room termination, keeping those actions disabled until end-to-end safety and audit tests pass.
-4. Build Content & Channels, Calls & Realtime, Support and Advanced Platform Intelligence.
-5. Implement Staff Access Governance with least-privilege roles, MFA/step-up, access reviews and two-person approvals for high-risk financial actions.
-6. Update this tracker after each merge/deployment with commit IDs, CI results, deployment IDs and smoke-test outcomes.
+1. Verify Vercel deployment for admin commit aae9a0f73424ca94185a43d21bfb381f00659b68 reaches READY; then verify authenticated Calls & Realtime page loads with the calls.read permission and the backend endpoint responds.
+2. Continue the Calls & Realtime module with redacted ICE/TURN quality diagnostics, LiveKit availability and call failure aggregates only where trustworthy source telemetry exists. Do not expose call media, signaling payloads or private conversation content.
+3. Design a real support intake and case lifecycle only after locating or implementing the user-facing support submission source; include assignment, status, internal notes, audit and privacy-safe user context.
+4. Add LIVE enforcement only after designing action-specific permissions, reason capture, idempotency, safety checks, audit, reversal/appeal and integration tests.
+5. Add account restriction/appeal flows with the same enforcement, reason, expiry, audit and appeal requirements.
+6. Complete security operations: step-up/MFA, session revocation, access review, break-glass controls and two-person approval for high-risk actions.
+7. Build an actionable alert inbox and platform intelligence only from verified telemetry; each alert needs severity, impact, owner and runbook.
+8. After each workstream: update this tracker, run CI, merge only a clean passing PR, verify Render/Vercel deployment, and perform authenticated production smoke checks.
 
-### Security guardrails that remain active
+### Security guardrails
 
-- `PLATFORM_ADMIN_USER_IDS` grants platform command-centre access; it does not grant LIVE economy or payout-review permissions.
-- `LIVE_ECONOMY_ADMIN_USER_IDS` remains separate.
-- `LIVE_PAYOUT_ADMIN_USER_IDS` and `LIVE_PAYOUTS_ENABLED` remain unchanged.
-- Audit events and safety cases are private; browser code never receives service-role credentials.
-- Safety case updates, internal notes and LIVE report status changes are audited; notes and audit records are append-only.
-- LIVE room inventory excludes internal room names, media credentials and participant identities.
-- No user, report, financial or activity metrics are fabricated.
+- Platform access is governed by backend staff RBAC; UI navigation is filtered by backend-granted permissions.
+- PLATFORM_ADMIN_USER_IDS is only the super-admin bootstrap/override boundary. It does not silently grant payout-review or LIVE economy permissions.
+- LIVE_ECONOMY_ADMIN_USER_IDS, LIVE_PAYOUT_ADMIN_USER_IDS and LIVE_PAYOUTS_ENABLED remain independent; do not alter them as part of platform-admin work.
+- Service-role credentials remain server-side. Admin RPCs are SECURITY INVOKER and service-role-only where used.
+- Reads that expose operational data are bounded, paginated and audited.
+- Calls operations exposes participant display names, call type, lifecycle status and timestamps only; never expose audio/video, signaling payloads, recordings or internal media identifiers.
+- No fake users, metrics, alerts, moderation outcomes, support cases or finance totals.
