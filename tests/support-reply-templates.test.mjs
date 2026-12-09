@@ -27,5 +27,11 @@ test("built-in quick replies remain available and custom templates are browser-s
   assert.match(source, /QUICK_RESPONSES\.map/);
   assert.match(source, /Saved custom reply templates/);
   assert.match(source, /saved only in this browser/);
-  assert.match(source, /Please do not share passwords or verification codes/);
+  assert.match(source, /Never save passwords, verification codes or customer secrets/);
+});
+
+
+test("support agent sees when a customer has muted support update notifications", () => {
+  assert.match(source, /push\?\.muted/);
+  assert.match(source, /support updates are muted on the user/);
 });
