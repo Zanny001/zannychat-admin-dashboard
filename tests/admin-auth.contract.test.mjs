@@ -79,3 +79,20 @@ test("audit explorer reads only the protected append-only audit API", () => {
   assert.match(page, /append-only/i);
   assert.match(shell, /href: "\/audit"/);
 });
+
+test("Trust and Safety console uses authenticated backend proxies for report and case workflows", () => {
+  const page = read("../app/safety/page.tsx");
+  const consoleSource = read("../components/SafetyCaseConsole.tsx");
+  const proxy = read("../lib/backend/proxy.ts");
+  const caseRoute = read("../app/api/platform-safety/cases/[caseId]/route.ts");
+  assert.match(page, /\/admin\/platform\/safety\/reports/);
+  assert.match(page, /\/admin\/platform\/safety\/cases/);
+  assert.match(consoleSource, /Create investigation case/);
+  assert.match(consoleSource, /Internal case note/);
+  assert.match(consoleSource, /Save status/);
+  assert.match(proxy, /"GET" \| "POST" \| "PATCH"/);
+  assert.match(caseRoute, /isSameOriginMutation/);
+  assert.match(caseRoute, /proxyAdminRequest/);
+  assert.match(consoleSource, /reportsAvailable/);
+  assert.match(consoleSource, /casesAvailable/);
+});
