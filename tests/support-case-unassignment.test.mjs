@@ -27,7 +27,7 @@ test("support workspace offers safe quick response templates and labels automate
   assert.match(manager, /Request more detail/);
   assert.match(manager, /Never send your password or one-time verification code/);
   assert.match(manager, /ZannyChat automated acknowledgement/);
-  assert.match(manager, /setInternalNote\(false\);setMessage\(item\.body\)/);
+  assert.match(manager, /applyReplyTemplate\(item\.body\)/);
 });
 
 
