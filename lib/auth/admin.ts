@@ -5,7 +5,7 @@ export type AdminContext =
   | { ok: true; user: AdminActor; accessToken: string; backendUrl: string }
   | { ok: false; kind: "setup" | "unauthenticated" | "forbidden" | "unavailable"; message: string };
 export async function getAdminContext(): Promise<AdminContext> {
-  const backendUrl = process.env.ZANNYCHAT_BACKEND_URL?.replace(/\\/+$/, "");
+  const backendUrl = process.env.ZANNYCHAT_BACKEND_URL?.replace(/\/+$/, "");
   if (!backendUrl) return { ok: false, kind: "setup", message: "The ZannyChat backend URL is not configured for independent administrator authentication." };
   const store = await cookies();
   const accessToken = store.get("zannychat_admin_session")?.value;
