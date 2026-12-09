@@ -7,7 +7,7 @@ const modules = [
   { icon: "◈", name: "LIVE economy", detail: "Sparks, gifts, creator earnings and reconciliation", status: "Connected module", href: "/live-economy" },
   { icon: "◎", name: "Creator operations", detail: "Creator accounts, eligibility and trust reviews", status: "Planned", href: "#creator-operations" },
   { icon: "⌁", name: "Safety & moderation", detail: "Reports, LIVE incidents and enforcement history", status: "Planned", href: "#safety" },
-  { icon: "⌘", name: "Platform health", detail: "Backend, database and delivery observability", status: "Planned", href: "#platform-health" }
+  { icon: "⌘", name: "Platform health", detail: "Backend liveness and database readiness", status: "Connected module", href: "/platform-health" }
 ];
 function Mark() { return <div className="brand-mark" aria-hidden="true"><span>♛</span></div>; }
 
@@ -28,7 +28,7 @@ export default async function Home() {
         <Link className="nav-item" href="/live-economy"><span>◈</span> LIVE economy</Link>
         <a className="nav-item" href="#creator-operations"><span>♙</span> Creators</a>
         <a className="nav-item" href="#safety"><span>◇</span> Safety & moderation</a>
-        <a className="nav-item" href="#platform-health"><span>⌘</span> Platform health</a>
+        <Link className="nav-item" href="/platform-health"><span>⌘</span> Platform health</Link>
         <a className="nav-item" href="#audit"><span>≋</span> Audit trail</a>
       </nav>
       <div className="sidebar-bottom"><div className="secure-note"><span className="secure-dot" /> Backend-authorized workspace</div><div className="sidebar-foot">ZannyChat · Internal tools</div></div>

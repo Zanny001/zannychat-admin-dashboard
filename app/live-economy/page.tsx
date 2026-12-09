@@ -39,7 +39,7 @@ export default async function LiveEconomyPage() {
     <aside className="sidebar">
       <Link className="brand" href="/"><span className="brand-mark">♛</span><span><strong>ZannyChat</strong><small>CONTROL ROOM</small></span></Link>
       <div className="workspace-label">WORKSPACE</div>
-      <nav className="nav-list" aria-label="Main navigation"><Link className="nav-item" href="/"><span>⌂</span> Overview</Link><Link className="nav-item active" href="/live-economy"><span>◈</span> LIVE economy</Link><a className="nav-item" href="#tiers"><span>♙</span> Creator tiers</a><a className="nav-item" href="#reconciliation"><span>⌘</span> Reconciliation</a><a className="nav-item" href="#audit"><span>≋</span> Audit trail</a></nav>
+      <nav className="nav-list" aria-label="Main navigation"><Link className="nav-item" href="/"><span>⌂</span> Overview</Link><Link className="nav-item active" href="/live-economy"><span>◈</span> LIVE economy</Link><a className="nav-item" href="#tiers"><span>♙</span> Creator tiers</a><Link className="nav-item" href="/platform-health"><span>⌘</span> Platform health</Link><a className="nav-item" href="#reconciliation"><span>⌘</span> Reconciliation</a><a className="nav-item" href="#audit"><span>≋</span> Audit trail</a></nav>
       <div className="sidebar-bottom"><div className="secure-note"><span className="secure-dot" /> Backend-authorized workspace</div><div className="sidebar-foot">Payout review is separate</div></div>
     </aside>
     <section className="main-area">
