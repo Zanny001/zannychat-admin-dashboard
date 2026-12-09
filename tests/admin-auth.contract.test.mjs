@@ -9,7 +9,7 @@ test("admin identity uses the independent backend session and no Supabase Auth",
   const logout = read("../app/api/auth/logout/route.ts");
   assert.match(auth, /zannychat_admin_session/);
   assert.match(auth, /\/admin-auth\/session/);
-  assert.match(auth, /\/live\/admin\/reward-policy\/access/);
+  assert.match(auth, /\/admin\/platform\/access/);
   assert.doesNotMatch(auth, /supabase|createSupabase/i);
   assert.match(login, /\/admin-auth\/login/);
   assert.match(login, /httpOnly: true/);
@@ -44,4 +44,15 @@ test("deployment examples expose only the dashboard backend URL", () => {
 test("Supabase SSR proxy refresh is removed", () => {
   const proxy = read("../proxy.ts");
   assert.doesNotMatch(proxy, /supabase|createServerClient/);
+});
+
+test("platform overview uses backend aggregates and LIVE economy retains its own permission boundary", () => {
+  const home = read("../app/page.tsx");
+  const economy = read("../app/live-economy/page.tsx");
+  assert.match(home, /\/admin\/platform\/overview/);
+  assert.match(home, /registeredUsers/);
+  assert.match(home, /reportsReceived/);
+  assert.match(home, /Unavailable/);
+  assert.match(economy, /\/live\/admin\/reward-policy\/access/);
+  assert.match(economy, /economyAccess\?\.isAdmin !== true/);
 });
