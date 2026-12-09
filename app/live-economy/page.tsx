@@ -1,6 +1,7 @@
+import Link from "next/link";
 export default function LiveEconomyPage() {
   return <main className="module-page">
-    <a className="back-link" href="/">← Back to overview</a>
+    <Link className="back-link" href="/">← Back to overview</Link>
     <div className="eyebrow"><span className="eyebrow-line" /> LIVE OPERATIONS</div>
     <h1>LIVE <em>economy.</em></h1>
     <p className="hero-copy">A single audited workspace for Sparks, gift settlement, creator revenue and withdrawals.</p>
