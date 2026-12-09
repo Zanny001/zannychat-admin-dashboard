@@ -30,12 +30,13 @@ const modules = [
   { icon: "◈", title: "LIVE economy", desc: "Creator share policy, tiers, ledger integrity and reconciliation.", href: "/live-economy", state: "CONNECTED", tone: "good" },
   { icon: "◉", title: "Platform health", desc: "Backend liveness and database-backed readiness diagnostics.", href: "/platform-health", state: "CONNECTED", tone: "good" },
   { icon: "⌁", title: "Audit trail", desc: "Append-only administrator access and operational read history.", href: "/audit", state: "CONNECTED", tone: "good" },
+  { icon: "♧", title: "Staff access", desc: "Role-based permissions, operator status and audited role changes.", href: "/staff", state: "CONNECTED", tone: "good" },
 ];
 const roadmap = [
   ["▣", "Content & channels", "Channel oversight, discovery placements and content reports."],
   ["◌", "Calls & realtime", "Call quality, media infrastructure and connection diagnostics."],
   ["▤", "Support centre", "Case assignment, user context and resolution timelines."],
-  ["♧", "Staff access governance", "Scoped roles, access reviews, MFA and permission lifecycle."],
+  ["⌖", "Security operations", "Session assurance, MFA, access reviews and incident response."],
   ["⌗", "Advanced platform intelligence", "Trends, operational alerts, reliability and business analytics."],
 ];
 export default async function Home() {
