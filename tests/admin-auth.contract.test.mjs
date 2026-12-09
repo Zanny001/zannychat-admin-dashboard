@@ -35,3 +35,10 @@ test("payout review is not proxied through the LIVE economy admin permission", (
   const files = ["../app/api/live-economy/rules/route.ts","../app/api/live-economy/tiers/route.ts","../app/api/live-economy/tiers/[creatorId]/route.ts"].map(read).join("\n");
   assert.doesNotMatch(files, /payout-review|LIVE_PAYOUT_ADMIN_USER_IDS/);
 });
+
+test("Next proxy refreshes Supabase SSR sessions using verified user lookup", () => {
+  const proxy = read("../proxy.ts");
+  assert.match(proxy, /supabase\.auth\.getUser\(\)/);
+  assert.match(proxy, /request\.cookies\.getAll\(\)/);
+  assert.match(proxy, /response\.cookies\.set/);
+});
