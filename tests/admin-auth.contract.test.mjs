@@ -214,3 +214,19 @@ test("Calls and Realtime console uses the scoped read-only call register", () =>
   assert.match(overview, /href: "\/calls-operations"/);
   assert.doesNotMatch(page, /recording_url|media_token|signal_payload|message_body/);
 });
+
+test("People account detail uses the audited read-only backend detail contract", () => {
+  const page = read("../app/people/[userId]/page.tsx");
+  const people = read("../app/people/page.tsx");
+  assert.match(page, /\/admin\/platform\/users\//);
+  assert.match(page, /conversation_count/);
+  assert.match(page, /direct_call_count/);
+  assert.match(page, /reports_received/);
+  assert.match(page, /live_stream_count/);
+  assert.match(page, /channel_count/);
+  assert.match(page, /Every account detail view is recorded/);
+  assert.match(page, /User-authored profile status text is intentionally excluded/);
+  assert.doesNotMatch(page, /user\.status|status:string/);
+  assert.match(people, /Open profile/);
+  assert.doesNotMatch(page, /email_address|phone_number|message_body|recording_url|media_token/);
+});

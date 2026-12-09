@@ -286,3 +286,17 @@
 .ops-metric-card small{color:#8792ad;font-size:10px}
 @media(max-width:900px){.ops-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.ops-metric-grid{gap:8px}.ops-metric-card{padding:14px}.ops-metric-card strong{font-size:26px}}
+
+.account-detail-back{display:flex;justify-content:flex-start;margin:0 0 18px}
+.account-identity-card{display:flex;align-items:center;gap:20px;padding:24px;margin:18px 0 24px;border:1px solid rgba(151,164,211,.17);border-radius:20px;background:linear-gradient(120deg,rgba(37,39,78,.58),rgba(13,18,37,.86));box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.account-avatar{width:64px;height:64px;flex:0 0 64px;font-size:24px}
+.account-identity-copy{min-width:0;flex:1}
+.account-identity-copy h2{margin:7px 0 2px;color:#f5f6ff;font-size:25px;letter-spacing:-.04em}
+.account-identity-copy p{margin:0;color:#a3aec9;font-size:13px}
+.account-tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.account-created{display:grid;gap:7px;max-width:230px;text-align:right}
+.account-created span{color:#8f9aba;font-size:9px;font-weight:800;letter-spacing:.13em}
+.account-created strong{color:#e8eaff;font-size:12px}
+.account-created small{max-width:230px;overflow:hidden;color:#74809f;text-overflow:ellipsis;font-size:9px}
+.account-metric-grid{margin:18px 0 4px}
+@media(max-width:680px){.account-identity-card{align-items:flex-start;flex-wrap:wrap;padding:18px}.account-created{width:100%;max-width:none;text-align:left;padding-left:84px}.account-created small{max-width:100%}}
