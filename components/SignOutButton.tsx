@@ -9,8 +9,9 @@ export function SignOutButton() {
     setBusy(true); setError("");
     try {
       const response = await fetch("/api/auth/logout", { method: "POST", cache: "no-store" });
-      if (!response.ok) throw new Error("Sign out failed. Please retry.");
-      router.replace("/sign-in"); router.refresh();
+      const payload = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(payload?.error || "Sign out failed. Please retry.");
+      router.replace(payload?.revocationConfirmed === false ? "/sign-in?revocation=unconfirmed" : "/sign-in"); router.refresh();
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Sign out failed. Please retry."); }
     finally { setBusy(false); }
   }
