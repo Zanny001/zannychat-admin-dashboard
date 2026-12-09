@@ -183,3 +183,21 @@ test("navigation is filtered by backend-granted staff permissions", () => {
   assert.match(shell, /visibleGroups/);
   assert.match(overview, /permissions=\{context\.permissions\}/);
 });
+
+test("Channels and Content console uses scoped channel/report APIs and audited review proxies", () => {
+  const page = read("../app/content/page.tsx");
+  const consoleSource = read("../components/ContentReportReviewConsole.tsx");
+  const proxy = read("../app/api/platform-content/reports/[reportId]/route.ts");
+  const shell = read("../components/AdminShell.tsx");
+  assert.match(page, /\/admin\/platform\/channels/);
+  assert.match(page, /\/admin\/platform\/content\/reports/);
+  assert.match(page, /ContentReportReviewConsole/);
+  assert.match(consoleSource, /content_excerpt/);
+  assert.match(consoleSource, /reviewed/);
+  assert.match(consoleSource, /dismissed/);
+  assert.match(consoleSource, /Required audit reason/);
+  assert.match(proxy, /isSameOriginMutation/);
+  assert.match(proxy, /proxyAdminRequest/);
+  assert.match(shell, /"\/content": "content.read"/);
+  assert.doesNotMatch(consoleSource, /delete post|suspend channel|ban user/i);
+});
