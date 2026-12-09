@@ -23,6 +23,12 @@ export default async function LiveEconomyPage() {
     return <main className="auth-page"><section className="auth-card"><h1>LIVE economy <em>unavailable.</em></h1><p className="hero-copy">{context.message}</p><Link className="primary-button link-button" href="/">Return to overview</Link></section></main>;
   }
 
+  const economyAccess = await readBackendJson<{ isAdmin?: boolean }>(context.backendUrl, context.accessToken, "/live/admin/reward-policy/access");
+  if (economyAccess?.isAdmin !== true) {
+    if (economyAccess === null) return <main className="auth-page"><section className="auth-card"><h1>LIVE economy <em>unavailable.</em></h1><p className="hero-copy">The LIVE economy permission service did not return a verifiable response. No financial data or controls are available.</p><Link className="primary-button link-button" href="/">Return to command centre</Link></section></main>;
+    redirect("/access-denied");
+  }
+
   const [rulesData, tiersData, auditData, reconciliationData] = await Promise.all([
     readBackendJson<{ rules?: Rule[]; activationReady?: boolean }>(context.backendUrl, context.accessToken, "/live/admin/reward-policy/rules"),
     readBackendJson<{ assignments?: Assignment[] }>(context.backendUrl, context.accessToken, "/live/admin/reward-policy/tiers"),
