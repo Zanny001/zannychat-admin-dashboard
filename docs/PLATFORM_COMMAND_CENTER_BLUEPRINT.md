@@ -119,50 +119,59 @@ Continue from the first incomplete workstream. Do not restart completed modules 
 
 | Workstream | State | Evidence |
 |---|---|---|
-| Crown Aurora command-centre shell and responsive overview | Merged; production READY | Admin PR #8/#9; latest pre-Calls production deployment dpl_9ac76p2b5Q7HFPzfCR7LCU8NnJmd READY |
+| Crown Aurora command-centre shell and responsive overview | Merged; production READY | Admin PR #8/#9 |
 | Platform-admin authentication and overview aggregates | Complete | Backend PR #279; dashboard PR #10 |
-| People directory | Merged; production code | Backend PR #280; dashboard PR #11 |
-| Creator Operations directory | Merged; production code | Supabase migration 20261209155020; backend PR #283; dashboard PR #16 |
-| Append-only admin audit ledger and explorer | Merged; production code | Migration 20261209153633; backend PR #281; dashboard PR #12 |
-| Trust & Safety investigations | Merged; production code | Migrations 20261209154123, 20261209154507; backend PR #282; dashboard PR #14 |
-| LIVE room directory and report review | Merged; production code | Migrations 20261209155359, 20261209155628; backend PRs #284/#285; dashboard PR #17 |
-| Staff access governance and scoped RBAC | Merged; production code | Backend PR #286; dashboard main commit 7122acfc535fcf9725f82a84bf41956831a689e1; CI passed |
-| Channels & Content operations | Merged; production READY | Backend PR #287; dashboard PR #20; Vercel deployment dpl_9ac76p2b5Q7HFPzfCR7LCU8NnJmd READY |
-| Calls & Realtime operations register | Backend merged and Render LIVE; dashboard merged, Vercel rollout pending | Supabase migration 20261209162000; backend PR #288 merged as 049c03477d4a990f2dc8f3b7ffccecbea1276e4d; Render deploy dep-dcco66sipgvc73a30uog LIVE; dashboard PR #21 merged as aae9a0f73424ca94185a43d21bfb381f00659b68; dashboard CI run 48350747499 success |
-| Live ICE/TURN quality telemetry and incident drill-down | Not started | Current calls register shows call lifecycle only; no verified per-call network quality telemetry contract |
-| Support case management | Not started | No dedicated production support-case intake schema/API found in current schema audit |
+| People directory | Merged; latest production code | Backend PR #280; dashboard PR #11 |
+| People account detail and activity intelligence | Backend deployed; dashboard merged, production deployment pending | Backend PRs #289/#290; migrations 20261209162500 and 20261209162600; Render dep-dcco8a17lnhs73ap7nn0 LIVE; dashboard PR #23; main commit 7d4eacf7ef783fd64a359d073bbf9b4c9fb472a1; CI success |
+| Creator Operations directory | Merged; latest production code | Migration 20261209155020; backend PR #283; dashboard PR #16 |
+| Append-only admin audit ledger and explorer | Merged; latest production code | Migration 20261209153633; backend PR #281; dashboard PR #12 |
+| Trust & Safety investigations | Merged; latest production code | Migrations 20261209154123, 20261209154507; backend PR #282; dashboard PR #14 |
+| LIVE room directory and report review | Merged; latest production code | Migrations 20261209155359, 20261209155628; backend PRs #284/#285; dashboard PR #17 |
+| Staff access governance and scoped RBAC | Merged; latest production code | Backend PR #286; dashboard staff module merged |
+| Channels & Content operations | Latest verified Vercel production build | Backend PR #287; dashboard PR #20; Vercel dpl_9ac76p2b5Q7HFPzfCR7LCU8NnJmd READY |
+| Calls & Realtime operations register | Backend deployed; dashboard merged, production deployment pending | Migration 20261209162000; backend PR #288; Render dep-dcco66sipgvc73a30uog (later deactivated by newer deployment); dashboard PR #21; CI success |
+| Administrator session security and revocation | Backend merged and Render LIVE; dashboard merged, production deployment pending | Migrations 20261209163000 and 20261209163200; backend PR #291 merged as c6eca05037beb9c9bf9fe9d1010961d324fa8fc9; Render dep-dccobh0u01pc73dd3410 LIVE; dashboard PR #25 merged as e8c4c51464a980c1784b80aee78a0cd7cc15d44a; CI success |
+| Live ICE/TURN quality telemetry and incident drill-down | Not started | Calls register currently shows call lifecycle only; no verified per-call network quality telemetry contract |
+| Support case management | Not started | No dedicated production support-case intake schema/API found in schema audit |
 | Account restriction and appeal workflows | Not started | No complete audited enforcement + appeal/reversal workflow |
 | LIVE room termination and participant moderation | Not started | Room inventory and report review exist; no safe enforcement action APIs |
-| Security operations (MFA/step-up, session review, incident response) | Partial / not complete | Scoped RBAC exists; strong step-up and access-review workflows still required |
+| Advanced security operations | Partial / not complete | Session revocation exists; MFA/step-up, access review, break-glass and incident response remain |
 | Operational alert inbox and advanced platform intelligence | Not started | Requires verified telemetry, alert ownership, severity and runbook contracts |
 
 ### Current verified deployment state
 
-- Admin main commit: aae9a0f73424ca94185a43d21bfb381f00659b68.
-- Latest verified Vercel production deployment before the Calls merge: dpl_9ac76p2b5Q7HFPzfCR7LCU8NnJmd, READY, commit f194ae767e49e66c0707aa5257119b5a92ca4c0e (Channels & Content console).
-- Calls dashboard PR #21 is merged and CI passed, but a production deployment for commit aae9a0f73424ca94185a43d21bfb381f00659b68 had not yet appeared at this checkpoint. Do not claim the Calls page is live until Vercel reports READY.
-- Backend main includes staff RBAC, content operations and calls operations. Latest Calls backend Render deployment dep-dcco66sipgvc73a30uog is LIVE on commit 049c03477d4a990f2dc8f3b7ffccecbea1276e4d.
-- The Calls RPC is SECURITY INVOKER and only executable by service_role; anon/authenticated execution was verified false. A production read-only smoke query returned 50 of 105 records.
-- Supabase has no support/ticket/incident case table in the schema audit. Do not invent support metrics or claim a support queue exists.
-- Vercel's manual deployment API previously returned HTTP 402 due daily API deployment allowance. Prefer the connected Git integration; do not repeatedly retry manual deployment creation.
+- Admin main commit: e8c4c51464a980c1784b80aee78a0cd7cc15d44a.
+- Latest Vercel production deployment still visible: dpl_9ac76p2b5Q7HFPzfCR7LCU8NnJmd, READY, commit f194ae767e49e66c0707aa5257119b5a92ca4c0e (Channels & Content console).
+- No Vercel deployment exists yet for main commit e8c4c51464a980c1784b80aee78a0cd7cc15d44a. Calls & Realtime, People account detail and Admin Sessions are merged and CI-passing but not verified live on the production domain.
+- Vercel preview deployment dpl_BCwZBRQBuUfPip8SumdgqSatHErV is READY for an earlier session-security branch commit; it is not production and does not prove the latest main commit is deployed.
+- Manual Vercel deployment API previously returned HTTP 402 after the daily deployment allowance was exceeded. The Git-linked project is confirmed, but automatic deployment for recent main commits has not appeared. Do not repeatedly retry manual deployment creation.
+- Backend main includes staff RBAC, content operations, Calls & Realtime, account detail and revocable admin sessions. Latest session backend Render deployment dep-dccobh0u01pc73dd3410 is LIVE on commit c6eca05037beb9c9bf9fe9d1010961d324fa8fc9.
+- Admin session registry has RLS enabled; anon/authenticated cannot execute registry functions; service_role can. Super-admin session read/manage permissions were verified true. Current registry count is zero because the existing browser session predates registry rollout.
+- New independent admin logins register hashed session identifiers and validate revocation state on every protected request. Existing pre-registry tokens remain valid until expiry for compatibility. After the dashboard deployment, sign out and sign back in once to create a registered session.
+- Account-detail RPC is SECURITY INVOKER and service_role-only. The privacy correction removes profiles.status because it is user-authored profile text, not an account enforcement state.
+- Calls RPC is SECURITY INVOKER and service_role-only; a production read-only smoke query returned 50 of 105 records.
+- Supabase schema audit found no dedicated support/ticket/incident case table. Do not invent support metrics or claim a support queue exists.
 
 ### Exact continuation point
 
-1. Verify Vercel deployment for admin commit aae9a0f73424ca94185a43d21bfb381f00659b68 reaches READY; then verify authenticated Calls & Realtime page loads with the calls.read permission and the backend endpoint responds.
-2. Continue the Calls & Realtime module with redacted ICE/TURN quality diagnostics, LiveKit availability and call failure aggregates only where trustworthy source telemetry exists. Do not expose call media, signaling payloads or private conversation content.
-3. Design a real support intake and case lifecycle only after locating or implementing the user-facing support submission source; include assignment, status, internal notes, audit and privacy-safe user context.
-4. Add LIVE enforcement only after designing action-specific permissions, reason capture, idempotency, safety checks, audit, reversal/appeal and integration tests.
-5. Add account restriction/appeal flows with the same enforcement, reason, expiry, audit and appeal requirements.
-6. Complete security operations: step-up/MFA, session revocation, access review, break-glass controls and two-person approval for high-risk actions.
-7. Build an actionable alert inbox and platform intelligence only from verified telemetry; each alert needs severity, impact, owner and runbook.
-8. After each workstream: update this tracker, run CI, merge only a clean passing PR, verify Render/Vercel deployment, and perform authenticated production smoke checks.
+1. Verify Vercel deployment for main commit e8c4c51464a980c1784b80aee78a0cd7cc15d44a reaches READY. Then sign out/in once and verify Admin Sessions lists the new registered session; test revoking a secondary session and confirm its next protected request is rejected.
+2. Smoke-test People account detail and Calls & Realtime with backend-granted permissions.
+3. Continue Calls & Realtime with redacted ICE/TURN quality diagnostics and LiveKit availability only where trustworthy telemetry exists; never expose media, signaling payloads or private conversation content.
+4. Design support intake and case lifecycle only after locating or implementing the user-facing support submission source; include assignment, status, internal notes, audit and privacy-safe context.
+5. Add LIVE enforcement only after action-specific permissions, reason capture, idempotency, safety checks, audit, reversal/appeal and integration tests.
+6. Add account restriction/appeal workflows with policy, expiry, evidence, audit and reversal requirements; never treat user-authored profile text as account status.
+7. Complete advanced security: MFA/step-up, access review, break-glass controls and two-person approval for high-risk actions.
+8. Build actionable alerts and platform intelligence only from verified telemetry; each alert needs severity, impact, owner and runbook.
+9. After each workstream: update this tracker, run CI, merge only a clean passing PR, verify Render/Vercel deployment, and perform authenticated production smoke checks.
 
 ### Security guardrails
 
-- Platform access is governed by backend staff RBAC; UI navigation is filtered by backend-granted permissions.
+- Platform access is governed by backend staff RBAC; navigation and command-centre module cards are filtered by backend-granted permissions.
 - PLATFORM_ADMIN_USER_IDS is only the super-admin bootstrap/override boundary. It does not silently grant payout-review or LIVE economy permissions.
 - LIVE_ECONOMY_ADMIN_USER_IDS, LIVE_PAYOUT_ADMIN_USER_IDS and LIVE_PAYOUTS_ENABLED remain independent; do not alter them as part of platform-admin work.
 - Service-role credentials remain server-side. Admin RPCs are SECURITY INVOKER and service-role-only where used.
 - Reads that expose operational data are bounded, paginated and audited.
 - Calls operations exposes participant display names, call type, lifecycle status and timestamps only; never expose audio/video, signaling payloads, recordings or internal media identifiers.
+- Account detail omits user-authored profile status text, contact details, private messages and media credentials.
+- Session registry stores SHA-256 hashes of session identifiers, not bearer tokens. Session list/revoke is restricted to the signed-in administrator's own account and audited.
 - No fake users, metrics, alerts, moderation outcomes, support cases or finance totals.
