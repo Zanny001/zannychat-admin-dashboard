@@ -251,6 +251,8 @@ test("administrator session security uses scoped backend permissions and same-or
   assert.match(revoke, /proxyAdminRequest/);
   assert.match(logout, /\/admin-auth\/logout/);
   assert.match(logout, /revocationConfirmed/);
+  assert.match(logout, /alreadyRevoked/);
+  assert.match(manager, /alreadyRevoked:true/);
   assert.match(signOutButton, /revocation=unconfirmed/);
   assert.match(signIn, /backend could not confirm revocation/);
   assert.match(shell, /"\/security\/sessions": "platform.security.sessions.read"/);

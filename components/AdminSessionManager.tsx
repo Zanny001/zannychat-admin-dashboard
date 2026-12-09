@@ -12,7 +12,7 @@ export function AdminSessionManager({sessions}:{sessions:Session[]}){
    const payload=await response.json().catch(()=>({error:"The server returned an unreadable response."}));
    if(!response.ok)throw new Error(payload.error||"Session revocation failed.");
    if(payload.currentSession){
-    await fetch("/api/auth/logout",{method:"POST",cache:"no-store"});
+    await fetch("/api/auth/logout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({alreadyRevoked:true}),cache:"no-store"});
     router.replace("/sign-in");router.refresh();return;
    }
    setNotice({kind:"success",text:"Session revoked. The change has been written to the admin audit trail."});setReasons(current=>({...current,[session.session_id]:""}));router.refresh();

@@ -5,9 +5,11 @@ export async function POST(request: Request) {
   if (!isSameOriginMutation(request)) return NextResponse.json({ error: "Cross-origin sign-out rejected." }, { status: 403 });
   const store = await cookies();
   const token = store.get("zannychat_admin_session")?.value;
+  const body = await request.json().catch(() => null);
+  const alreadyRevoked = body?.alreadyRevoked === true;
   const backendUrl = process.env.ZANNYCHAT_BACKEND_URL?.replace(/\/+$/, "");
-  let revocationConfirmed = !token;
-  if (token && backendUrl) {
+  let revocationConfirmed = !token || alreadyRevoked;
+  if (token && backendUrl && !alreadyRevoked) {
     try {
       const response = await fetch(backendUrl + "/admin-auth/logout", {
         method: "POST", headers: { Authorization: "Bearer " + token },
