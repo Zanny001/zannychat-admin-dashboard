@@ -26,7 +26,7 @@ export default async function CreatorsPage({ searchParams }: { searchParams: Pro
   const total = directory?.pagination?.total;
   const previous = offset>0?"/creators?"+new URLSearchParams({q:query,offset:String(Math.max(0,offset-25))}).toString():null;
   const next = directory?.pagination?.hasMore===true?"/creators?"+new URLSearchParams({q:query,offset:String(offset+25)}).toString():null;
-  return <AdminShell email={context.user.email} active="/creators" breadcrumb="Creator operations">
+  return <AdminShell email={context.user.email} permissions={context.permissions} active="/creators" breadcrumb="Creator operations">
     <div className="people-heading">
       <div><div className="eyebrow"><span className="eyebrow-line" /> CREATOR INTELLIGENCE</div><h1>Creator <em>operations.</em></h1><p className="hero-copy">A verified view of creators identified by LIVE activity, earnings ledger records or reviewed tier assignments.</p></div>
       <div className="people-seal"><span>✧</span><small>CREATOR<br/>OVERSIGHT</small></div>

@@ -32,7 +32,7 @@ export default async function LiveOperationsPage({searchParams}:{searchParams:Pr
   const total=directory?.pagination?.total;
   const next=directory?.pagination?.hasMore===true?"/live-operations?"+new URLSearchParams({q:query,status,offset:String(offset+25)}).toString():null;
   const previous=offset>0?"/live-operations?"+new URLSearchParams({q:query,status,offset:String(Math.max(0,offset-25))}).toString():null;
-  return <AdminShell email={context.user.email} active="/live-operations" breadcrumb="LIVE operations">
+  return <AdminShell email={context.user.email} permissions={context.permissions} active="/live-operations" breadcrumb="LIVE operations">
     <div className="live-ops-heading">
       <div><div className="eyebrow"><span className="eyebrow-line"/> LIVE PLATFORM OVERSIGHT</div><h1>LIVE <em>operations.</em></h1><p className="hero-copy">Monitor room inventory, creator activity, participant presence and reported sessions. This release is read-only; room enforcement actions remain disabled.</p></div>
       <div className="live-ops-seal"><span>◉</span><small>ROOM<br/>INTELLIGENCE</small></div>

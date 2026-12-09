@@ -1,7 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { adminFailureStatus, getAdminContext } from "@/lib/auth/admin";
-export async function proxyAdminRequest(path: string, method: "GET" | "POST" | "PATCH", body?: unknown) {
+export async function proxyAdminRequest(path: string, method: "GET" | "POST" | "PATCH" | "PUT", body?: unknown) {
   const context = await getAdminContext();
   if (!context.ok) return NextResponse.json({ error: context.message }, { status: adminFailureStatus(context.kind) });
   try {

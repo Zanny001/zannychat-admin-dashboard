@@ -2,7 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 export type AdminActor = { email: string; role: "admin" };
 export type AdminContext =
-  | { ok: true; user: AdminActor; accessToken: string; backendUrl: string }
+  | { ok: true; user: AdminActor; accessToken: string; backendUrl: string; permissions: string[] }
   | { ok: false; kind: "setup" | "unauthenticated" | "forbidden" | "unavailable"; message: string };
 export async function getAdminContext(): Promise<AdminContext> {
   const backendUrl = process.env.ZANNYCHAT_BACKEND_URL?.replace(/\/+$/, "");
@@ -21,7 +21,8 @@ export async function getAdminContext(): Promise<AdminContext> {
     if (!accessResponse.ok) return { ok: false, kind: "unavailable", message: "The platform administrator authorization service is temporarily unavailable." };
     const access = await accessResponse.json();
     if (access?.isAdmin !== true) return { ok: false, kind: "forbidden", message: "This administrator identity is not authorized for platform operations." };
-    return { ok: true, user: { email: session?.admin?.email || "Authorized administrator", role: "admin" }, accessToken, backendUrl };
+    const permissions = Array.isArray(access?.permissions) ? access.permissions.filter((value: unknown): value is string => typeof value === "string") : [];
+    return { ok: true, user: { email: session?.admin?.email || "Authorized administrator", role: "admin" }, accessToken, backendUrl, permissions };
   } catch { return { ok: false, kind: "unavailable", message: "The ZannyChat backend could not be reached. No operational data or actions are available." }; }
 }
 export function adminFailureStatus(kind: Exclude<AdminContext, { ok: true }>["kind"]) {

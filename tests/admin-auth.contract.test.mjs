@@ -154,3 +154,32 @@ test("LIVE report review uses same-origin proxy and requires a reason", () => {
   assert.match(proxy, /proxyAdminRequest/);
   assert.doesNotMatch(consoleSource, /terminate|remove participant|ban user/i);
 });
+
+test("staff governance uses protected backend role APIs and preserves payout separation", () => {
+  const page = read("../app/staff/page.tsx");
+  const manager = read("../components/StaffManager.tsx");
+  const proxy = read("../lib/backend/proxy.ts");
+  const route = read("../app/api/platform-admin/staff/[userId]/route.ts");
+  assert.match(page, /\/admin\/platform\/staff/);
+  assert.match(manager, /super_admin/);
+  assert.match(manager, /trust_safety/);
+  assert.match(manager, /payout_reviewer/);
+  assert.match(manager, /LIVE_PAYOUT_ADMIN_USER_IDS/);
+  assert.match(manager, /PLATFORM_ADMIN_USER_IDS/);
+  assert.match(manager, /reason/);
+  assert.match(proxy, /"GET" \| "POST" \| "PATCH" \| "PUT"/);
+  assert.match(route, /isSameOriginMutation/);
+  assert.match(route, /proxyAdminRequest/);
+  assert.doesNotMatch(manager, /type=[\"']password[\"']|service_role_key|SUPABASE_SERVICE_ROLE_KEY|ADMIN_AUTH_JWT_SECRET/i);
+});
+
+test("navigation is filtered by backend-granted staff permissions", () => {
+  const auth = read("../lib/auth/admin.ts");
+  const shell = read("../components/AdminShell.tsx");
+  const overview = read("../app/page.tsx");
+  assert.match(auth, /permissions: string\[\]/);
+  assert.match(auth, /access\?\.permissions/);
+  assert.match(shell, /permissionByHref/);
+  assert.match(shell, /visibleGroups/);
+  assert.match(overview, /permissions=\{context\.permissions\}/);
+});

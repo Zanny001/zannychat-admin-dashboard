@@ -41,7 +41,7 @@ export default async function LiveEconomyPage() {
   const activationReady = rulesData?.activationReady === true;
   const reconciliation = reconciliationData?.reconciliation;
 
-  return <AdminShell email={context.user.email} active="/live-economy" breadcrumb="LIVE economy">
+  return <AdminShell email={context.user.email} permissions={context.permissions} active="/live-economy" breadcrumb="LIVE economy">
       <div className="content">
         <div className="eyebrow"><span className="eyebrow-line" /> LIVE OPERATIONS</div>
         <div className="hero-row"><div><h1>Creator-first<br /><em>economics.</em></h1><p className="hero-copy">Manage the approved revenue-share policy, verified creator tiers and financial integrity checks.</p></div></div>

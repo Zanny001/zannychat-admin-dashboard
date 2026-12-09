@@ -22,7 +22,7 @@ export default async function SafetyPage() {
     readBackendJson<ReportsResponse>(context.backendUrl,context.accessToken,"/admin/platform/safety/reports?limit=25&offset=0"),
     readBackendJson<CasesResponse>(context.backendUrl,context.accessToken,"/admin/platform/safety/cases?limit=25&offset=0"),
   ]);
-  return <AdminShell email={context.user.email} active="/safety" breadcrumb="Trust & Safety">
+  return <AdminShell email={context.user.email} permissions={context.permissions} active="/safety" breadcrumb="Trust & Safety">
     <div className="safety-heading">
       <div><div className="eyebrow"><span className="eyebrow-line" /> TRUST, SAFETY & COMMUNITY HEALTH</div><h1>Protect the <em>community.</em></h1><p className="hero-copy">Review incoming reports, open tracked investigations, document decisions and keep an auditable case history.</p></div>
       <div className="safety-seal"><span>◇</span><small>HUMAN<br/>REVIEW</small></div>

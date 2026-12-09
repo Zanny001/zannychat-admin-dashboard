@@ -30,7 +30,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
   const previous = offset > 0 ? "/audit?" + new URLSearchParams({ actorId, action, offset: String(Math.max(0, offset - 50)) }).toString() : null;
   const next = events.length === 50 ? "/audit?" + new URLSearchParams({ actorId, action, offset: String(offset + 50) }).toString() : null;
 
-  return <AdminShell email={context.user.email} active="/audit" breadcrumb="Audit trail">
+  return <AdminShell email={context.user.email} permissions={context.permissions} active="/audit" breadcrumb="Audit trail">
     <div className="audit-heading">
       <div><div className="eyebrow"><span className="eyebrow-line" /> GOVERNANCE & ACCOUNTABILITY</div><h1>Audit <em>trail.</em></h1><p className="hero-copy">An append-only record of platform administrator access and operational reads. Financial and enforcement actions will be added with their own approval workflows.</p></div>
       <div className="audit-seal"><span>⌁</span><small>IMMUTABLE<br/>HISTORY</small></div>
