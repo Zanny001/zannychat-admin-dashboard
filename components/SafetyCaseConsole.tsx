@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 
 type Report = { report_id: string; reporter_id: string; reporter_name: string | null; reporter_username: string | null; reported_user_id: string; reported_name: string | null; reported_username: string | null; reason: string; created_at: string; case_id: string | null; case_status: string | null; case_severity: string | null };
 type SafetyCase = { case_id: string; report_id: string; status: string; severity: string; category: string; assigned_to: string | null; created_at: string; updated_at: string; reporter_name: string | null; reporter_username: string | null; reported_name: string | null; reported_username: string | null; report_reason: string };
+type Note = { note_id: string; author_id: string; note: string; created_at: string };
 const statuses = ["new","triage","investigating","escalated","resolved","dismissed"];
 const severities = ["low","medium","high","critical"];
 const categories = ["harassment","spam","impersonation","fraud","harmful_content","other"];
@@ -20,11 +21,19 @@ export function SafetyCaseConsole({reports,cases,reportsAvailable,casesAvailable
   const [nextStatus,setNextStatus]=useState<Record<string,string>>({});
   const [reasons,setReasons]=useState<Record<string,string>>({});
   const [notes,setNotes]=useState<Record<string,string>>({});
-  async function run(key:string,task:()=>Promise<unknown>,success:string){
+  const [noteHistory,setNoteHistory]=useState<Record<string,Note[]>>({});
+  const [notesLoading,setNotesLoading]=useState<string|null>(null);
+  async function run(key:string,task:()=>Promise<unknown>,success:string):Promise<boolean>{
     setBusy(key);setMessage(null);
-    try{await task();setMessage({kind:"success",text:success});router.refresh();}
-    catch(error){setMessage({kind:"error",text:error instanceof Error?error.message:"The operation failed."});}
+    try{await task();setMessage({kind:"success",text:success});router.refresh();return true;}
+    catch(error){setMessage({kind:"error",text:error instanceof Error?error.message:"The operation failed."});return false;}
     finally{setBusy(null);}
+  }
+  async function loadNotes(caseId:string){
+    setNotesLoading(caseId);setMessage(null);
+    try{const response=await fetch("/api/platform-safety/cases/"+caseId+"/notes",{cache:"no-store"});const payload=await response.json();if(!response.ok)throw new Error(payload.error||"Notes could not be loaded.");setNoteHistory(current=>({...current,[caseId]:payload.notes||[]}));}
+    catch(error){setMessage({kind:"error",text:error instanceof Error?error.message:"Notes could not be loaded."});}
+    finally{setNotesLoading(null);}
   }
   return <div className="safety-console">
     {message?<div className={"safety-flash "+message.kind} role="status">{message.text}</div>:null}
@@ -48,10 +57,11 @@ export function SafetyCaseConsole({reports,cases,reportsAvailable,casesAvailable
           <label>Reason for change<input value={reasons[item.case_id]||""} onChange={event=>setReasons(current=>({...current,[item.case_id]:event.target.value}))} minLength={5} maxLength={500} placeholder="Required for audit trail"/></label>
           <button className="quiet-button" type="submit" disabled={busy===item.case_id||!(reasons[item.case_id]||"").trim()}>Save status</button>
         </form>
-        <form className="safety-note-form" onSubmit={event=>{event.preventDefault();const note=notes[item.case_id]||"";run(item.case_id+":note",()=>postJson("/api/platform-safety/cases/"+item.case_id+"/notes","POST",{note}),"Internal note saved to the append-only case history.");setNotes(current=>({...current,[item.case_id]:""}));}}>
+        <form className="safety-note-form" onSubmit={event=>{event.preventDefault();const note=notes[item.case_id]||"";void run(item.case_id+":note",()=>postJson("/api/platform-safety/cases/"+item.case_id+"/notes","POST",{note}),"Internal note saved to the append-only case history.").then(ok=>{if(ok)setNotes(current=>({...current,[item.case_id]:""}));});}}>
           <label>Internal case note<textarea value={notes[item.case_id]||""} onChange={event=>setNotes(current=>({...current,[item.case_id]:event.target.value}))} minLength={3} maxLength={2000} rows={2} placeholder="Record investigation context for authorized staff only."/></label>
           <button className="quiet-button" type="submit" disabled={busy===item.case_id+":note"||(notes[item.case_id]||"").trim().length<3}>Add internal note</button>
         </form>
+        <div className="safety-note-history"><button type="button" className="safety-history-toggle" onClick={()=>loadNotes(item.case_id)} disabled={notesLoading===item.case_id}>{notesLoading===item.case_id?"Loading notes…":"View internal note history"}</button>{noteHistory[item.case_id]?<div className="safety-note-list">{noteHistory[item.case_id].length===0?<p>No internal notes have been added.</p>:noteHistory[item.case_id].map(note=><article key={note.note_id}><p>{note.note}</p><small>{new Date(note.created_at).toLocaleString("en-NG")} · Author {note.author_id.slice(0,8)}…</small></article>)}</div>:null}</div>
       </article>)}</div>}
     </section>
   </div>;
