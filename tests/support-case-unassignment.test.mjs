@@ -20,3 +20,20 @@ test("support case proxy forwards explicit null assignment through the authentic
   assert.match(proxy, /proxyAdminRequest\(.*"PATCH", body\)/);
   assert.match(proxy, /isSameOriginMutation/);
 });
+
+
+test("support workspace offers safe quick response templates and labels automated acknowledgements", () => {
+  assert.match(manager, /QUICK_RESPONSES/);
+  assert.match(manager, /Request more detail/);
+  assert.match(manager, /Never send your password or one-time verification code/);
+  assert.match(manager, /ZannyChat automated acknowledgement/);
+  assert.match(manager, /setInternalNote\(false\);setMessage\(item\.body\)/);
+});
+
+
+test("support workspace renders securely signed customer attachments", () => {
+  assert.match(manager, /attachments\?\.length/);
+  assert.match(manager, /attachment\.signedUrl/);
+  assert.match(manager, /target="_blank" rel="noreferrer"/);
+  assert.match(manager, /ZannyChat automated acknowledgement/);
+});
