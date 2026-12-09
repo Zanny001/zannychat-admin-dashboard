@@ -99,20 +99,20 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         <div className="ops-metric-grid">
           <MetricCard label="CALLS STARTED" value={count(data.calls.started)} detail={count(data.calls.accepted)+" accepted · "+count(data.calls.ended)+" ended"}/>
           <MetricCard label="FAILED CALLS" value={count(data.calls.failed)} detail={minutes(data.calls.duration_minutes)+" total connected duration"}/>
-          <MetricCard label="LIVE STREAMS STARTED" value={count(data.live.streams_started)} detail={count(data.live.streams_ended)+" ended in window"/>
-          <MetricCard label="UNIQUE LIVE VIEWERS" value={count(data.live.unique_viewers)} detail={count(data.live.viewer_sessions)+" viewer sessions"/>
-          <MetricCard label="GIFTS SENT" value={count(data.live.gifts_sent)} detail={count(data.live.sparks_spent)+" Sparks spent"/>
-          <MetricCard label="COMMUNITY POSTS" value={count(data.community.posts_created)} detail={count(data.community.channels_created)+" channels created · "+count(data.community.subscriptions_added)+" subscriptions"/>
+          <MetricCard label="LIVE STREAMS STARTED" value={count(data.live.streams_started)} detail={count(data.live.streams_ended)+" ended in window"}/>
+          <MetricCard label="UNIQUE LIVE VIEWERS" value={count(data.live.unique_viewers)} detail={count(data.live.viewer_sessions)+" viewer sessions"}/>
+          <MetricCard label="GIFTS SENT" value={count(data.live.gifts_sent)} detail={count(data.live.sparks_spent)+" Sparks spent"}/>
+          <MetricCard label="COMMUNITY POSTS" value={count(data.community.posts_created)} detail={count(data.community.channels_created)+" channels created · "+count(data.community.subscriptions_added)+" subscriptions"}/>
         </div>
       </section>
       <section className="people-results"><div className="people-results-head"><div><span className="section-kicker">FINANCE & CREATOR ECONOMY</span><h2>Verified transaction aggregates</h2><p>Purchase totals are gross viewer spend; provider fees are shown separately. No currency conversion or payout settlement is inferred.</p></div><span className="section-meta">NGN MINOR UNITS REPORTED AS ₦</span></div>
         <div className="ops-metric-grid">
-          <MetricCard label="VERIFIED SPARK PURCHASES" value={count(data.finance.spark_purchases_verified)} detail={count(data.finance.spark_purchases_refunded)+" refunded purchases in window"/>
+          <MetricCard label="VERIFIED SPARK PURCHASES" value={count(data.finance.spark_purchases_verified)} detail={count(data.finance.spark_purchases_refunded)+" refunded purchases in window"}/>
           <MetricCard label="VERIFIED PURCHASE GROSS" value={money(data.finance.spark_purchase_gross_ngn_minor)} detail="NGN only; paid and not refunded"/>
           <MetricCard label="VERIFIED PROVIDER FEES" value={money(data.finance.verified_provider_fees_ngn_minor)} detail="NGN fees marked verified"/>
-          <MetricCard label="CREATOR PAYOUTS PAID" value={count(data.finance.creator_payouts_paid)} detail={money(data.finance.creator_payouts_paid_ngn_minor)+" paid in window"/>
+          <MetricCard label="CREATOR PAYOUTS PAID" value={count(data.finance.creator_payouts_paid)} detail={money(data.finance.creator_payouts_paid_ngn_minor)+" paid in window"}/>
           <MetricCard label="CREATOR EARNINGS AVAILABLE" value={money(data.finance.creator_earnings_available_ngn_minor)} detail="Ledger entries created in window"/>
-          <MetricCard label="PAYOUT REQUESTS" value={count(data.finance.creator_payouts_requested)} detail={money(data.finance.creator_earnings_pending_ngn_minor)+" pending creator earnings"/>
+          <MetricCard label="PAYOUT REQUESTS" value={count(data.finance.creator_payouts_requested)} detail={money(data.finance.creator_earnings_pending_ngn_minor)+" pending creator earnings"}/>
         </div>
         {currencyBreakdown.length>0?<p className="form-hint">Other verified purchase currencies are kept separate: {currencyBreakdown.map(([currency,minor])=>currency+" "+count(minor)+" minor units").join(" · ")}</p>:null}
       </section>
@@ -120,10 +120,10 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         <div className="ops-metric-grid">
           <MetricCard label="USER REPORTS" value={count(data.trust_safety.user_reports_received)} detail="Report submissions received"/>
           <MetricCard label="CHANNEL REPORTS" value={count(data.trust_safety.channel_reports_received)} detail="Post and comment reports received"/>
-          <MetricCard label="SAFETY CASES OPENED" value={count(data.trust_safety.cases_opened)} detail={count(data.trust_safety.cases_resolved)+" resolved or dismissed"/>
-          <MetricCard label="SUPPORT CASES OPENED" value={count(data.support.cases_opened)} detail={count(data.support.cases_resolved)+" resolved · "+count(data.support.cases_closed)+" closed"/>
+          <MetricCard label="SAFETY CASES OPENED" value={count(data.trust_safety.cases_opened)} detail={count(data.trust_safety.cases_resolved)+" resolved or dismissed"}/>
+          <MetricCard label="SUPPORT CASES OPENED" value={count(data.support.cases_opened)} detail={count(data.support.cases_resolved)+" resolved · "+count(data.support.cases_closed)+" closed"}/>
           <MetricCard label="MEDIAN FIRST RESPONSE" value={minutes(data.support.median_first_response_minutes)} detail="Support cases with a staff response"/>
-          <MetricCard label="ADMIN ACTIONS" value={count(data.operations.admin_actions)} detail={count(data.operations.call_quality_samples)+" call quality samples in window"/>
+          <MetricCard label="ADMIN ACTIONS" value={count(data.operations.admin_actions)} detail={count(data.operations.call_quality_samples)+" call quality samples in window"}/>
         </div>
       </section>
     </>}
