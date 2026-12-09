@@ -291,3 +291,11 @@ test("Support Centre is wired to scoped case APIs and separates internal notes",
   assert.match(shell, /"\/support": "support.read"/);
   assert.match(overview, /href: "\/support"/);
 });
+
+test("Support case workspace includes a server-audited lifecycle timeline", () => {
+  const manager = read("../components/SupportCaseManager.tsx");
+  assert.match(manager, /CASE LIFECYCLE/);
+  assert.match(manager, /detail\.events/);
+  assert.match(manager, /event\.reason/);
+  assert.match(manager, /event\.actor_name/);
+});
