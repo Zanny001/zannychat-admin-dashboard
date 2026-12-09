@@ -389,3 +389,10 @@
 .live-participant-confirm>div{display:flex;justify-content:flex-end;gap:8px}
 .live-participant-message,.live-participant-empty{margin:8px 0;color:#a7b4d1;font-size:9px;line-height:1.6}.live-participant-message.error{color:#ffabb8}
 @media(max-width:760px){.live-participant-popover{right:auto;left:0}}
+
+.live-room-action-stack{display:grid;gap:8px;min-width:150px}
+.live-room-termination{display:grid;gap:7px;min-width:130px}
+.live-room-termination-confirm{max-width:360px}
+.live-room-termination-notice,.live-room-termination-error{margin:0;color:#a7b4d1;font-size:9px;line-height:1.55}
+.live-room-termination-error{color:#ffabb8}
+@media(max-width:760px){.live-room-action-stack{min-width:130px}.live-room-termination-confirm{min-width:min(320px,calc(100vw - 48px))}}
