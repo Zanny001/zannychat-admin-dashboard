@@ -140,3 +140,17 @@ test("LIVE operations directory uses the scoped backend room inventory and exclu
   assert.match(shell, /href: "\/live-operations"/);
   assert.doesNotMatch(page, /livekit_token|room_name\s*:/i);
 });
+
+test("LIVE report review uses same-origin proxy and requires a reason", () => {
+  const page = read("../app/live-operations/page.tsx");
+  const consoleSource = read("../components/LiveReportReviewConsole.tsx");
+  const proxy = read("../app/api/platform-live/reports/[reportId]/route.ts");
+  assert.match(page, /\/admin\/platform\/live\/reports/);
+  assert.match(page, /LiveReportReviewConsole/);
+  assert.match(consoleSource, /Review reason/);
+  assert.match(consoleSource, /resolved/);
+  assert.match(consoleSource, /dismissed/);
+  assert.match(proxy, /isSameOriginMutation/);
+  assert.match(proxy, /proxyAdminRequest/);
+  assert.doesNotMatch(consoleSource, /terminate|remove participant|ban user/i);
+});
