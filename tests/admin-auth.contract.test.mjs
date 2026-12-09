@@ -344,3 +344,11 @@ test("LIVE operations exposes room-scoped participant moderation only to authori
   assert.match(removeProxy, /isSameOriginMutation/);
   assert.match(restoreProxy, /isSameOriginMutation/);
 });
+
+test("LIVE moderation reports push acceptance without claiming push delivery", () => {
+  const manager = read("../components/LiveParticipantManager.tsx");
+  assert.match(manager, /Expo accepted/);
+  assert.match(manager, /delivery is not guaranteed/);
+  assert.match(manager, /no registered push device/);
+  assert.match(manager, /push delivery was not confirmed/);
+});
