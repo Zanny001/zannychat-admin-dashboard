@@ -3,11 +3,11 @@ import { SignOutButton } from "@/components/SignOutButton";
 
 const groups = [
   { label: "COMMAND", items: [{ href: "/", icon: "⌂", label: "Overview" }] },
+  { label: "PEOPLE", items: [{ href: "/people", icon: "♙", label: "People & creators" }] },
   { label: "PLATFORM", items: [{ href: "/platform-health", icon: "◉", label: "Platform health" }] },
   { label: "LIVE & REVENUE", items: [{ href: "/live-economy", icon: "◈", label: "LIVE economy" }] },
 ];
 const planned = [
-  { icon: "♙", label: "People & creators" },
   { icon: "◇", label: "Trust & Safety" },
   { icon: "▣", label: "Content & channels" },
   { icon: "◌", label: "Calls & realtime" },
