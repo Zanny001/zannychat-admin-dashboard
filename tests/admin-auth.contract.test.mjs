@@ -279,12 +279,12 @@ test("Support Centre is wired to scoped case APIs and separates internal notes",
   const shell = read("../components/AdminShell.tsx");
   const overview = read("../app/page.tsx");
   assert.match(page, /\/admin\/platform\/support\/cases/);
-  assert.match(page, /support.read/);
+  assert.match(shell, /support.read/);
   assert.match(manager, /Internal note/);
   assert.match(manager, /Reply to user/);
   assert.match(manager, /reason of at least 5 characters/);
   assert.match(manager, /internalNote/);
-  assert.match(queue, /isSameOriginMutation/);
+  assert.match(queue, /proxyAdminRequest/);
   assert.match(detail, /isSameOriginMutation/);
   assert.match(messages, /isSameOriginMutation/);
   assert.match(assignees, /support\/assignees/);
