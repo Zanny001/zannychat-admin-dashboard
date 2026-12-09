@@ -24,7 +24,7 @@ export default async function LiveEconomyPage() {
   }
 
   const [rulesData, tiersData, auditData, reconciliationData] = await Promise.all([
-    readBackendJson<{ rules?: Rule[] }>(context.backendUrl, context.accessToken, "/live/admin/reward-policy/rules"),
+    readBackendJson<{ rules?: Rule[]; activationReady?: boolean }>(context.backendUrl, context.accessToken, "/live/admin/reward-policy/rules"),
     readBackendJson<{ assignments?: Assignment[] }>(context.backendUrl, context.accessToken, "/live/admin/reward-policy/tiers"),
     readBackendJson<{ audit?: Audit[] }>(context.backendUrl, context.accessToken, "/live/admin/reward-policy/tiers/audit"),
     readBackendJson<{ reconciliation?: Reconciliation; runtimeConfiguration?: Record<string, boolean> }>(context.backendUrl, context.accessToken, "/live/admin/economy-reconciliation"),
