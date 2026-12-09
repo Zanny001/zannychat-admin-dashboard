@@ -32,8 +32,8 @@ export function LiveRoomTermination({streamId,roomStatus,canTerminate}:{streamId
   {notice?<p className="live-room-termination-notice" role="status">{notice}</p>:null}
   {error?<p className="live-room-termination-error" role="alert">{error}</p>:null}
   {confirm?<div className="live-participant-confirm live-room-termination-confirm">
-   <strong>Terminate this entire LIVE room?</strong>
-   <p>This ends the broadcast for everyone, stops active replay Egress, deletes the LiveKit room and records an audited reason. This does not suspend the creator or participants.</p>
+   <strong>{retryAvailable?"Retry LIVE media cleanup?":"Terminate this entire LIVE room?"}</strong>
+   <p>{retryAvailable?"The broadcast is already ended. This retries replay Egress shutdown and LiveKit room deletion; it does not create a second end event.":"This ends the broadcast for everyone, stops active replay Egress, deletes the LiveKit room and records an audited reason. This does not suspend the creator or participants."}</p>
    <label>Reason for termination<input value={reason} onChange={e=>setReason(e.target.value)} maxLength={500} placeholder="Required for the audit trail"/></label>
    <div><button type="button" className="quiet-button" onClick={()=>setConfirm(false)} disabled={busy}>Cancel</button><button type="button" className="live-action-danger" onClick={submit} disabled={busy||reason.trim().length<5}>{busy?"Working…":"Confirm end room"}</button></div>
   </div>:null}
