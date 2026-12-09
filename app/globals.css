@@ -363,3 +363,11 @@
 .support-timeline-event-head{display:flex;justify-content:space-between;gap:10px;color:#c4cbea;font-size:9px;text-transform:capitalize}
 .support-timeline-event-head span{color:#7784a3;white-space:nowrap}
 .support-timeline-event p,.support-timeline-empty{margin:4px 0 0;color:#8e9ab8;font-size:9px;line-height:1.5}
+
+.support-metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.support-metric-card{display:grid;gap:7px;min-width:0;padding:16px;border:1px solid rgba(151,164,211,.14);border-radius:14px;background:linear-gradient(145deg,rgba(22,29,54,.76),rgba(10,15,31,.9))}
+.support-metric-card span{color:#909bb8;font-size:8px;font-weight:800;letter-spacing:.11em}
+.support-metric-card strong{color:#f0f2ff;font-size:23px;letter-spacing:-.04em;font-weight:700;overflow-wrap:anywhere}
+.support-metric-card small{color:#7f8ba9;font-size:9px;line-height:1.5}
+@media(max-width:900px){.support-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.support-metrics-grid{grid-template-columns:1fr 1fr}.support-metric-card{padding:12px}.support-metric-card strong{font-size:19px}}
