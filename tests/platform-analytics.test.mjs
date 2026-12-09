@@ -18,7 +18,7 @@ test("analytics is visible only to the platform.analytics.read permission", () =
 
 test("analytics consumes the real backend aggregate endpoint and supports 7/30 day windows", () => {
   assert.match(page, /\/admin\/platform\/analytics\?days=/);
-  assert.match(page, /searchParams\.days === "30"/);
+  assert.match(page, /params\.days === "30"/);
   assert.match(page, /href="\/analytics\?days=7"/);
   assert.match(page, /href="\/analytics\?days=30"/);
   assert.match(page, /daily_activity/);
