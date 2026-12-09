@@ -113,74 +113,75 @@ Visual direction: Crown Aurora — deep ink/navy foundations, restrained violet-
 - Existing general routes for safety reports, account deletion, calls, channels and discovery are user-facing APIs, not a complete staff-admin API.
 - Therefore user management, moderation case management, support, broad analytics, content operations, staff RBAC and full observability require designed backend contracts and tests before corresponding UI controls can be called operational.
 
-## Live milestone tracker — 2026-12-09 (continuation checkpoint)
+## Live milestone tracker — 2026-12-09 (current continuation point)
 
-Continue from the first incomplete workstream. Do not restart completed modules or claim a page is operational until its backend contract, authorization, CI, deployment and authenticated production smoke test are verified.
+Continue from the first incomplete item. Preserve completed work and do not claim production availability until the relevant deployment and authenticated smoke test pass.
 
 | Workstream | State | Evidence |
 |---|---|---|
-| Crown Aurora command-centre shell and responsive overview | Merged; production READY | Admin PR #8/#9 |
-| Platform-admin authentication and overview aggregates | Complete | Backend PR #279; dashboard PR #10 |
-| People directory | Merged; latest verified production code | Backend PR #280; dashboard PR #11 |
-| People account detail and activity intelligence | Backend deployed; dashboard merged, production deployment pending | Backend PRs #289/#290; migrations 20261209162500 and 20261209162600; Render dep-dcco8a17lnhs73ap7nn0; dashboard PR #23 |
-| Creator Operations directory | Merged; latest verified production code | Migration 20261209155020; backend PR #283; dashboard PR #16 |
-| Append-only admin audit ledger and explorer | Merged; latest verified production code | Migration 20261209153633; backend PR #281; dashboard PR #12 |
-| Trust & Safety investigations | Merged; latest verified production code | Migrations 20261209154123, 20261209154507; backend PR #282; dashboard PR #14 |
-| LIVE room directory and report review | Merged; latest verified production code | Migrations 20261209155359, 20261209155628; backend PRs #284/#285; dashboard PR #17 |
-| Staff access governance and scoped RBAC | Merged; latest verified production code | Backend PR #286; dashboard staff module merged |
-| Channels & Content operations | Latest verified Vercel production build | Backend PR #287; dashboard PR #20; Vercel dpl_9ac76p2b5Q7HFPzfCR7LCU8NnJmd READY |
-| Calls & Realtime operations register | Backend deployed; dashboard merged, production deployment pending | Migration 20261209162000; backend PR #288; dashboard PR #21 |
-| Redacted call error telemetry | Backend deployed; dashboard merged, production deployment pending | Migration 20261209165000; backend PR #292; Render dep-dccoeop7lnhs73apluj0 (later deactivated by newer deploy); dashboard PR #27 |
-| Administrator session security and revocation | Backend deployed; dashboard merged, production deployment pending | Migrations 20261209163000 and 20261209163200; backend PR #291; dashboard PR #25 and #28 |
-| Support case management backend | Deployed on Render | Migration 20261209165500; backend PR #293; Render dep-dccojn6417fc73cku6a0 (later deactivated by newer deploy) |
-| Support assignee directory | Deployed on Render | Migration 20261209165600; included in backend PR #293 |
-| Support case lifecycle timeline | Backend deployed; dashboard merged, production deployment pending | Migration 20261209165700; backend PR #295 merged as 890190b7b9b9c6412f0249cf6ac73a5e5182cb90; Render dep-dccomtsipgvc738rn2o0 LIVE; dashboard PR #31 merged as 7ed4a26f3e25593ee80e1fd15a5a245bfc9917a8 |
-| Support user experience in mobile app | Frontend implementation in CI; not merged yet | Frontend PR #406; current head fa590284fa7487851482e1f90ec513e087fce166; dependency and frontend-quality checks pass; client-quality and bundle-exposure audits still running |
-| Live ICE/TURN quality telemetry and incident drill-down | Partial | Aggregated allow-listed client error classes are persisted and summarized; no ICE candidate, packet loss, jitter or per-call network quality telemetry exists yet |
-| Account restriction and appeal workflows | Not started | No complete audited enforcement + appeal/reversal workflow |
-| LIVE room termination and participant moderation | Not started | Room inventory and report review exist; no safe enforcement action APIs |
-| Advanced security operations | Partial | Session revocation exists; MFA/step-up, access review, break-glass and incident response remain |
-| Operational alert inbox and advanced platform intelligence | Not started | Requires verified telemetry, alert ownership, severity and runbook contracts |
+| Crown Aurora command-centre shell, responsive overview and premium navigation | Merged | Admin PRs #8/#9 |
+| Platform-admin authentication and overview aggregates | Merged | Backend PR #279; dashboard PR #10 |
+| People directory and profile intelligence | Backend and dashboard merged; production deployment pending for latest additions | Backend PRs #280/#289/#290; dashboard PRs #11/#23 |
+| Creator Operations directory | Backend and dashboard merged | Supabase migration 20261209155020; backend PR #283; dashboard PR #16 |
+| Append-only admin audit ledger and explorer | Backend and dashboard merged | Migration 20261209153633; backend PR #281; dashboard PR #12 |
+| Trust & Safety investigations | Backend and dashboard merged | Migrations 20261209154123/20261209154507; backend PR #282; dashboard PR #14 |
+| LIVE room directory and report review | Backend and dashboard merged | Migrations 20261209155359/20261209155628; backend PRs #284/#285; dashboard PR #17 |
+| LIVE participant moderation and viewer restoration | Backend deployed; dashboard merged | Migration 20261209170100; backend PR #299; Render deployment dep-dccp176417fc73clqbb0; dashboard PR #36 |
+| Staff access governance and scoped RBAC | Merged | Backend PR #286; dashboard staff module |
+| Channels & Content operations | Merged; previous Vercel production build READY | Backend PR #287; dashboard PR #20; Vercel dpl_9ac76p2b5Q7HFPzfCR7LCU8NnJmd |
+| Calls & Realtime operations register | Backend and dashboard merged; production deployment pending | Migration 20261209162000; backend PR #288; dashboard PR #21 |
+| Redacted call error telemetry | Backend and dashboard merged; production deployment pending | Migration 20261209165000; backend PR #292; dashboard PR #27 |
+| Administrator session registry and revocation | Backend and dashboard merged; production deployment pending | Migrations 20261209163000/20261209163200; backend PR #291; dashboard PRs #25/#28 |
+| Support case lifecycle, private notes, assignees and case timeline | Backend deployed; dashboard merged | Migrations 20261209165500/20261209165600/20261209165700; backend PRs #293/#295 |
+| Support response and resolution metrics | Backend deployed; dashboard merged | Migration 20261209165900; backend PR #297; dashboard PR #34 |
+| Customer support push notifications | Backend deployed; dashboard feedback merged | Backend PR #298; dashboard PR #35 |
+| In-app customer Support Centre | Frontend code merged; not yet released to installed production app | Frontend PRs #406/#407; frontend main 0ccd4c7aa47b73882437bea65a16a89018b19b7c |
+| Support message author retention | Supabase migration applied; code tracked in backend main | Migration 20261209165800; backend PR #296 |
+| Whole-room LIVE termination | Not implemented | Requires replay finalization, egress cleanup, audit and recovery controls |
+| Account restrictions and appeals | Not implemented | Must include enforcement at API/domain boundaries, expiry, appeal and reversal |
+| Calls quality telemetry | Partial | Error-class telemetry exists; RTT/jitter/packet-loss/connection setup metrics not yet instrumented |
+| Advanced security | Partial | Session revocation exists; MFA/step-up, access review and break-glass remain |
+| Platform alert inbox and business intelligence | Not implemented | Requires trustworthy event/metric contracts and runbooks |
 
 ### Current verified deployment state
 
-- Admin main commit: 7ed4a26f3e25593ee80e1fd15a5a245bfc9917a8.
-- Latest Vercel production deployment visible: dpl_9ac76p2b5Q7HFPzfCR7LCU8NnJmd, READY, commit f194ae767e49e66c0707aa5257119b5a92ca4c0e (Channels & Content console).
-- No Vercel deployment exists yet for main commit 7ed4a26f3e25593ee80e1fd15a5a245bfc9917a8. Calls & Realtime, diagnostics, People account detail, Admin Sessions and Support Centre are merged and CI-passing but not verified live on the production domain.
-- Manual Vercel deployment API previously returned HTTP 402 after the daily deployment allowance was exceeded. Git-linked project is confirmed, but automatic deployment for recent main commits has not appeared. Do not repeatedly retry manual deployment creation.
-- Backend main includes staff RBAC, content operations, Calls & Realtime, account detail, revocable admin sessions, redacted diagnostics and support case management. Latest Render deployment dep-dccomtsipgvc738rn2o0 is LIVE on commit 890190b7b9b9c6412f0249cf6ac73a5e5182cb90.
-- Support case tables are private and RLS-enabled; anon/authenticated cannot execute support RPCs; service_role can. Super-admin has support.read/manage. One enabled support assignee (the configured super-admin) was found. No support cases or messages were inserted into production.
-- User support APIs derive identity from the authenticated session and return only the user's own cases. Internal staff notes and staff-only lifecycle reasons are excluded from user APIs.
-- Admin support queue supports search, priority/status filters, staff assignment, reason-required updates, public replies, internal notes and a per-case lifecycle timeline. Support-agent permissions remain isolated from payout and LIVE economy.
-- Admin session registry has RLS enabled; anon/authenticated cannot execute registry functions; service_role can. New independent-admin logins register hashed session identifiers and validate revocation state on every protected request. Existing pre-registry tokens remain valid until expiry; after dashboard deployment, sign out and sign in once to create a registered session.
-- Account-detail RPC is SECURITY INVOKER and service_role-only. profiles.status is user-authored profile text and is excluded from admin detail.
-- Calls RPC is SECURITY INVOKER and service_role-only; production read-only smoke query returned 50 of 105 call records.
-- Diagnostic telemetry stores only allow-listed sector, route, platform, error class, phase and timestamps; no user ID, email, IP, URL, message body, component stack or media data. Retention is 30 days.
-- Support case tables and messages are private; customer APIs cannot retrieve internal notes or staff-only lifecycle reasons.
+- Backend main: 28841bdbbedf279957860a37b49df7b2c7cc703a.
+- Admin dashboard main: ee5d72b680bb351f983d816eab9660c4e750dd85.
+- Mobile frontend main: 0ccd4c7aa47b73882437bea65a16a89018b19b7c.
+- Render LIVE participant moderation deployment: dep-dccp176417fc73clqbb0; verify final deployment status and health logs before any live-room action.
+- LIVE participant moderation permission is granted only to super_admin and trust_safety. Current configured super-admin permission check passed.
+- Production currently has zero active LIVE rooms, zero joined viewer/guest participant rows and zero blocked participant rows. Therefore, the new removal/restore workflow has passed CI and schema/permission checks but has not been exercised against a real active production room. Do not create fake live participants to test it.
+- Support metrics currently show zero support cases/backlog and null median response/resolution values because no support requests have been submitted. No synthetic support records were inserted.
+- Support case tables are private and RLS-enabled. User APIs derive user identity from authenticated session and only return that user's cases. Internal notes and staff-only lifecycle reasons are excluded from customer APIs.
+- Public staff support replies trigger a generic Expo push attempt. The payload contains case/message identifiers and generic text only; no private message body. Internal notes do not trigger push. Expo acceptance is not equivalent to confirmed device delivery.
+- Mobile Help screen and push deep-link source are merged and passed CI, but no EAS production build or store release has been created. Do not claim users have received the new app UI yet.
+- Latest Vercel deployments returned for the admin project are READY previews only (latest: dpl_GvnVMwFAKooWtr8UphiafVBmaHdE, branch feat/admin-live-participant-controls). The latest known production deployment remains dpl_9ac76p2b5Q7HFPzfCR7LCU8NnJmd on the earlier Channels & Content code. There is no verified production deployment for admin main ee5d72b680bb351f983d816eab9660c4e750dd85.
+- Manual Vercel deployment creation previously returned HTTP 402 after the daily deployment allowance was exceeded. Do not repeatedly retry manual deployments; investigate Git production-branch/auto-deploy settings and retry after the allowance resets.
+- Dashboard production smoke tests for Support Centre, LIVE participant controls, Admin Sessions, People account detail and Calls & Realtime remain pending until the correct main deployment is READY.
 
 ### Exact continuation point
 
-1. Verify Vercel deployment for main commit 7ed4a26f3e25593ee80e1fd15a5a245bfc9917a8 reaches READY. Then smoke-test People account detail, Calls & Realtime diagnostics, Admin Sessions and Support Centre using real authorized roles.
-2. After the mobile support PR passes all checks, merge it and run the app release audit; do not claim it is available to users until an app release is built and delivered.
-3. Sign out/in once after dashboard deployment and verify Admin Sessions lists the registered session; test revoking a secondary session and confirm its next protected request is rejected.
-4. Continue Calls & Realtime with trustworthy ICE/TURN, packet-loss, jitter, connection duration and LiveKit health telemetry; never collect media, signaling payloads or private conversation content.
-5. Add support notifications, response/resolution metrics and attachment handling only with privacy, retention and abuse controls. Do not invent SLA targets.
-6. Add LIVE enforcement only after action-specific permissions, reason capture, idempotency, safety checks, audit, reversal/appeal and integration tests.
-7. Add account restriction/appeal workflows with policy, expiry, evidence, audit and reversal requirements; never treat user-authored profile text as account status.
-8. Complete advanced security: MFA/step-up, access review, break-glass controls and two-person approval for high-risk actions.
-9. Build actionable alerts and platform intelligence only from verified telemetry; each alert needs severity, impact, owner and runbook.
-10. After each workstream: update this tracker, run CI, merge only a clean passing PR, verify Render/Vercel deployment, and perform authenticated production smoke checks.
+1. Verify Render dep-dccp176417fc73clqbb0 is LIVE and inspect startup/health logs. Do not attempt participant removal while production has no active rooms.
+2. Resolve Vercel's missing main-branch production deployment. Confirm production branch is main, Git auto-deploy is enabled and environment variables remain configured; do not replace the project or domain.
+3. After deployment, sign out/in once and smoke-test admin session registration/revocation, Support Centre metrics/queue/case timeline, People detail, Calls & Realtime and LIVE room participant directory.
+4. Test LIVE participant removal/restoration only during a real active test stream with an authorized moderator, recording whether LiveKit disconnect was confirmed. Never manufacture production participants.
+5. Complete whole-room termination only after implementing safe replay/egress finalization, cleanup, reason capture, idempotency, audit and recovery/restore behavior.
+6. Continue Calls & Realtime with privacy-safe RTT, jitter, packet loss, connection setup duration and disconnect metrics. Do not collect ICE candidate strings, signaling payloads, media, private messages or user IPs.
+7. Add account restrictions only when enforcement is wired into every affected domain endpoint and an audited appeal/reversal path exists.
+8. Complete MFA/step-up, access reviews, break-glass controls and dual approval for high-risk actions.
+9. Add support notifications, metrics and attachments only with clear delivery semantics, privacy, retention and abuse controls; no invented SLA targets.
+10. Build operational alerts and business intelligence only from verified telemetry, with severity, owner and runbook.
+11. Update this tracker after every merge with commit IDs, CI, deployment IDs and smoke-test results.
 
 ### Security guardrails
 
-- Platform access is governed by backend staff RBAC; navigation and command-centre module cards are filtered by backend-granted permissions.
-- PLATFORM_ADMIN_USER_IDS is only the super-admin bootstrap/override boundary. It does not silently grant payout-review or LIVE economy permissions.
-- LIVE_ECONOMY_ADMIN_USER_IDS, LIVE_PAYOUT_ADMIN_USER_IDS and LIVE_PAYOUTS_ENABLED remain independent; do not alter them as part of platform-admin work.
-- Service-role credentials remain server-side. Admin RPCs are SECURITY INVOKER and service-role-only where used.
-- Reads that expose operational data are bounded, paginated and audited.
-- Calls operations exposes participant display names, call type, lifecycle status and timestamps only; never expose audio/video, signaling payloads, recordings or internal media identifiers.
-- Account detail omits user-authored profile status text, contact details, private messages and media credentials.
-- Session registry stores SHA-256 hashes of session identifiers, not bearer tokens. Session list/revoke is restricted to the signed-in administrator's own account and audited.
-- Diagnostic telemetry is allow-listed, redacted, identity-free and time-limited.
-- Support case tables and messages are private; customer APIs cannot retrieve internal notes or staff-only lifecycle reasons.
-- No fake users, metrics, alerts, moderation outcomes, support cases or finance totals.
+- Backend RBAC is authoritative; frontend navigation filtering is not authorization.
+- Platform access, LIVE economy, payout review and LIVE participant moderation are separate permission scopes.
+- LIVE participant removal is scoped to one room and does not suspend the account. Creator removal is rejected. Removed guests require a new creator invitation; blocked viewers can be restored with an audited reason.
+- If database blocking succeeds but LiveKit disconnect cannot be confirmed, the endpoint returns a partial failure and the operator must retry; never claim a completed disconnect.
+- Internal LiveKit room names and media credentials remain server-side.
+- Support tables/messages remain private; internal notes never reach customer APIs or push payloads.
+- Support messages are not copied into audit metadata.
+- Session registry stores hashes of session identifiers, not bearer tokens.
+- Diagnostics are allow-listed, redacted and time-limited.
+- No fake users, support cases, reports, calls, live participants, financial balances or platform metrics.
