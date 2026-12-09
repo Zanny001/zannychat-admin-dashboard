@@ -27,7 +27,7 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
   const previous = offset > 0 ? "/people?q=" + encodeURIComponent(query) + "&offset=" + Math.max(0, offset - 25) : null;
   const next = directory?.pagination?.hasMore === true ? "/people?q=" + encodeURIComponent(query) + "&offset=" + (offset + 25) : null;
 
-  return <AdminShell email={context.user.email} active="/people" breadcrumb="People & creators">
+  return <AdminShell email={context.user.email} active="/people" breadcrumb="People directory">
     <div className="people-heading">
       <div><div className="eyebrow"><span className="eyebrow-line" /> PEOPLE INTELLIGENCE</div><h1>People <em>directory.</em></h1><p className="hero-copy">Find accounts and creators using verified profile records. This first release is read-only; no account changes are implied.</p></div>
       <div className="people-seal"><span>♙</span><small>IDENTITY<br/>LOOKUP</small></div>
