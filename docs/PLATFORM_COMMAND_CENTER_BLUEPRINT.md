@@ -119,19 +119,35 @@ This is the canonical continuation point. Continue from the first incomplete ite
 
 | Workstream | State | Evidence |
 |---|---|---|
-| Platform command-centre architecture | Complete | Admin PR #8 merged as `189cd0be76d971a8413ca6dab82cfa0aa3a583d3` |
-| Crown Aurora shell and responsive overview | Complete | Admin PR #9 merged as `d23ca2c0f53aea58807494cd5556bd2c6d8dfe3d`; Vercel production deployment READY |
-| Backend platform-admin access and aggregate overview | Merged; production rollout in progress | Backend PR #279 merged as `93867d6e03ca9af75948135dfc958dc4a99d5273`; `PLATFORM_ADMIN_USER_IDS` saved in Render; env-pickup deploy `dep-dccn8r0ae00c73a9naq0` |
-| Dashboard platform-access integration and real overview totals | CI passed; awaiting backend rollout before merge | Admin PR #10; preview deployment READY; do not merge until backend deploy is live |
-| Trust & Safety case lifecycle | Not started | Existing `reports` table is intake-only; it has no staff case workflow |
-| People and creator operations | Not started | Need scoped read model and explicit action APIs |
-| LIVE operations expansion | Not started | Existing economy controls remain; full room operations require dedicated staff APIs |
-| Finance, support, staff governance and audit explorer | Not started | Requires separate scopes, audit model and maker-checker controls |
+| Platform command-centre architecture | Complete | Admin PR #8 merged; architecture baseline recorded |
+| Crown Aurora shell and responsive overview | Complete | Admin PR #9 merged; production deployment `dpl_8oXnsjAcMnSxnJqdoUssh7BXKYyi` READY |
+| Platform-admin access and overview API | Complete | Backend PR #279 merged; Render deployment `dep-dccn8r0ae00c73a9naq0` LIVE |
+| Dashboard platform access and verified totals | Merged; production READY | Admin PR #10 merged; deployment `dpl_M6qVcBTuYYoEAgHH2a44aXuEy6dq` READY |
+| People & creators read-only directory | Code merged; production deploy blocked by Vercel quota | Backend PR #280 merged; Render deployment `dep-dccna949v7es73b0ufb0` LIVE. Admin PR #11 merged; production deployment not yet created |
+| Private append-only admin audit ledger | Complete in production | Supabase migration `20261209153633`; backend PR #281 merged; Render deployment `dep-dccnc3jtqb8s73bgjgt0` LIVE. Service-role write/read test succeeded |
+| Audit trail explorer | Code merged; production deploy blocked by Vercel quota | Admin PR #12 merged; dashboard CI passed |
+| Trust & Safety case lifecycle | Next backend work | Current reports table remains immutable intake; no staff case status/assignment/notes/enforcement lifecycle yet |
+| People account actions and creator operations | Not started | Read-only profile lookup exists; no suspend/restrict/restore controls |
+| LIVE operations expansion | Not started | Existing LIVE economy permissions and payout review separation must remain |
+| Finance, support, content, realtime and staff RBAC | Not started | Requires dedicated scoped APIs, audit and approval controls |
+
+### Current production deployment constraint
+
+On 2026-12-09, a manual Vercel deployment request for the merged People directory commit was rejected with HTTP 402: the Vercel free API deployment allowance had exceeded 100 deployments for the day, with a 24-hour retry window. No billing or plan changes were made. Existing production remains on the PR #10 deployment until Vercel's deployment allowance resets or the account owner resolves the limit. Do not repeatedly retry deployment creation while the quota is exhausted.
 
 ### Exact continuation point
 
-1. Finish and verify Render deployment `dep-dccn8r0ae00c73a9naq0`, which must pick up `PLATFORM_ADMIN_USER_IDS`.
-2. Merge Admin PR #10 only after backend production is live; verify dashboard production deploy and platform access.
-3. Continue implementing the staff Trust & Safety case lifecycle with immutable report intake, restricted internal notes, scoped review actions and append-only audit. Do not expose the current user-facing report table as an admin queue.
-4. Continue People/Creators and LIVE operations using the same backend-enforced permission and audit pattern.
-5. Keep this tracker updated with merged commit IDs, CI results and deployment IDs after each meaningful completion.
+1. Continue with Trust & Safety backend case lifecycle and staff workflows, building on the private append-only audit ledger.
+2. Finish and merge the audit explorer UI is already complete in Admin PR #12; after backend live and quota reset, deploy current admin main and verify production.
+3. Deploy Admin PR #11's People directory from current main after Vercel quota reset; verify search/pagination against Render's live `/admin/platform/users`.
+4. Implement role-scoped user/creator investigations and controlled account actions only with reason capture, idempotency and durable audit.
+5. Continue LIVE operations, finance, support, content and staff access governance with separate permission scopes.
+6. Update this tracker after each merge/deployment with commit IDs, CI result, deployment ID and smoke-test outcome.
+
+### Security guardrails that remain active
+
+- `PLATFORM_ADMIN_USER_IDS` grants platform command-centre access; it does not grant LIVE economy or payout-review permissions.
+- `LIVE_ECONOMY_ADMIN_USER_IDS` remains separate.
+- `LIVE_PAYOUT_ADMIN_USER_IDS` and `LIVE_PAYOUTS_ENABLED` remain unchanged.
+- Audit records are append-only and private; browser code never receives service-role credentials.
+- No user, report, financial or activity metrics are fabricated.
