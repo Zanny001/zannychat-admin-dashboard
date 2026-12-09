@@ -3,44 +3,45 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8");
 
-test("staff access verifies Supabase identity and the backend LIVE economy allowlist", () => {
+test("admin identity uses the independent backend session and no Supabase Auth", () => {
   const auth = read("../lib/auth/admin.ts");
-  assert.match(auth, /supabase\.auth\.getUser\(\)/);
+  const login = read("../app/api/auth/login/route.ts");
+  const logout = read("../app/api/auth/logout/route.ts");
+  assert.match(auth, /zannychat_admin_session/);
+  assert.match(auth, /\/admin-auth\/session/);
   assert.match(auth, /\/live\/admin\/reward-policy\/access/);
-  assert.match(auth, /access\?\.isAdmin !== true/);
-  assert.match(auth, /Authorization: "Bearer " \+ accessToken/);
-  assert.doesNotMatch(auth, /service_role|SERVICE_ROLE/i);
+  assert.doesNotMatch(auth, /supabase|createSupabase/i);
+  assert.match(login, /\/admin-auth\/login/);
+  assert.match(login, /httpOnly: true/);
+  assert.match(login, /sameSite: "strict"/);
+  assert.match(logout, /maxAge: 0/);
 });
 
-test("browser code uses only the public Supabase anon or publishable key", () => {
-  const client = read("../lib/supabase/client.ts");
-  const example = read("../.env.example");
-  assert.match(client, /NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY/);
-  assert.match(client, /NEXT_PUBLIC_SUPABASE_ANON_KEY/);
-  assert.doesNotMatch(client, /SERVICE_ROLE|service_role/i);
-  assert.match(example, /NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY/);
-  assert.doesNotMatch(example, /SERVICE_ROLE|service_role/i);
-});
-
-test("mutating proxy routes enforce same-origin and server-side authorization", () => {
+test("dashboard keeps the backend token server-side and proxies protected requests", () => {
   const proxy = read("../lib/backend/proxy.ts");
+  const auth = read("../lib/auth/admin.ts");
+  assert.match(proxy, /getAdminContext\(\)/);
+  assert.match(proxy, /Authorization: "Bearer " \+ context.accessToken/);
+  assert.match(proxy, /cache: "no-store"/);
+  assert.match(auth, /cookies\(\)/);
+  assert.doesNotMatch(auth, /localStorage|sessionStorage/);
+});
+
+test("mutating routes enforce same-origin and payout review stays separate", () => {
   const tier = read("../app/api/live-economy/tiers/[creatorId]/route.ts");
   const rules = read("../app/api/live-economy/rules/route.ts");
-  assert.match(proxy, /getAdminContext\(\)/);
-  assert.match(proxy, /Authorization: "Bearer " \+ context\.accessToken/);
-  assert.match(proxy, /cache: "no-store"/);
-  assert.match(tier, /isSameOriginMutation/);
-  assert.match(rules, /isSameOriginMutation/);
-});
-
-test("payout review is not proxied through the LIVE economy admin permission", () => {
-  const files = ["../app/api/live-economy/rules/route.ts","../app/api/live-economy/tiers/route.ts","../app/api/live-economy/tiers/[creatorId]/route.ts"].map(read).join("\n");
+  const files = [tier, rules].join("\n");
+  assert.match(files, /isSameOriginMutation/);
   assert.doesNotMatch(files, /payout-review|LIVE_PAYOUT_ADMIN_USER_IDS/);
 });
 
-test("Next proxy refreshes Supabase SSR sessions using verified user lookup", () => {
+test("deployment examples expose only the dashboard backend URL", () => {
+  const example = read("../.env.example");
+  assert.match(example, /ZANNYCHAT_BACKEND_URL/);
+  assert.doesNotMatch(example, /SUPABASE|ADMIN_AUTH_JWT_SECRET|ADMIN_AUTH_USERS/);
+});
+
+test("Supabase SSR proxy refresh is removed", () => {
   const proxy = read("../proxy.ts");
-  assert.match(proxy, /supabase\.auth\.getUser\(\)/);
-  assert.match(proxy, /request\.cookies\.getAll\(\)/);
-  assert.match(proxy, /response\.cookies\.set/);
+  assert.doesNotMatch(proxy, /supabase|createServerClient/);
 });

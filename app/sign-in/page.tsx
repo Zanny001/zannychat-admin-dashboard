@@ -9,8 +9,8 @@ export default async function SignInPage() {
   if (context.kind === "setup") redirect("/setup-required");
   return <main className="auth-page"><section className="auth-card">
     <Link className="brand auth-brand" href="/"><span className="brand-mark">♛</span><span><strong>ZannyChat</strong><small>CONTROL ROOM</small></span></Link>
-    <span className="eyebrow">STAFF AUTHENTICATION</span><h1>Welcome<br /><em>back.</em></h1>
-    <p className="hero-copy">Sign in with your ZannyChat staff account. Administrator permissions are checked independently by the backend.</p>
-    <SignInForm /><p className="auth-foot">Protected operations · Audited access · No client-side role trust</p>
+    <span className="eyebrow">INDEPENDENT ADMIN AUTHENTICATION</span><h1>Welcome<br /><em>back.</em></h1>
+    <p className="hero-copy">Sign in with your dedicated ZannyChat administrator credentials. This login is separate from your ZannyChat app and Supabase account.</p>
+    <SignInForm /><p className="auth-foot">Private admin session · Backend verified · No shared app password</p>
   </section></main>;
 }

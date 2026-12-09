@@ -1,19 +1,21 @@
 # ZannyChat Admin Dashboard
 
-A dedicated operations console for ZannyChat staff. This application is maintained separately from the mobile client and backend.
+A dedicated operations console for ZannyChat staff, maintained separately from the mobile client and application backend.
 
 ## Product direction
 
 - Crown Aurora visual language: deep navy surfaces, restrained violet/cyan aurora accents, and subtle crown-gold highlights.
 - Responsive operations workspace with accessible mobile layouts.
-- Supabase Auth identity verification followed by backend authorization against the existing LIVE economy administrator allowlist.
-- Backend-mediated privileged operations; no service-role key in browser code.
+- Independent administrator credentials verified by the ZannyChat backend; no Supabase Auth login is used.
+- Backend-mediated privileged operations; no service-role key or admin password is exposed to browser code.
 - Payout review remains a separate permission from LIVE economy administration.
 
 ## Implemented foundation
 
 - Next.js 16 + TypeScript application shell.
-- Secure staff sign-in and sign-out using Supabase SSR cookies.
+- Dedicated administrator email/password login and sign-out.
+- Secure HttpOnly, Secure-in-production, SameSite=Strict session cookie.
+- Backend-signed two-hour admin sessions; password hashes use scrypt.
 - Backend authorization on every protected page and API request.
 - LIVE economy read views for policy rules, creator tiers, audit history and aggregate reconciliation.
 - Staff-reviewed 77% high-performing and 80% elite creator tier assignment; standard remains 75%.
@@ -22,13 +24,10 @@ A dedicated operations console for ZannyChat staff. This application is maintain
 
 ## Environment
 
-Copy `.env.example` and configure:
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (preferred; legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` remains supported)
-- `ZANNYCHAT_BACKEND_URL` (server-side backend URL)
+The dashboard needs only the server-side variable ZANNYCHAT_BACKEND_URL.
 
-The signed-in user's Supabase access token is forwarded server-to-server to the backend. Never configure a service-role key in this application, including server-only environment variables.
+The backend requires ADMIN_AUTH_JWT_SECRET and ADMIN_AUTH_USERS. See the independent admin authentication setup in the backend repository for password hash generation and account configuration. Do not place these backend secrets in Vercel.
 
 ## Security and deployment
 
-See [SECURITY.md](./SECURITY.md) and the [deployment runbook](./docs/DEPLOYMENT.md). Do not deploy an operational dashboard until environment values are configured in the hosting provider and the security checks pass. Payout review is not exposed by the LIVE economy proxy.
+See SECURITY.md and the deployment runbook. The new login must not be enabled until the backend credentials are configured and both backend and dashboard CI checks pass. Payout review is not exposed by the LIVE economy proxy.
