@@ -236,6 +236,9 @@ test("administrator session security uses scoped backend permissions and same-or
   const manager = read("../components/AdminSessionManager.tsx");
   const inventory = read("../app/api/auth/sessions/route.ts");
   const revoke = read("../app/api/auth/sessions/[sessionId]/revoke/route.ts");
+  const logout = read("../app/api/auth/logout/route.ts");
+  const signOutButton = read("../components/SignOutButton.tsx");
+  const signIn = read("../app/sign-in/page.tsx");
   const shell = read("../components/AdminShell.tsx");
   const overview = read("../app/page.tsx");
   assert.match(page, /\/admin-auth\/sessions/);
@@ -246,6 +249,10 @@ test("administrator session security uses scoped backend permissions and same-or
   assert.match(inventory, /proxyAdminRequest/);
   assert.match(revoke, /isSameOriginMutation/);
   assert.match(revoke, /proxyAdminRequest/);
+  assert.match(logout, /\/admin-auth\/logout/);
+  assert.match(logout, /revocationConfirmed/);
+  assert.match(signOutButton, /revocation=unconfirmed/);
+  assert.match(signIn, /backend could not confirm revocation/);
   assert.match(shell, /"\/security\/sessions": "platform.security.sessions.read"/);
   assert.match(overview, /href: "\/security\/sessions"/);
   assert.match(overview, /visibleModules = modules.filter/);
