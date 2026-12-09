@@ -6,7 +6,7 @@ This repository is a browser-facing operations UI. It is not a trusted execution
 
 - Supabase SSR verifies the user identity server-side; the backend independently checks the authenticated user's UUID against the LIVE economy administrator allowlist.
 - Protected pages and API routes re-check staff authorization. A client-side role flag is never trusted.
-- Browser code uses only the public Supabase anon/publishable key. No service-role, payment, webhook, or signing secrets are included.
+- Browser code uses only the public Supabase publishable key (preferred) or legacy anon key. No service-role, payment, webhook, or signing secrets are included.
 - Mutating API routes reject cross-origin requests and forward the authenticated user's access token to the backend.
 - The LIVE economy proxy does not expose payout-review routes. Payout review remains a separate permission.
 - Financial mutations are validated by the backend, require explicit activation confirmation, and write to append-only audit records.
