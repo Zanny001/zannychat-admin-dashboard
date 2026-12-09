@@ -96,3 +96,20 @@ test("Trust and Safety console uses authenticated backend proxies for report and
   assert.match(consoleSource, /reportsAvailable/);
   assert.match(consoleSource, /casesAvailable/);
 });
+
+test("Trust and Safety mutations are same-origin proxied and never expose backend credentials", () => {
+  const proxy = read("../lib/backend/proxy.ts");
+  const cases = read("../app/api/platform-safety/cases/route.ts");
+  const update = read("../app/api/platform-safety/cases/[caseId]/route.ts");
+  const notes = read("../app/api/platform-safety/cases/[caseId]/notes/route.ts");
+  const consoleSource = read("../components/SafetyCaseConsole.tsx");
+  assert.match(proxy, /getAdminContext/);
+  assert.match(proxy, /Authorization: "Bearer " \+ context\.accessToken/);
+  assert.match(proxy, /"GET" \| "POST" \| "PATCH"/);
+  assert.match(cases, /isSameOriginMutation/);
+  assert.match(update, /isSameOriginMutation/);
+  assert.match(notes, /isSameOriginMutation/);
+  assert.match(consoleSource, /platform-safety\/cases/);
+  assert.match(consoleSource, /View internal note history/);
+  assert.match(consoleSource, /Append-only case history/);
+});
