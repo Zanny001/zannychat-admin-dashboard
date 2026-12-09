@@ -17,7 +17,7 @@ export default async function Home() {
     if (context.kind === "unauthenticated") redirect("/sign-in");
     if (context.kind === "forbidden") redirect("/access-denied");
     if (context.kind === "setup") redirect("/setup-required");
-    return <main className="auth-page"><section className="auth-card"><span className="brand-mark">♛</span><span className="eyebrow">SERVICE UNAVAILABLE</span><h1>Secure access<br /><em>is paused.</em></h1><p className="hero-copy">{context.message}</p><a className="primary-button link-button" href="/sign-in">Try again</a></section></main>;
+    return <main className="auth-page"><section className="auth-card"><span className="brand-mark">♛</span><span className="eyebrow">SERVICE UNAVAILABLE</span><h1>Secure access<br /><em>is paused.</em></h1><p className="hero-copy">{context.message}</p><Link className="primary-button link-button" href="/sign-in">Try again</Link></section></main>;
   }
   return <main className="shell">
     <aside className="sidebar">
