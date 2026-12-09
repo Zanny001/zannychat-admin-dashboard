@@ -1,0 +1,28 @@
+name: Generate dashboard dependency lockfile
+on:
+  push:
+    branches:
+      - chore/pin-dashboard-supabase-lockfile-20261209
+permissions:
+  contents: write
+jobs:
+  lockfile:
+    if: github.repository == 'Zanny001/zannychat-admin-dashboard'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --package-lock-only --ignore-scripts
+      - name: Commit the resolved lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: pin admin dashboard dependency lockfile"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
