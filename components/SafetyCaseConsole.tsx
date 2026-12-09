@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 type Report = { report_id: string; reporter_id: string; reporter_name: string | null; reporter_username: string | null; reported_user_id: string; reported_name: string | null; reported_username: string | null; reason: string; created_at: string; case_id: string | null; case_status: string | null; case_severity: string | null };
 type SafetyCase = { case_id: string; report_id: string; status: string; severity: string; category: string; assigned_to: string | null; created_at: string; updated_at: string; reporter_name: string | null; reporter_username: string | null; reported_name: string | null; reported_username: string | null; report_reason: string };
 type Note = { note_id: string; author_id: string; note: string; created_at: string };
+type Assignee = { user_id: string; name: string | null; username: string | null; role_key: string };
 const statuses = ["new","triage","investigating","escalated","resolved","dismissed"];
 const severities = ["low","medium","high","critical"];
 const categories = ["harassment","spam","impersonation","fraud","harmful_content","other"];
@@ -14,11 +15,12 @@ async function postJson(url: string, method: "POST" | "PATCH", body: unknown) {
   if(!response.ok) throw new Error(payload.error || "The operation could not be completed.");
   return payload;
 }
-export function SafetyCaseConsole({reports,cases,reportsAvailable,casesAvailable}:{reports:Report[];cases:SafetyCase[];reportsAvailable:boolean;casesAvailable:boolean}) {
+export function SafetyCaseConsole({reports,cases,assignees,assigneesAvailable,canManageSafety,reportsAvailable,casesAvailable}:{reports:Report[];cases:SafetyCase[];assignees:Assignee[];assigneesAvailable:boolean;canManageSafety:boolean;reportsAvailable:boolean;casesAvailable:boolean}) {
   const router=useRouter();
   const [busy,setBusy]=useState<string|null>(null);
   const [message,setMessage]=useState<{kind:"success"|"error";text:string}|null>(null);
   const [nextStatus,setNextStatus]=useState<Record<string,string>>({});
+  const [assignedToByCase,setAssignedToByCase]=useState<Record<string,string>>({});
   const [reasons,setReasons]=useState<Record<string,string>>({});
   const [notes,setNotes]=useState<Record<string,string>>({});
   const [reportDrafts,setReportDrafts]=useState<Record<string,{severity:string;category:string}>>({});
@@ -53,11 +55,13 @@ export function SafetyCaseConsole({reports,cases,reportsAvailable,casesAvailable
         <div className="safety-case-head"><div><span className="section-kicker">CASE {item.case_id.slice(0,8).toUpperCase()}</span><h3>{item.reported_name||"Reported account"} <span>@{item.reported_username||"unknown"}</span></h3></div><span className={"safety-severity "+item.severity}>{item.severity.toUpperCase()}</span></div>
         <p className="safety-case-reason">{item.report_reason}</p>
         <div className="safety-case-meta"><span>Reporter: {item.reporter_name||"Unknown"} (@{item.reporter_username||"unknown"})</span><span>Category: {item.category.replaceAll("_"," ")}</span><span>Updated: {new Date(item.updated_at).toLocaleString("en-NG")}</span></div>
-        <form className="safety-update-form" onSubmit={event=>{event.preventDefault();const reason=reasons[item.case_id]||"";run(item.case_id,()=>postJson("/api/platform-safety/cases/"+item.case_id,"PATCH",{status:nextStatus[item.case_id]||item.status,reason}),"Case status updated and audited.");}}>
+        <form className="safety-update-form" onSubmit={event=>{event.preventDefault();const reason=reasons[item.case_id]||"";const assignedTo=assignedToByCase[item.case_id];const changes={status:nextStatus[item.case_id]||item.status,reason,...(assignedTo!==undefined?{assignedTo}:{})};run(item.case_id,()=>postJson("/api/platform-safety/cases/"+item.case_id,"PATCH",changes),"Case status and ownership updated and audited.");}}>
           <label>Status<select value={nextStatus[item.case_id]||item.status} onChange={event=>setNextStatus(current=>({...current,[item.case_id]:event.target.value}))}>{statuses.map(status=><option key={status} value={status}>{status.replaceAll("_"," ")}</option>)}</select></label>
+          {canManageSafety&&assigneesAvailable?<label>Assign to<select value={assignedToByCase[item.case_id]??item.assigned_to??""} onChange={event=>setAssignedToByCase(current=>({...current,[item.case_id]:event.target.value}))}><option value="" disabled>Select eligible staff…</option>{item.assigned_to&&!assignees.some(person=>person.user_id===item.assigned_to)?<option value={item.assigned_to} disabled>Existing assignment · {item.assigned_to.slice(0,8)}</option>:null}{assignees.map(person=><option key={person.user_id} value={person.user_id}>{person.name||person.username||person.user_id.slice(0,8)} · {person.role_key.replaceAll("_"," ")}</option>)}</select></label>:null}
           <label>Reason for change<input value={reasons[item.case_id]||""} onChange={event=>setReasons(current=>({...current,[item.case_id]:event.target.value}))} minLength={5} maxLength={500} placeholder="Required for audit trail"/></label>
-          <button className="quiet-button" type="submit" disabled={busy===item.case_id||!(reasons[item.case_id]||"").trim()}>Save status</button>
+          <button className="quiet-button" type="submit" disabled={busy===item.case_id||!(reasons[item.case_id]||"").trim()}>Save case changes</button>
         </form>
+        {canManageSafety&&!assigneesAvailable?<p className="safety-assignee-unavailable">Staff assignment directory is unavailable. Existing case ownership is unchanged.</p>:null}
         <form className="safety-note-form" onSubmit={event=>{event.preventDefault();const note=notes[item.case_id]||"";void run(item.case_id+":note",()=>postJson("/api/platform-safety/cases/"+item.case_id+"/notes","POST",{note}),"Internal note saved to the append-only case history.").then(ok=>{if(ok)setNotes(current=>({...current,[item.case_id]:""}));});}}>
           <label>Internal case note<textarea value={notes[item.case_id]||""} onChange={event=>setNotes(current=>({...current,[item.case_id]:event.target.value}))} minLength={3} maxLength={2000} rows={2} placeholder="Record investigation context for authorized staff only."/></label>
           <button className="quiet-button" type="submit" disabled={busy===item.case_id+":note"||(notes[item.case_id]||"").trim().length<3}>Add internal note</button>
