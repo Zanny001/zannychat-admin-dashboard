@@ -268,3 +268,26 @@ test("Calls and Realtime includes privacy-minimized client diagnostic summaries"
   assert.match(page, /not a complete call-quality score/);
   assert.doesNotMatch(page, /componentStack|signal_payload|recording_url|user_email/);
 });
+
+test("Support Centre is wired to scoped case APIs and separates internal notes", () => {
+  const page = read("../app/support/page.tsx");
+  const manager = read("../components/SupportCaseManager.tsx");
+  const queue = read("../app/api/platform-support/cases/route.ts");
+  const detail = read("../app/api/platform-support/cases/[caseId]/route.ts");
+  const messages = read("../app/api/platform-support/cases/[caseId]/messages/route.ts");
+  const assignees = read("../app/api/platform-support/assignees/route.ts");
+  const shell = read("../components/AdminShell.tsx");
+  const overview = read("../app/page.tsx");
+  assert.match(page, /\/admin\/platform\/support\/cases/);
+  assert.match(shell, /support.read/);
+  assert.match(manager, /Internal note/);
+  assert.match(manager, /Reply to user/);
+  assert.match(manager, /reason of at least 5 characters/);
+  assert.match(manager, /internalNote/);
+  assert.match(queue, /proxyAdminRequest/);
+  assert.match(detail, /isSameOriginMutation/);
+  assert.match(messages, /isSameOriginMutation/);
+  assert.match(assignees, /support\/assignees/);
+  assert.match(shell, /"\/support": "support.read"/);
+  assert.match(overview, /href: "\/support"/);
+});

@@ -7,6 +7,7 @@ const groups = [
   { label: "TRUST & SAFETY", items: [{ href: "/safety", icon: "◇", label: "Safety operations" }] },
   { label: "CONTENT & COMMUNITY", items: [{ href: "/content", icon: "▣", label: "Channels & content" }] },
   { label: "CALLS & REALTIME", items: [{ href: "/calls-operations", icon: "◌", label: "Calls & realtime" }] },
+  { label: "SUPPORT", items: [{ href: "/support", icon: "▤", label: "Support centre" }] },
   { label: "PLATFORM", items: [{ href: "/platform-health", icon: "◉", label: "Platform health" }] },
   { label: "LIVE & REVENUE", items: [{ href: "/live-operations", icon: "◉", label: "LIVE operations" }, { href: "/live-economy", icon: "◈", label: "LIVE economy" }] },
   { label: "GOVERNANCE", items: [{ href: "/audit", icon: "⌁", label: "Audit trail" }, { href: "/staff", icon: "♧", label: "Staff access" }] },
@@ -15,7 +16,6 @@ const groups = [
 const planned = [
 
   { icon: "▣", label: "Community campaigns" },
-  { icon: "▤", label: "Support cases" },
 ];
 const permissionByHref: Record<string, string> = {
   "/": "platform.overview.read",
@@ -25,6 +25,7 @@ const permissionByHref: Record<string, string> = {
   "/content": "content.read",
   "/platform-health": "platform.health.read",
   "/calls-operations": "calls.read",
+  "/support": "support.read",
   "/live-operations": "live.rooms.read",
   "/live-economy": "finance.economy.read",
   "/audit": "platform.audit.read",
