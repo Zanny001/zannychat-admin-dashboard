@@ -14,7 +14,6 @@ const groups = [
 const planned = [
 
   { icon: "▣", label: "Community campaigns" },
-  { icon: "◌", label: "Calls & realtime" },
   { icon: "▤", label: "Support cases" },
   { icon: "⌖", label: "Security operations" },
 ];
