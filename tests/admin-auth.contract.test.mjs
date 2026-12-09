@@ -326,3 +326,35 @@ test("Support staff sees push acceptance status without claiming delivery", () =
   assert.match(manager, /no registered push device/);
   assert.match(manager, /push delivery could not be confirmed/);
 });
+
+test("LIVE operations exposes room-scoped participant moderation only to authorized staff", () => {
+  const page = read("../app/live-operations/page.tsx");
+  const manager = read("../components/LiveParticipantManager.tsx");
+  const listProxy = read("../app/api/platform-live/rooms/[streamId]/participants/route.ts");
+  const removeProxy = read("../app/api/platform-live/rooms/[streamId]/participants/[userId]/remove/route.ts");
+  const restoreProxy = read("../app/api/platform-live/rooms/[streamId]/participants/[userId]/restore/route.ts");
+  assert.match(page, /live\.participants\.moderate/);
+  assert.match(page, /LiveParticipantManager/);
+  assert.match(manager, /canModerate/);
+  assert.match(manager, /reason.trim\(\).length<5/);
+  assert.match(manager, /This does not suspend their ZannyChat account/);
+  assert.match(manager, /LiveKit disconnect is not confirmed/);
+  assert.match(manager, /may request to rejoin/);
+  assert.match(listProxy, /proxyAdminRequest/);
+  assert.match(removeProxy, /isSameOriginMutation/);
+  assert.match(restoreProxy, /isSameOriginMutation/);
+});
+
+test("LIVE moderation reports push acceptance without claiming push delivery", () => {
+  const manager = read("../components/LiveParticipantManager.tsx");
+  assert.match(manager, /Expo accepted/);
+  assert.match(manager, /delivery is not guaranteed/);
+  assert.match(manager, /no registered push device/);
+  assert.match(manager, /push delivery was not confirmed/);
+});
+
+test("LIVE participant controls are disabled for ended rooms", () => {
+  const manager = read("../components/LiveParticipantManager.tsx");
+  assert.match(manager, /roomStatus==="live"/);
+  assert.match(manager, /This room has ended\. Participant actions are disabled/);
+});

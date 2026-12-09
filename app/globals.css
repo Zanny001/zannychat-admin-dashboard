@@ -374,3 +374,18 @@
 
 .support-queue-actions{display:grid;justify-items:end;gap:8px;flex:0 0 auto}
 @media(max-width:560px){.support-queue-actions{justify-items:start}}
+
+.live-participant-manager{position:relative;min-width:140px}
+.live-participant-popover{position:absolute;z-index:30;right:0;top:calc(100% + 8px);width:min(420px,calc(100vw - 42px));max-height:520px;overflow:auto;padding:14px;border:1px solid rgba(151,164,211,.22);border-radius:15px;background:linear-gradient(145deg,#151d38,#090f20);box-shadow:0 22px 60px rgba(0,0,0,.48)}
+.live-participant-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+.live-participant-head>div{display:grid;gap:5px}.live-participant-head strong{color:#edf0ff;font-size:12px}
+.live-participant-list{display:grid;gap:7px}
+.live-participant-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid rgba(151,164,211,.12);border-radius:10px;background:rgba(255,255,255,.025)}
+.live-participant-identity{display:grid;gap:4px;min-width:0}.live-participant-identity strong{color:#e8ecff;font-size:10px}.live-participant-identity span{color:#8996b5;font-size:8px;text-transform:capitalize}
+.live-action-danger{border:1px solid rgba(238,117,145,.3);border-radius:9px;background:rgba(177,56,88,.14);color:#ffb0bf;padding:8px 10px;font-size:9px;font-weight:800;cursor:pointer}
+.live-participant-confirm{display:grid;gap:10px;margin-top:12px;padding:12px;border:1px solid rgba(238,117,145,.25);border-radius:11px;background:rgba(133,55,79,.09)}
+.live-participant-confirm>strong{color:#f0e9f1;font-size:11px}.live-participant-confirm p{margin:0;color:#a7b1ca;font-size:9px;line-height:1.6}
+.live-participant-confirm label{display:grid;gap:6px;color:#aab5cf;font-size:9px}.live-participant-confirm input{height:36px;padding:8px 10px;border:1px solid rgba(151,164,211,.2);border-radius:8px;background:#080e1d;color:#f2f4ff;font-size:10px}
+.live-participant-confirm>div{display:flex;justify-content:flex-end;gap:8px}
+.live-participant-message,.live-participant-empty{margin:8px 0;color:#a7b4d1;font-size:9px;line-height:1.6}.live-participant-message.error{color:#ffabb8}
+@media(max-width:760px){.live-participant-popover{right:auto;left:0}}
