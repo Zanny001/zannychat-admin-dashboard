@@ -26,12 +26,12 @@ const modules = [
   { icon: "♙", title: "People directory", desc: "Search platform accounts with bounded profile fields and pagination.", href: "/people", state: "CONNECTED", tone: "good" },
   { icon: "✧", title: "Creator operations", desc: "Creator identity, LIVE activity, stream history and assigned tier.", href: "/creators", state: "CONNECTED", tone: "good" },
   { icon: "◇", title: "Trust & Safety", desc: "Report intake, tracked investigations, reasons and private case notes.", href: "/safety", state: "CONNECTED", tone: "good" },
+  { icon: "◉", title: "LIVE operations", desc: "Room inventory, creator activity, active participants and room reports.", href: "/live-operations", state: "CONNECTED", tone: "good" },
   { icon: "◈", title: "LIVE economy", desc: "Creator share policy, tiers, ledger integrity and reconciliation.", href: "/live-economy", state: "CONNECTED", tone: "good" },
   { icon: "◉", title: "Platform health", desc: "Backend liveness and database-backed readiness diagnostics.", href: "/platform-health", state: "CONNECTED", tone: "good" },
   { icon: "⌁", title: "Audit trail", desc: "Append-only administrator access and operational read history.", href: "/audit", state: "CONNECTED", tone: "good" },
 ];
 const roadmap = [
-  ["◈", "LIVE room operations", "Room oversight, creator/guest controls, reports and room-level moderation."],
   ["▣", "Content & channels", "Channel oversight, discovery placements and content reports."],
   ["◌", "Calls & realtime", "Call quality, media infrastructure and connection diagnostics."],
   ["▤", "Support centre", "Case assignment, user context and resolution timelines."],
