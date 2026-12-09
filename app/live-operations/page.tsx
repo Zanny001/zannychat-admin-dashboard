@@ -3,9 +3,12 @@ import { redirect } from "next/navigation";
 import { getAdminContext } from "@/lib/auth/admin";
 import { readBackendJson } from "@/lib/backend/read";
 import { AdminShell } from "@/components/AdminShell";
+import { LiveReportReviewConsole } from "@/components/LiveReportReviewConsole";
 
 type Room = { stream_id: string; creator_id: string; creator_name: string; creator_username: string; title: string; category: string; experience_mode: string; visibility: string; status: string; started_at: string; ended_at: string | null; active_participants: number; report_count: number };
 type Directory = { rooms?: Room[]; pagination?: { limit: number; offset: number; total: number | null; hasMore: boolean | null }; observedAt?: string };
+type LiveReport = { report_id: string; stream_id: string; stream_title: string; creator_id: string; creator_name: string; creator_username: string; reporter_id: string; reporter_name: string; reporter_username: string; reason: string; details: string; status: string; created_at: string; reviewed_by: string | null; reviewed_at: string | null };
+type LiveReportsResponse = { reports?: LiveReport[] };
 export default async function LiveOperationsPage({searchParams}:{searchParams:Promise<{q?:string;status?:string;offset?:string}>}) {
   const context=await getAdminContext();
   if(!context.ok){
@@ -19,9 +22,12 @@ export default async function LiveOperationsPage({searchParams}:{searchParams:Pr
   const status=params.status==="live"||params.status==="ended"?params.status:"";
   const rawOffset=Number(params.offset||0);
   const offset=Number.isInteger(rawOffset)&&rawOffset>=0&&rawOffset<=10000?rawOffset:0;
-  const directory=query.length===0||query.length>=2&&query.length<=64
-    ?await readBackendJson<Directory>(context.backendUrl,context.accessToken,"/admin/platform/live/rooms?limit=25&offset="+offset+(query?"&q="+encodeURIComponent(query):"")+(status?"&status="+status:""))
-    :null;
+  const [directory, liveReportsData] = await Promise.all([
+    query.length===0||query.length>=2&&query.length<=64
+      ?readBackendJson<Directory>(context.backendUrl,context.accessToken,"/admin/platform/live/rooms?limit=25&offset="+offset+(query?"&q="+encodeURIComponent(query):"")+(status?"&status="+status:""))
+      :Promise.resolve(null),
+    readBackendJson<LiveReportsResponse>(context.backendUrl,context.accessToken,"/admin/platform/live/reports?limit=25&offset=0"),
+  ]);
   const rooms=directory?.rooms||[];
   const total=directory?.pagination?.total;
   const next=directory?.pagination?.hasMore===true?"/live-operations?"+new URLSearchParams({q:query,status,offset:String(offset+25)}).toString():null;
@@ -44,6 +50,7 @@ export default async function LiveOperationsPage({searchParams}:{searchParams:Pr
       {rooms.length===0?<div className="people-empty compact"><h3>No rooms match these filters.</h3><p>Try another creator, title or status.</p></div>:<div className="people-table-wrap"><table className="people-table live-ops-table"><thead><tr><th>ROOM / CREATOR</th><th>MODE & CATEGORY</th><th>STATUS</th><th>PARTICIPANTS</th><th>REPORTS</th><th>STARTED</th></tr></thead><tbody>{rooms.map(room=><tr key={room.stream_id}><td><div className="live-room-cell"><strong>{room.title}</strong><span>{room.creator_name} · @{room.creator_username}</span><code title={room.stream_id}>{room.stream_id.slice(0,8)}…{room.stream_id.slice(-4)}</code></div></td><td><span className="live-mode">{room.experience_mode.replaceAll("_"," ")}</span><small className="live-category">{room.category.replaceAll("_"," ")} · {room.visibility}</small></td><td><span className={"live-room-status "+room.status}>{room.status.toUpperCase()}</span></td><td>{room.active_participants.toLocaleString("en-NG")}</td><td><span className={room.report_count>0?"live-report-count flagged":"live-report-count"}>{room.report_count.toLocaleString("en-NG")}</span></td><td>{new Date(room.started_at).toLocaleDateString("en-NG",{dateStyle:"medium"})}</td></tr>)}</tbody></table></div>}
       <div className="people-pagination"><span>{offset+1}–{offset+rooms.length}{total!==null&&total!==undefined?" of "+total:""}</span><div>{previous?<Link className="quiet-button" href={previous}>Previous</Link>:<span className="quiet-button disabled">Previous</span>}{next?<Link className="quiet-button" href={next}>Next</Link>:<span className="quiet-button disabled">Next</span>}</div></div>
     </section>}
-    <section className="people-guardrail"><span className="section-kicker">LIVE SAFETY BOUNDARY</span><p>This screen does not expose LiveKit room names, media tokens, participant identities or private stream descriptions. Room termination and participant moderation will be added only with dedicated permission scopes, reason capture and durable audit.</p></section>
+    <LiveReportReviewConsole reports={liveReportsData?.reports||[]} available={liveReportsData!==null}/>
+    <section className="people-guardrail"><span className="section-kicker">LIVE SAFETY BOUNDARY</span><p>This screen does not expose LiveKit room names, media tokens or participant identities. Report status review is audited. Room termination and participant moderation will be added only with dedicated permission scopes, reason capture and durable audit.</p></section>
   </AdminShell>;
 }
