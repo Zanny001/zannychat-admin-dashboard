@@ -201,3 +201,16 @@ test("Channels and Content console uses scoped channel/report APIs and audited r
   assert.match(shell, /"\/content": "content.read"/);
   assert.doesNotMatch(consoleSource, /delete post|suspend channel|ban user/i);
 });
+
+test("Calls and Realtime console uses the scoped read-only call register", () => {
+  const page = read("../app/calls-operations/page.tsx");
+  const shell = read("../components/AdminShell.tsx");
+  const overview = read("../app/page.tsx");
+  assert.match(page, /\/admin\/platform\/calls/);
+  assert.match(page, /calls\.read/);
+  assert.match(page, /participant_count/);
+  assert.match(page, /signaling payloads/);
+  assert.match(shell, /"\/calls-operations": "calls\.read"/);
+  assert.match(overview, /href: "\/calls-operations"/);
+  assert.doesNotMatch(page, /recording_url|media_token|signal_payload|message_body/);
+});
