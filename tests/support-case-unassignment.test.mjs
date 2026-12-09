@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const manager = fs.readFileSync(path.join(root, "components/SupportCaseManager.tsx"), "utf8");
+const manager = fs.readFileSync(path.join(root, "managers/SupportCaseManager.tsx"), "utf8");
 const proxy = fs.readFileSync(path.join(root, "app/api/platform-support/cases/[caseId]/route.ts"), "utf8");
 
 test("support case manager exposes explicit unassignment without conflating it with keep-current", () => {
@@ -24,10 +24,10 @@ test("support case proxy forwards explicit null assignment through the authentic
 
 test("support workspace offers safe quick response templates and labels automated acknowledgements", () => {
   assert.match(manager, /QUICK_RESPONSES/);
-  assert.match(component, /Request more detail/);
-  assert.match(component, /Never send your password or one-time verification code/);
-  assert.match(component, /ZannyChat automated acknowledgement/);
-  assert.match(component, /setInternalNote\(false\);setMessage\(item\.body\)/);
+  assert.match(manager, /Request more detail/);
+  assert.match(manager, /Never send your password or one-time verification code/);
+  assert.match(manager, /ZannyChat automated acknowledgement/);
+  assert.match(manager, /setInternalNote\(false\);setMessage\(item\.body\)/);
 });
 
 
