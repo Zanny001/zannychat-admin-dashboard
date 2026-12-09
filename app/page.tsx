@@ -55,7 +55,7 @@ export default async function Home() {
   const backendOk = live?.status === "ok";
   const databaseOk = ready?.supabaseReachable === true;
   const checkedAt = ready?.time || live?.time;
-  return <AdminShell email={context.user.email} active="/" breadcrumb="Overview">
+  return <AdminShell email={context.user.email} permissions={context.permissions} active="/" breadcrumb="Overview">
     <div className="command-heading">
       <div><div className="eyebrow"><span className="eyebrow-line" /> ZANNYCHAT PLATFORM OPERATIONS</div><h1>Command <em>centre.</em></h1><p className="hero-copy">A live operational view of the services, experiences and controls behind ZannyChat.</p></div>
       <div className="command-seal" aria-hidden="true"><span>♛</span><small>CONTROL<br/>WITH CLARITY</small></div>
