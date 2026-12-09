@@ -1,0 +1,58 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+type Report = { report_id: string; reporter_id: string; reporter_name: string | null; reporter_username: string | null; reported_user_id: string; reported_name: string | null; reported_username: string | null; reason: string; created_at: string; case_id: string | null; case_status: string | null; case_severity: string | null };
+type SafetyCase = { case_id: string; report_id: string; status: string; severity: string; category: string; assigned_to: string | null; created_at: string; updated_at: string; reporter_name: string | null; reporter_username: string | null; reported_name: string | null; reported_username: string | null; report_reason: string };
+const statuses = ["new","triage","investigating","escalated","resolved","dismissed"];
+const severities = ["low","medium","high","critical"];
+const categories = ["harassment","spam","impersonation","fraud","harmful_content","other"];
+async function postJson(url: string, method: "POST" | "PATCH", body: unknown) {
+  const response = await fetch(url,{method,headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const payload = await response.json().catch(()=>({error:"The server returned an unreadable response."}));
+  if(!response.ok) throw new Error(payload.error || "The operation could not be completed.");
+  return payload;
+}
+export function SafetyCaseConsole({reports,cases}:{reports:Report[];cases:SafetyCase[]}) {
+  const router=useRouter();
+  const [busy,setBusy]=useState<string|null>(null);
+  const [message,setMessage]=useState<{kind:"success"|"error";text:string}|null>(null);
+  const [nextStatus,setNextStatus]=useState<Record<string,string>>({});
+  const [reasons,setReasons]=useState<Record<string,string>>({});
+  const [notes,setNotes]=useState<Record<string,string>>({});
+  async function run(key:string,task:()=>Promise<unknown>,success:string){
+    setBusy(key);setMessage(null);
+    try{await task();setMessage({kind:"success",text:success});router.refresh();}
+    catch(error){setMessage({kind:"error",text:error instanceof Error?error.message:"The operation failed."});}
+    finally{setBusy(null);}
+  }
+  return <div className="safety-console">
+    {message?<div className={"safety-flash "+message.kind} role="status">{message.text}</div>:null}
+    <section className="safety-section">
+      <div className="safety-section-head"><div><span className="section-kicker">REPORT INTAKE</span><h2>Incoming reports</h2><p>Original reports remain unchanged. Convert a report into a tracked staff case to begin investigation.</p></div><span className="section-meta">{reports.length} ON THIS PAGE</span></div>
+      {reports.length===0?<div className="safety-empty">No reports are present in this page of the intake queue.</div>:<div className="safety-report-list">{reports.map(report=><article className="safety-report" key={report.report_id}>
+        <div className="safety-report-head"><span className="safety-report-label">USER REPORT · {new Date(report.created_at).toLocaleString("en-NG")}</span><span className={report.case_id?"safety-case-tag":"safety-new-tag"}>{report.case_id?"CASE "+report.case_status?.toUpperCase():"NOT IN CASE"}</span></div>
+        <div className="safety-parties"><div><small>REPORTED BY</small><strong>{report.reporter_name||"Unknown profile"}</strong><span>@{report.reporter_username||"unknown"}</span></div><span className="safety-arrow">→</span><div><small>REPORTED ACCOUNT</small><strong>{report.reported_name||"Unknown profile"}</strong><span>@{report.reported_username||"unknown"}</span></div></div>
+        <div className="safety-reason"><small>REPORTED REASON</small><p>{report.reason}</p></div>
+        <div className="safety-report-foot"><code title={report.report_id}>REPORT {report.report_id.slice(0,8)}…{report.report_id.slice(-4)}</code>{!report.case_id?<button className="primary-button" disabled={busy===report.report_id} onClick={()=>run(report.report_id,()=>postJson("/api/platform-safety/cases","POST",{reportId:report.report_id,severity:"medium",category:"other"}),"A safety case has been created and audited.")}>{busy===report.report_id?"Creating…":"Create investigation case"}</button>:<span className="safety-case-tag">TRACKED CASE</span>}</div>
+      </article>)}</div>}
+    </section>
+    <section className="safety-section">
+      <div className="safety-section-head"><div><span className="section-kicker">INVESTIGATION WORKSPACE</span><h2>Tracked safety cases</h2><p>Update case status with a documented reason. Internal notes are private and append-only.</p></div><span className="section-meta">{cases.length} CASES</span></div>
+      {cases.length===0?<div className="safety-empty">No investigation cases have been opened yet.</div>:<div className="safety-case-list">{cases.map(item=><article className="safety-case" key={item.case_id}>
+        <div className="safety-case-head"><div><span className="section-kicker">CASE {item.case_id.slice(0,8).toUpperCase()}</span><h3>{item.reported_name||"Reported account"} <span>@{item.reported_username||"unknown"}</span></h3></div><span className={"safety-severity "+item.severity}>{item.severity.toUpperCase()}</span></div>
+        <p className="safety-case-reason">{item.report_reason}</p>
+        <div className="safety-case-meta"><span>Reporter: {item.reporter_name||"Unknown"} (@{item.reporter_username||"unknown"})</span><span>Category: {item.category.replaceAll("_"," ")}</span><span>Updated: {new Date(item.updated_at).toLocaleString("en-NG")}</span></div>
+        <form className="safety-update-form" onSubmit={event=>{event.preventDefault();const reason=reasons[item.case_id]||"";run(item.case_id,()=>postJson("/api/platform-safety/cases/"+item.case_id,"PATCH",{status:nextStatus[item.case_id]||item.status,reason}),"Case status updated and audited.");}}>
+          <label>Status<select value={nextStatus[item.case_id]||item.status} onChange={event=>setNextStatus(current=>({...current,[item.case_id]:event.target.value}))}>{statuses.map(status=><option key={status} value={status}>{status.replaceAll("_"," ")}</option>)}</select></label>
+          <label>Reason for change<input value={reasons[item.case_id]||""} onChange={event=>setReasons(current=>({...current,[item.case_id]:event.target.value}))} minLength={5} maxLength={500} placeholder="Required for audit trail"/></label>
+          <button className="quiet-button" type="submit" disabled={busy===item.case_id||!(reasons[item.case_id]||"").trim()}>Save status</button>
+        </form>
+        <form className="safety-note-form" onSubmit={event=>{event.preventDefault();const note=notes[item.case_id]||"";run(item.case_id+":note",()=>postJson("/api/platform-safety/cases/"+item.case_id+"/notes","POST",{note}),"Internal note saved to the append-only case history.");setNotes(current=>({...current,[item.case_id]:""}));}}>
+          <label>Internal case note<textarea value={notes[item.case_id]||""} onChange={event=>setNotes(current=>({...current,[item.case_id]:event.target.value}))} minLength={3} maxLength={2000} rows={2} placeholder="Record investigation context for authorized staff only."/></label>
+          <button className="quiet-button" type="submit" disabled={busy===item.case_id+":note"||(notes[item.case_id]||"").trim().length<3}>Add internal note</button>
+        </form>
+      </article>)}</div>}
+    </section>
+  </div>;
+}
