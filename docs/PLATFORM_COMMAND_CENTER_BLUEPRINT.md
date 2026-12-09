@@ -120,39 +120,43 @@ This is the canonical continuation point. Continue from the first incomplete ite
 | Workstream | State | Evidence |
 |---|---|---|
 | Platform command-centre architecture | Complete | Admin PR #8 merged |
-| Crown Aurora shell and responsive overview | Complete | Admin PR #9 merged; production deployment READY |
+| Crown Aurora shell and responsive overview | Complete | Admin PR #9 merged |
 | Platform-admin access and overview API | Complete | Backend PR #279 merged; Render deployment LIVE |
-| Dashboard platform access and verified totals | Complete | Admin PR #10 merged; production deployment READY |
-| People & creators read-only directory | Merged; included in current production build | Backend PR #280 merged; Render deployment LIVE. Admin PR #11 merged |
-| Private append-only admin audit ledger | Complete in production | Supabase migration `20261209153633`; backend PR #281 merged; Render deployment LIVE; service-role write/read verification passed |
-| Audit trail explorer | Merged; included in current production build | Admin PR #12 merged |
-| Trust & Safety case lifecycle | Backend live; dashboard merged | Supabase migrations `20261209154123` and `20261209154507`; backend PR #282 merged; Render deployment `dep-dccng3mk1f9s73aoq3r0` deployed. Admin PR #14 merged |
-| People account actions and creator operations | Not started | Read-only profile lookup exists; no suspend/restrict/restore controls |
-| LIVE operations expansion | Not started | Existing LIVE economy permissions and payout review separation must remain |
-| Finance, support, content, realtime and staff RBAC | Not started | Requires dedicated scoped APIs, audit and approval controls |
+| Dashboard platform access and verified totals | Production READY | Admin PR #10 merged; deployment `dpl_M6qVcBTuYYoEAgHH2a44aXuEy6dq` READY |
+| People & creators read-only directory | Code merged; production deployment pending | Backend PR #280 and #283 merged; Render creator deployment `dep-dccnidrm8hqs73dirk7g` LIVE. Admin PR #11 and #16 merged |
+| Private append-only admin audit ledger | Complete in production | Supabase migration `20261209153633`; backend PR #281 merged; service-role write/read verification passed |
+| Audit trail explorer | Code merged; production deployment pending | Admin PR #12 merged |
+| Trust & Safety case lifecycle | Backend live; dashboard code merged | Supabase migrations `20261209154123` and `20261209154507`; backend PR #282 merged; Render deployment LIVE. Admin PR #14 merged |
+| LIVE room operations and report review | Backend live; dashboard code merged | Supabase migrations `20261209155359` and `20261209155628`; backend PR #284 and #285 merged; Render deployments `dep-dccnk1rtqb8s73bh2gt0` and `dep-dccnl4btqb8s73bh4o40` LIVE. Admin PR #17 merged |
+| Creator operations directory | Code merged; production deployment pending | Supabase migration `20261209155020`; backend PR #283 merged; 7 creator records returned in bounded smoke query |
+| People account actions and staff RBAC | Not started | Read-only identity/creator lookup exists; no suspension/restriction controls or staff role registry |
+| Expanded LIVE moderation and room controls | Not started | Report status review exists; no room termination/participant removal controls |
+| Content/channels, calls/realtime, support and advanced analytics | Not started | Dedicated scoped APIs and audited workflows required |
 
 ### Current deployment state
 
-- Current admin main commit: `c554eddf1a1b180e35f92fef36b76f664cd59cca`.
-- Vercel production deployment: `dpl_71w6xerVspmjCAH6dMogTegSFeTM`, currently BUILDING when this tracker was updated. This commit includes People, audit explorer and Trust & Safety UI.
-- The Vercel manual deployment API returned HTTP 402 because the daily API deployment allowance had been exceeded. GitHub integration subsequently created the production deployment automatically; use its status rather than repeatedly retrying manual deployment creation.
-- Render safety backend deployment `dep-dccng3mk1f9s73aoq3r0` was reported live in deployment logs. Replay credentials and LIVE stage credential checks remained healthy.
-- Supabase safety verification created no persistent test cases, notes or safety audit events: current counts are 0, 0 and 0. The three original report-intake rows remain unchanged.
+- Current admin main commit: `500ecc901ec0b59573665bf13204ff611869cff1`.
+- Latest verified Vercel production deployment remains `dpl_71w6xerVspmjCAH6dMogTegSFeTM`, READY, commit `c554eddf1a1b180e35f92fef36b76f664cd59cca` (Trust & Safety console release).
+- Admin PR #16 (creator directory and connected overview modules) and PR #17 (LIVE operations and report review console) are merged to main, but no newer Vercel production deployment is visible yet.
+- A manual Vercel deployment request returned HTTP 402 because the free API deployment allowance exceeded 100 deployments for the day. Git integration produced the PR #14 production deployment automatically, but later main commits have not yet appeared in the deployment list. Do not repeatedly retry manual deployment creation; wait for quota reset or a new Git integration deployment.
+- Render backend includes creator directory, LIVE room directory and LIVE report review endpoints; latest deployments are LIVE.
+- Supabase safety smoke tests were rolled back: no persistent cases, notes or LIVE report fixtures were created.
 
 ### Exact continuation point
 
-1. Verify Vercel deployment `dpl_71w6xerVspmjCAH6dMogTegSFeTM` reaches READY, then perform authenticated production smoke tests for platform overview, people search, audit history and Trust & Safety report/case flows.
-2. Continue the People/Creators domain with account history, creator profiles, eligibility and audited account restriction workflows. Do not add suspension/deletion until permissions, reasons, appeals, idempotency and audit are implemented.
-3. Expand LIVE operations with room search, creator/guest oversight, reports and room moderation; preserve payout-review separation.
-4. Build support, content/channels, calls/realtime and platform operations.
-5. Implement staff RBAC, permission reviews, MFA/step-up controls and full audit filters.
-6. Keep this tracker updated with merge commit IDs, CI results, deployment IDs and smoke-test outcomes.
+1. Verify Vercel production deployment for current admin main commit `500ecc901ec0b59573665bf13204ff611869cff1` when the deployment allowance permits; then smoke-test People, Creator Operations, Audit, Trust & Safety and LIVE Operations.
+2. Continue the People/Creators domain with read-only account detail and creator performance context, then implement account restriction only after full backend enforcement, permissions, reason capture, appeal/reversal, idempotency and audit.
+3. Expand LIVE room operations with scoped participant moderation and room termination, keeping those actions disabled until end-to-end safety and audit tests pass.
+4. Build Content & Channels, Calls & Realtime, Support and Advanced Platform Intelligence.
+5. Implement Staff Access Governance with least-privilege roles, MFA/step-up, access reviews and two-person approvals for high-risk financial actions.
+6. Update this tracker after each merge/deployment with commit IDs, CI results, deployment IDs and smoke-test outcomes.
 
 ### Security guardrails that remain active
 
 - `PLATFORM_ADMIN_USER_IDS` grants platform command-centre access; it does not grant LIVE economy or payout-review permissions.
 - `LIVE_ECONOMY_ADMIN_USER_IDS` remains separate.
 - `LIVE_PAYOUT_ADMIN_USER_IDS` and `LIVE_PAYOUTS_ENABLED` remain unchanged.
-- Audit records and safety cases are stored in private schema tables; browser code never receives service-role credentials.
-- Internal safety notes are append-only; case updates and audit events are transactional.
+- Audit events and safety cases are private; browser code never receives service-role credentials.
+- Safety case updates, internal notes and LIVE report status changes are audited; notes and audit records are append-only.
+- LIVE room inventory excludes internal room names, media credentials and participant identities.
 - No user, report, financial or activity metrics are fabricated.
