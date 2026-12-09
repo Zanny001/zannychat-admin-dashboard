@@ -326,3 +326,21 @@ test("Support staff sees push acceptance status without claiming delivery", () =
   assert.match(manager, /no registered push device/);
   assert.match(manager, /push delivery could not be confirmed/);
 });
+
+test("LIVE operations exposes room-scoped participant moderation only to authorized staff", () => {
+  const page = read("../app/live-operations/page.tsx");
+  const manager = read("../components/LiveParticipantManager.tsx");
+  const listProxy = read("../app/api/platform-live/rooms/[streamId]/participants/route.ts");
+  const removeProxy = read("../app/api/platform-live/rooms/[streamId]/participants/[userId]/remove/route.ts");
+  const restoreProxy = read("../app/api/platform-live/rooms/[streamId]/participants/[userId]/restore/route.ts");
+  assert.match(page, /live\.participants\.moderate/);
+  assert.match(page, /LiveParticipantManager/);
+  assert.match(manager, /canModerate/);
+  assert.match(manager, /reason.trim\(\).length<5/);
+  assert.match(manager, /This does not suspend their ZannyChat account/);
+  assert.match(manager, /media disconnect is not confirmed/);
+  assert.match(manager, /canRequestToRejoin/);
+  assert.match(listProxy, /proxyAdminRequest/);
+  assert.match(removeProxy, /isSameOriginMutation/);
+  assert.match(restoreProxy, /isSameOriginMutation/);
+});
