@@ -20,3 +20,12 @@ test("support case proxy forwards explicit null assignment through the authentic
   assert.match(proxy, /proxyAdminRequest\(.*"PATCH", body\)/);
   assert.match(proxy, /isSameOriginMutation/);
 });
+
+
+test("support workspace offers safe quick response templates and labels automated acknowledgements", () => {
+  assert.match(component, /QUICK_RESPONSES/);
+  assert.match(component, /Request more detail/);
+  assert.match(component, /Never send your password or one-time verification code/);
+  assert.match(component, /ZannyChat automated acknowledgement/);
+  assert.match(component, /setInternalNote\(false\);setMessage\(item\.body\)/);
+});
