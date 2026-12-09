@@ -4,7 +4,8 @@ import { useState } from "react";
 type SupportCase={case_id:string;case_number:number;user_id:string;user_name:string;user_username:string;subject:string;category:string;status:string;priority:string;assigned_staff_id:string|null;assigned_staff_name:string|null;created_at:string;last_activity_at:string;message_count:number};
 type Assignee={user_id:string;name:string;username:string;role_key:string};
 type Message={message_id:string;author_type:string;author_id:string;author_name:string|null;body:string;internal_note:boolean;created_at:string};
-type Detail={case:SupportCase&{updated_at:string;resolved_at:string|null;closed_at:string|null};messages:Message[]};
+type SupportEvent={event_id:string;action:string;actor_name:string|null;reason:string|null;created_at:string};
+type Detail={case:SupportCase&{updated_at:string;resolved_at:string|null;closed_at:string|null};messages:Message[];events:SupportEvent[]};
 const stamp=(v:string)=>new Date(v).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});
 const statusLabel=(v:string)=>v.replaceAll("_"," ");
 export function SupportCaseManager({cases,assignees,queueAvailable,assigneesAvailable,total}:{cases:SupportCase[];assignees:Assignee[];queueAvailable:boolean;assigneesAvailable:boolean;total:number|null}){
@@ -29,6 +30,7 @@ export function SupportCaseManager({cases,assignees,queueAvailable,assigneesAvai
     <div className="support-message-thread">{detail.messages.map(item=><article key={item.message_id} className={"support-message "+(item.internal_note?"internal":"")}>
       <div className="support-message-head"><strong>{item.internal_note?"Internal staff note":item.author_type==="staff"?"Support team":detail.case.user_name}</strong><span>{stamp(item.created_at)}</span></div><p>{item.body}</p>
      </article>)}</div>
+    <div className="support-timeline"><div className="section-kicker">CASE LIFECYCLE</div>{detail.events?.length?detail.events.map(event=><article className="support-timeline-event" key={event.event_id}><span className="support-timeline-dot"/><div><div className="support-timeline-event-head"><strong>{event.action.replaceAll("."," ").replaceAll("_"," ")}</strong><span>{stamp(event.created_at)}</span></div><p>{event.actor_name||"System"}{event.reason?" · "+event.reason:""}</p></div></article>):<p className="support-timeline-empty">No lifecycle events are available for this case.</p>}</div>
     <div className="support-case-controls"><span className="section-kicker">CASE MANAGEMENT</span><div className="support-control-grid">
       <label>Status<select value={nextStatus} onChange={e=>setNextStatus(e.target.value)}><option value="open">Open</option><option value="in_progress">In progress</option><option value="waiting_on_user">Waiting on user</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select></label>
       <label>Priority<select value={nextPriority} onChange={e=>setNextPriority(e.target.value)}><option value="low">Low</option><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select></label>
