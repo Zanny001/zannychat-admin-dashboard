@@ -311,3 +311,10 @@ test("Support Centre displays only backend-calculated backlog and response metri
   assert.match(page, /Metrics are not fabricated/);
   assert.match(page, /No response yet/);
 });
+
+test("Support queue exposes an explicit refresh control for new customer requests", () => {
+  const manager = read("../components/SupportCaseManager.tsx");
+  assert.match(manager, /Refresh queue/);
+  assert.match(manager, /router\.refresh\(\)/);
+  assert.match(manager, /aria-label="Refresh support queue"/);
+});
