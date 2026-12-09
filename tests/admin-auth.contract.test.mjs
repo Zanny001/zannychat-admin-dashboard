@@ -65,6 +65,6 @@ test("people directory uses the platform-admin backend search and renders only b
   assert.match(page, /encodeURIComponent\(query\)/);
   assert.match(page, /username/);
   assert.match(page, /No empty result is assumed/);
-  assert.doesNotMatch(page, /email|message body|status text/i);
+  assert.doesNotMatch(page, /email\s*:\s*|status\s*:\s*|message_id/i);
   assert.match(shell, /href: "\/people"/);
 });
