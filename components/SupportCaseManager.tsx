@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 type SupportCase={case_id:string;case_number:number;user_id:string;user_name:string;user_username:string;subject:string;category:string;status:string;priority:string;assigned_staff_id:string|null;assigned_staff_name:string|null;created_at:string;last_activity_at:string;message_count:number};
 type Assignee={user_id:string;name:string;username:string;role_key:string};
-type Message={message_id:string;author_type:string;author_id:string;author_name:string|null;body:string;internal_note:boolean;created_at:string};
+type Message={message_id:string;author_type:string;author_id:string|null;author_name:string|null;body:string;internal_note:boolean;created_at:string};
 type SupportEvent={event_id:string;action:string;actor_name:string|null;reason:string|null;created_at:string};
 type Detail={case:SupportCase&{updated_at:string;resolved_at:string|null;closed_at:string|null};messages:Message[];events:SupportEvent[]};
 const stamp=(v:string)=>new Date(v).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});
