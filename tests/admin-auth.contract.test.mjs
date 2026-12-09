@@ -15,8 +15,10 @@ test("staff access verifies Supabase identity and the backend LIVE economy allow
 test("browser code uses only the public Supabase anon or publishable key", () => {
   const client = read("../lib/supabase/client.ts");
   const example = read("../.env.example");
+  assert.match(client, /NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY/);
   assert.match(client, /NEXT_PUBLIC_SUPABASE_ANON_KEY/);
   assert.doesNotMatch(client, /SERVICE_ROLE|service_role/i);
+  assert.match(example, /NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY/);
   assert.doesNotMatch(example, /SERVICE_ROLE|service_role/i);
 });
 
