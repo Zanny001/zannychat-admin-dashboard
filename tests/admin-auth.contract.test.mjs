@@ -225,6 +225,8 @@ test("People account detail uses the audited read-only backend detail contract",
   assert.match(page, /live_stream_count/);
   assert.match(page, /channel_count/);
   assert.match(page, /Every account detail view is recorded/);
+  assert.match(page, /User-authored profile status text is intentionally excluded/);
+  assert.doesNotMatch(page, /user\.status|status:string/);
   assert.match(people, /Open profile/);
   assert.doesNotMatch(page, /email_address|phone_number|message_body|recording_url|media_token/);
 });
