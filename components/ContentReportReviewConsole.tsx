@@ -1,0 +1,22 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+type ContentReport={report_id:string;channel_id:string;channel_title:string;post_id:string|null;comment_id:string|null;target_type:string;target_author_id:string|null;target_author_name:string|null;target_author_username:string|null;reporter_id:string;reporter_name:string|null;reporter_username:string|null;reason:string;details:string|null;content_excerpt:string|null;status:string;created_at:string;reviewed_by:string|null;reviewed_at:string|null};
+export function ContentReportReviewConsole({reports,available}:{reports:ContentReport[];available:boolean}){
+  const router=useRouter();const [statuses,setStatuses]=useState<Record<string,string>>({});const [reasons,setReasons]=useState<Record<string,string>>({});const [busy,setBusy]=useState<string|null>(null);const [notice,setNotice]=useState<{kind:"success"|"error";text:string}|null>(null);
+  async function review(report:ContentReport){setBusy(report.report_id);setNotice(null);try{const response=await fetch("/api/platform-content/reports/"+report.report_id,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:statuses[report.report_id]||"reviewed",reason:reasons[report.report_id]||""})});const payload=await response.json().catch(()=>({error:"The server returned an unreadable response."}));if(!response.ok)throw new Error(payload.error||"Content report review failed.");setNotice({kind:"success",text:"Content report decision saved and audited."});router.refresh();}catch(error){setNotice({kind:"error",text:error instanceof Error?error.message:"Content report review failed."});}finally{setBusy(null);}}
+  return <section className="content-report-console">
+    <div className="content-report-head"><div><span className="section-kicker">TRUST & SAFETY · CHANNEL CONTENT</span><h2>Post & comment reports</h2><p>Review reported content evidence and record a reasoned decision. No content deletion or account punishment is performed here.</p></div><span className="section-meta">{reports.length} REPORTS</span></div>
+    {notice?<div className={"safety-flash "+notice.kind} role="status">{notice.text}</div>:null}
+    {!available?<div className="safety-empty">The content report service is unavailable. No empty queue is assumed.</div>:reports.length===0?<div className="safety-empty">No channel post or comment reports have been submitted.</div>:<div className="content-report-list">{reports.map(report=><article className="content-report-card" key={report.report_id}>
+      <div className="content-report-top"><span className="section-kicker">{report.target_type.toUpperCase()} REPORT · {new Date(report.created_at).toLocaleString("en-NG")}</span><span className={"live-room-status "+report.status}>{report.status.toUpperCase()}</span></div>
+      <h3>{report.channel_title}</h3><div className="content-report-parties"><span>Reported author: {report.target_author_name||"Unknown"} (@{report.target_author_username||"unknown"})</span><span>Reporter: {report.reporter_name||"Unknown"} (@{report.reporter_username||"unknown"})</span></div>
+      <div className="content-report-reason"><small>REASON · {report.reason}</small>{report.details?<p>{report.details}</p>:null}{report.content_excerpt?<blockquote>{report.content_excerpt}</blockquote>:<p>Reported content is no longer available.</p>}</div>
+      {report.status==="open"?<form className="content-report-form" onSubmit={event=>{event.preventDefault();void review(report);}}>
+        <label>Decision<select value={statuses[report.report_id]||"reviewed"} onChange={event=>setStatuses(current=>({...current,[report.report_id]:event.target.value}))}><option value="reviewed">Mark reviewed</option><option value="dismissed">Dismiss report</option></select></label>
+        <label>Reason for decision<input value={reasons[report.report_id]||""} onChange={event=>setReasons(current=>({...current,[report.report_id]:event.target.value}))} minLength={5} maxLength={500} placeholder="Required audit reason"/></label>
+        <button className="quiet-button" type="submit" disabled={busy===report.report_id||(reasons[report.report_id]||"").trim().length<5}>{busy===report.report_id?"Saving…":"Save decision"}</button>
+      </form>:<div className="content-report-closed">Reviewed {report.reviewed_at?new Date(report.reviewed_at).toLocaleString("en-NG"):"—"} · Reviewer {report.reviewed_by?report.reviewed_by.slice(0,8)+"…":"—"}</div>}
+    </article>)}</div>}
+  </section>;
+}
