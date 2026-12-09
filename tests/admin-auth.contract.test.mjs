@@ -111,5 +111,5 @@ test("Trust and Safety mutations are same-origin proxied and never expose backen
   assert.match(notes, /isSameOriginMutation/);
   assert.match(consoleSource, /platform-safety\/cases/);
   assert.match(consoleSource, /View internal note history/);
-  assert.match(consoleSource, /Append-only case history/);
+  assert.match(consoleSource, /append-only case history/i);
 });
