@@ -154,3 +154,21 @@ test("LIVE report review uses same-origin proxy and requires a reason", () => {
   assert.match(proxy, /proxyAdminRequest/);
   assert.doesNotMatch(consoleSource, /terminate|remove participant|ban user/i);
 });
+
+test("staff governance uses protected backend role APIs and preserves payout separation", () => {
+  const page = read("../app/staff/page.tsx");
+  const manager = read("../components/StaffManager.tsx");
+  const proxy = read("../lib/backend/proxy.ts");
+  const route = read("../app/api/platform-admin/staff/[userId]/route.ts");
+  assert.match(page, /\/admin\/platform\/staff/);
+  assert.match(manager, /super_admin/);
+  assert.match(manager, /trust_safety/);
+  assert.match(manager, /payout_reviewer/);
+  assert.match(manager, /LIVE_PAYOUT_ADMIN_USER_IDS/);
+  assert.match(manager, /PLATFORM_ADMIN_USER_IDS/);
+  assert.match(manager, /reason/);
+  assert.match(proxy, /"GET" \| "POST" \| "PATCH" \| "PUT"/);
+  assert.match(route, /isSameOriginMutation/);
+  assert.match(route, /proxyAdminRequest/);
+  assert.doesNotMatch(manager, /password|service_role_key|secret/i);
+});
