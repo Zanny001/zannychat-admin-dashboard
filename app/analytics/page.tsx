@@ -89,10 +89,10 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       <section className="people-results"><div className="people-results-head"><div><span className="section-kicker">DAILY ACTIVITY</span><h2>Engagement trend</h2><p>Daily new accounts, messages, calls and LIVE starts.</p></div><span className="section-meta">{activity.length} DAILY BUCKETS</span></div>
         <div className="analytics-chart-legend"><span><i className="users"/>New accounts</span><span><i className="messages"/>Messages</span><span><i className="calls"/>Calls</span><span><i className="live"/>LIVE starts</span></div>
         <div className="analytics-chart">{activity.map(day=> <div className="analytics-day" key={day.day}><div className="analytics-bars" aria-label={day.day + " activity"}>
-          <span className="analytics-bar users" style={{height:Math.max(2,day.new_users/maxActivity*100)+"%"}} title={"New accounts: "+day.new_users}/>
-          <span className="analytics-bar messages" style={{height:Math.max(2,day.messages_sent/maxActivity*100)+"%"}} title={"Messages: "+day.messages_sent}/>
-          <span className="analytics-bar calls" style={{height:Math.max(2,day.calls_started/maxActivity*100)+"%"}} title={"Calls: "+day.calls_started}/>
-          <span className="analytics-bar live" style={{height:Math.max(2,day.live_streams_started/maxActivity*100)+"%"}} title={"LIVE starts: "+day.live_streams_started}/>
+          <span className="analytics-bar users" style={{height:day.new_users>0?Math.max(3,day.new_users/maxActivity*100)+"%":"0%"}} title={"New accounts: "+day.new_users}/>
+          <span className="analytics-bar messages" style={{height:day.messages_sent>0?Math.max(3,day.messages_sent/maxActivity*100)+"%":"0%"}} title={"Messages: "+day.messages_sent}/>
+          <span className="analytics-bar calls" style={{height:day.calls_started>0?Math.max(3,day.calls_started/maxActivity*100)+"%":"0%"}} title={"Calls: "+day.calls_started}/>
+          <span className="analytics-bar live" style={{height:day.live_streams_started>0?Math.max(3,day.live_streams_started/maxActivity*100)+"%":"0%"}} title={"LIVE starts: "+day.live_streams_started}/>
         </div><small>{new Date(day.day+"T00:00:00Z").toLocaleDateString("en-NG",{day:"2-digit",month:"short",timeZone:"UTC"})}</small></div>)}</div>
       </section>
       <section className="people-results"><div className="people-results-head"><div><span className="section-kicker">CALLS & LIVE</span><h2>Real-time experiences</h2></div><span className="section-meta">LAST {days} DAYS</span></div>
@@ -112,7 +112,10 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           <MetricCard label="VERIFIED PROVIDER FEES" value={money(data.finance.verified_provider_fees_ngn_minor)} detail="NGN fees marked verified"/>
           <MetricCard label="CREATOR PAYOUTS PAID" value={count(data.finance.creator_payouts_paid)} detail={money(data.finance.creator_payouts_paid_ngn_minor)+" paid in window"}/>
           <MetricCard label="CREATOR EARNINGS AVAILABLE" value={money(data.finance.creator_earnings_available_ngn_minor)} detail="Ledger entries created in window"/>
-          <MetricCard label="PAYOUT REQUESTS" value={count(data.finance.creator_payouts_requested)} detail={money(data.finance.creator_earnings_pending_ngn_minor)+" pending creator earnings"}/>
+          <MetricCard label="PAYOUT REQUESTS" value={count(data.finance.creator_payouts_requested)} detail="Creator payout requests opened in window"/>
+          <MetricCard label="CREATOR EARNINGS PENDING" value={money(data.finance.creator_earnings_pending_ngn_minor)} detail="Pending ledger entries created in window"/>
+          <MetricCard label="CREATOR EARNINGS HELD" value={money(data.finance.creator_earnings_held_ngn_minor)} detail="Risk-held ledger entries created in window"/>
+          <MetricCard label="CREATOR EARNINGS REVERSED" value={money(data.finance.creator_earnings_reversed_ngn_minor)} detail="Reversal entries created in window"/>
         </div>
         {currencyBreakdown.length>0?<p className="form-hint">Other verified purchase currencies are kept separate: {currencyBreakdown.map(([currency,minor])=>currency+" "+count(minor)+" minor units").join(" · ")}</p>:null}
       </section>
@@ -123,7 +126,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
           <MetricCard label="SAFETY CASES OPENED" value={count(data.trust_safety.cases_opened)} detail={count(data.trust_safety.cases_resolved)+" resolved or dismissed"}/>
           <MetricCard label="SUPPORT CASES OPENED" value={count(data.support.cases_opened)} detail={count(data.support.cases_resolved)+" resolved · "+count(data.support.cases_closed)+" closed"}/>
           <MetricCard label="MEDIAN FIRST RESPONSE" value={minutes(data.support.median_first_response_minutes)} detail="Support cases with a staff response"/>
-          <MetricCard label="ADMIN ACTIONS" value={count(data.operations.admin_actions)} detail={count(data.operations.call_quality_samples)+" call quality samples in window"}/>
+          <MetricCard label="SUCCESSFUL ADMIN ACTIONS" value={count(data.operations.admin_actions)} detail={count(data.operations.call_quality_samples)+" call quality samples in window"}/>
         </div>
       </section>
     </>}
