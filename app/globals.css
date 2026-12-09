@@ -310,3 +310,6 @@
 .danger-button{justify-self:start;border-color:rgba(226,117,141,.25);color:#f0a3b2}
 @media(max-width:900px){.session-row{grid-template-columns:1fr 1fr}.session-revoke-cell{grid-column:1/-1}}
 @media(max-width:560px){.session-row{grid-template-columns:1fr}.session-revoke-cell{grid-column:auto}}
+
+.call-diagnostics-panel{margin-top:24px}
+.call-diagnostics-panel .people-results-head>div p{margin:8px 0 0;color:#8995b2;font-size:11px;line-height:1.6}

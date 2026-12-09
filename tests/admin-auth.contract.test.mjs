@@ -257,3 +257,12 @@ test("administrator session security uses scoped backend permissions and same-or
   assert.match(overview, /href: "\/security\/sessions"/);
   assert.match(overview, /visibleModules = modules.filter/);
 });
+
+test("Calls and Realtime includes privacy-minimized client diagnostic summaries", () => {
+  const page = read("../app/calls-operations/page.tsx");
+  assert.match(page, /\/admin\/platform\/calls\/diagnostics/);
+  assert.match(page, /Client error intelligence/);
+  assert.match(page, /No persisted call error reports/);
+  assert.match(page, /not a complete call-quality score/);
+  assert.doesNotMatch(page, /componentStack|signal_payload|recording_url|user_email/);
+});
