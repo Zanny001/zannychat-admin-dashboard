@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAdminContext } from "@/lib/auth/admin";
 import { readBackendJson } from "@/lib/backend/read";
-import { SignOutButton } from "@/components/SignOutButton";
+import { AdminShell } from "@/components/AdminShell";
 import { TierAssignmentForm } from "@/components/TierAssignmentForm";
 import { StandardPolicyForm } from "@/components/StandardPolicyForm";
 import { ActivatePolicyButton } from "@/components/ActivatePolicyButton";
@@ -35,15 +35,7 @@ export default async function LiveEconomyPage() {
   const activationReady = rulesData?.activationReady === true;
   const reconciliation = reconciliationData?.reconciliation;
 
-  return <main className="shell">
-    <aside className="sidebar">
-      <Link className="brand" href="/"><span className="brand-mark">♛</span><span><strong>ZannyChat</strong><small>CONTROL ROOM</small></span></Link>
-      <div className="workspace-label">WORKSPACE</div>
-      <nav className="nav-list" aria-label="Main navigation"><Link className="nav-item" href="/"><span>⌂</span> Overview</Link><Link className="nav-item active" href="/live-economy"><span>◈</span> LIVE economy</Link><a className="nav-item" href="#tiers"><span>♙</span> Creator tiers</a><Link className="nav-item" href="/platform-health"><span>⌘</span> Platform health</Link><a className="nav-item" href="#reconciliation"><span>⌘</span> Reconciliation</a><a className="nav-item" href="#audit"><span>≋</span> Audit trail</a></nav>
-      <div className="sidebar-bottom"><div className="secure-note"><span className="secure-dot" /> Backend-authorized workspace</div><div className="sidebar-foot">Payout review is separate</div></div>
-    </aside>
-    <section className="main-area">
-      <header className="topbar"><div className="crumb"><Link href="/">Workspace</Link> <span>/</span> LIVE economy</div><div className="topbar-right"><span className="staff-email">{context.user.email || "Authorized staff"}</span><SignOutButton /></div></header>
+  return <AdminShell email={context.user.email} active="/live-economy" breadcrumb="LIVE economy">
       <div className="content">
         <div className="eyebrow"><span className="eyebrow-line" /> LIVE OPERATIONS</div>
         <div className="hero-row"><div><h1>Creator-first<br /><em>economics.</em></h1><p className="hero-copy">Manage the approved revenue-share policy, verified creator tiers and financial integrity checks.</p></div></div>
@@ -69,6 +61,5 @@ export default async function LiveEconomyPage() {
         <section className="surface-card">{auditData === null ? <p>Audit data is unavailable. No empty-history claim is made.</p> : audit.length === 0 ? <p>No tier changes have been recorded yet.</p> : <div className="record-list">{audit.slice(0,30).map((item) => <article className="record" key={item.id}><div className="record-head"><strong>{item.action === "reset" ? "Reset to standard" : "Tier assignment"} · {tierName(item.new_tier_key)}</strong><span>{(item.creator_share_bps / 100).toFixed(2)}%</span></div><code>Creator {item.creator_id}</code><p>{item.reason}</p><small>Admin {item.admin_id} · {new Date(item.created_at).toLocaleString()}</small></article>)}</div>}</section>
         <footer className="page-footer"><span>© ZannyChat · LIVE economy operations</span><span>NO MOCK DATA · AUDITED ACTIONS</span></footer>
       </div>
-    </section>
-  </main>;
+  </AdminShell>;
 }

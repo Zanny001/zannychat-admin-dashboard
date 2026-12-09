@@ -1,16 +1,31 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAdminContext } from "@/lib/auth/admin";
-import { SignOutButton } from "@/components/SignOutButton";
+import { AdminShell } from "@/components/AdminShell";
 
+type Probe = { status?: string; supabaseReachable?: boolean; time?: string; diagnostic?: string };
+async function probe(url: string): Promise<Probe | null> {
+  try {
+    const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(8000) });
+    if (!response.ok) return null;
+    return await response.json() as Probe;
+  } catch { return null; }
+}
+function State({ ok, label }: { ok: boolean | null; label: string }) {
+  return <span className={ok === true ? "state-pill state-good" : ok === false ? "state-pill state-bad" : "state-pill state-unknown"}><i />{label}</span>;
+}
 const modules = [
-  { icon: "◈", name: "LIVE economy", detail: "Sparks, gifts, creator earnings and reconciliation", status: "Connected module", href: "/live-economy" },
-  { icon: "◎", name: "Creator operations", detail: "Creator accounts, eligibility and trust reviews", status: "Planned", href: "#creator-operations" },
-  { icon: "⌁", name: "Safety & moderation", detail: "Reports, LIVE incidents and enforcement history", status: "Planned", href: "#safety" },
-  { icon: "⌘", name: "Platform health", detail: "Backend liveness and database readiness", status: "Connected module", href: "/platform-health" }
+  { icon: "◈", title: "LIVE economy", desc: "Creator share policy, tiers, ledger integrity and reconciliation.", href: "/live-economy", state: "CONNECTED", tone: "good" },
+  { icon: "◉", title: "Platform health", desc: "Backend liveness and database-backed readiness diagnostics.", href: "/platform-health", state: "CONNECTED", tone: "good" },
 ];
-function Mark() { return <div className="brand-mark" aria-hidden="true"><span>♛</span></div>; }
-
+const roadmap = [
+  ["♙", "People & creators", "User lookup, account status, creator eligibility and history."],
+  ["◇", "Trust & Safety", "Report queues, investigations, moderation decisions and appeals."],
+  ["▣", "Content & channels", "Channel oversight, discovery placements and content reports."],
+  ["◌", "Calls & realtime", "Call quality, media infrastructure and connection diagnostics."],
+  ["▤", "Support centre", "Case assignment, user context and resolution timelines."],
+  ["⌁", "Staff & audit", "Role governance, access reviews and append-only action history."],
+];
 export default async function Home() {
   const context = await getAdminContext();
   if (!context.ok) {
@@ -19,34 +34,26 @@ export default async function Home() {
     if (context.kind === "setup") redirect("/setup-required");
     return <main className="auth-page"><section className="auth-card"><span className="brand-mark">♛</span><span className="eyebrow">SERVICE UNAVAILABLE</span><h1>Secure access<br /><em>is paused.</em></h1><p className="hero-copy">{context.message}</p><Link className="primary-button link-button" href="/sign-in">Try again</Link></section></main>;
   }
-  return <main className="shell">
-    <aside className="sidebar">
-      <Link className="brand" href="/" aria-label="ZannyChat Control Room home"><Mark /><span><strong>ZannyChat</strong><small>CONTROL ROOM</small></span></Link>
-      <div className="workspace-label">WORKSPACE</div>
-      <nav className="nav-list" aria-label="Main navigation">
-        <Link className="nav-item active" href="/"><span>⌂</span> Overview</Link>
-        <Link className="nav-item" href="/live-economy"><span>◈</span> LIVE economy</Link>
-        <a className="nav-item" href="#creator-operations"><span>♙</span> Creators</a>
-        <a className="nav-item" href="#safety"><span>◇</span> Safety & moderation</a>
-        <Link className="nav-item" href="/platform-health"><span>⌘</span> Platform health</Link>
-        <a className="nav-item" href="#audit"><span>≋</span> Audit trail</a>
-      </nav>
-      <div className="sidebar-bottom"><div className="secure-note"><span className="secure-dot" /> Backend-authorized workspace</div><div className="sidebar-foot">ZannyChat · Internal tools</div></div>
-    </aside>
-    <section className="main-area">
-      <header className="topbar"><div className="crumb">Workspace <span>/</span> Overview</div><div className="topbar-right"><span className="staff-email">{context.user.email || "Authorized staff"}</span><span className="env-pill"><i /> STAFF ACCESS VERIFIED</span><SignOutButton /></div></header>
-      <div className="content">
-        <div className="eyebrow"><span className="eyebrow-line" /> THE OPERATIONS WORKSPACE</div>
-        <div className="hero-row"><div><h1>Command with<br /><em>clarity.</em></h1><p className="hero-copy">A unified view of the systems, people and experiences powering ZannyChat.</p></div><div className="hero-orbit" aria-hidden="true"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit-core">♛</div><span className="orbit-node node-a" /><span className="orbit-node node-b" /></div></div>
-        <section className="connection-banner"><div className="connection-icon">⌁</div><div className="connection-text"><strong>Independent admin identity and LIVE economy access verified</strong><span>Every data request and mutation is re-authorized by the ZannyChat backend. The browser never receives service-role credentials or payout-review permissions.</span></div><span className="status-tag">AUTHORIZED</span></section>
-        <div className="section-heading"><div><span className="section-kicker">YOUR SYSTEMS</span><h2>Operations modules</h2></div><span className="section-meta">FOUNDATION · 02</span></div>
-        <div className="module-grid">{modules.map((item,index)=><Link className="module-card" href={item.href} key={item.name}><div className="module-top"><span className="module-icon">{item.icon}</span><span className="module-index">0{index+1}</span></div><h3>{item.name}</h3><p>{item.detail}</p><div className="module-bottom"><span className="module-status"><i />{item.status}</span><span className="module-arrow">↗</span></div></Link>)}</div>
-        <div className="lower-grid">
-          <section className="surface-card"><div className="card-heading"><div><span className="section-kicker">SYSTEM TRUST</span><h3>Access before action</h3></div><span className="shield">◇</span></div><p>Administrator credentials are verified independently by the backend. Each request is checked against the explicit LIVE economy administrator allowlist.</p><div className="trust-list"><span><b>01</b> Server-verified identity</span><span><b>02</b> Least-privilege access</span><span><b>03</b> Audited financial actions</span></div></section>
-          <section className="surface-card accent-card"><span className="section-kicker">DESIGN PRINCIPLE</span><h3>One control room.<br /><em>No blind spots.</em></h3><p>Operational truth over decorative dashboards. No fabricated metrics, no optimistic payment states, and no silent permission escalation.</p><div className="accent-line" /></section>
-        </div>
-        <footer className="page-footer"><span>© ZannyChat · Control Room</span><span>BUILT FOR TRUST · DESIGNED FOR SCALE</span></footer>
-      </div>
+  const [live, ready] = await Promise.all([probe(context.backendUrl + "/health/live"), probe(context.backendUrl + "/health/ready")]);
+  const backendOk = live?.status === "ok";
+  const databaseOk = ready?.supabaseReachable === true;
+  const checkedAt = ready?.time || live?.time;
+  return <AdminShell email={context.user.email} active="/" breadcrumb="Overview">
+    <div className="command-heading">
+      <div><div className="eyebrow"><span className="eyebrow-line" /> ZANNYCHAT PLATFORM OPERATIONS</div><h1>Command <em>centre.</em></h1><p className="hero-copy">A live operational view of the services, experiences and controls behind ZannyChat.</p></div>
+      <div className="command-seal" aria-hidden="true"><span>♛</span><small>CONTROL<br/>WITH CLARITY</small></div>
+    </div>
+    <section className="command-status-strip">
+      <div className="status-strip-copy"><span className="section-kicker">PLATFORM PULSE</span><strong>Production service checks</strong><small>{checkedAt ? "Last backend check: " + new Date(checkedAt).toLocaleString() : "The backend did not provide a check timestamp."}</small></div>
+      <div className="status-strip-item"><span>Backend process</span><State ok={live ? backendOk : null} label={live ? backendOk ? "OPERATIONAL" : "DEGRADED" : "UNAVAILABLE"} /></div>
+      <div className="status-strip-item"><span>Database readiness</span><State ok={ready ? databaseOk : null} label={ready ? databaseOk ? "REACHABLE" : "NOT READY" : "UNAVAILABLE"} /></div>
+      <div className="status-strip-item"><span>Admin session</span><State ok={true} label="VERIFIED" /></div>
     </section>
-  </main>;
+    <div className="section-heading command-section-heading"><div><span className="section-kicker">OPERATIONAL WORKSPACE</span><h2>Connected systems</h2></div><span className="section-meta">LIVE BACKEND DATA · NO MOCK METRICS</span></div>
+    <div className="command-module-grid">{modules.map((item,index)=><Link className="command-module-card" href={item.href} key={item.href}><div className="command-module-top"><span className="command-module-icon">{item.icon}</span><span className="module-index">0{index+1} / 02</span></div><div><span className="module-live-label"><i />{item.state}</span><h3>{item.title}</h3><p>{item.desc}</p></div><span className="command-module-open">OPEN MODULE <b>↗</b></span></Link>)}</div>
+    <div className="section-heading command-section-heading"><div><span className="section-kicker">PLATFORM-WIDE COVERAGE</span><h2>Operations domains</h2></div><span className="section-meta">CAPABILITY BUILDOUT</span></div>
+    <div className="roadmap-grid">{roadmap.map(([icon,title,desc],index)=><article className="roadmap-card" key={title}><div className="roadmap-card-top"><span className="roadmap-icon">{icon}</span><span className="roadmap-number">{String(index+3).padStart(2,"0")}</span></div><h3>{title}</h3><p>{desc}</p><span className="roadmap-status">NOT YET CONNECTED <i /></span></article>)}</div>
+    <section className="command-principles"><div><span className="section-kicker">NON-NEGOTIABLE STANDARD</span><h2>Operational truth.<br/><em>Accountable action.</em></h2></div><p>Every metric must have a real source. Every administrative action must be authorized by the backend, capture a reason where appropriate, and leave an auditable outcome. Sensitive finance, safety and staff permissions remain separated.</p></section>
+    <footer className="page-footer"><span>© ZannyChat · Platform Control Room</span><span>CROWN AURORA · SECURE OPERATIONS</span></footer>
+  </AdminShell>;
 }

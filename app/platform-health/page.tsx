@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAdminContext } from "@/lib/auth/admin";
-import { SignOutButton } from "@/components/SignOutButton";
+import { AdminShell } from "@/components/AdminShell";
 
 type Probe = { status?: string; service?: string; supabaseConfigured?: boolean; supabaseReachable?: boolean; diagnostic?: string; time?: string };
 async function probe(url: string): Promise<{ httpOk: boolean; statusCode: number | null; data: Probe | null }> {
@@ -37,19 +37,7 @@ export default async function PlatformHealthPage() {
   const readyOk = ready.httpOk && ready.data?.status === "ready";
   const databaseOk = ready.data?.supabaseReachable === true;
   const lastChecked = time(ready.data?.time || live.data?.time);
-  return <main className="shell">
-    <aside className="sidebar">
-      <Link className="brand" href="/"><span className="brand-mark">♛</span><span><strong>ZannyChat</strong><small>CONTROL ROOM</small></span></Link>
-      <div className="workspace-label">WORKSPACE</div>
-      <nav className="nav-list" aria-label="Main navigation">
-        <Link className="nav-item" href="/"><span>⌂</span> Overview</Link>
-        <Link className="nav-item" href="/live-economy"><span>◈</span> LIVE economy</Link>
-        <Link className="nav-item active" href="/platform-health"><span>⌘</span> Platform health</Link>
-      </nav>
-      <div className="sidebar-bottom"><div className="secure-note"><span className="secure-dot" /> Backend-authorized workspace</div><div className="sidebar-foot">Read-only diagnostics</div></div>
-    </aside>
-    <section className="main-area">
-      <header className="topbar"><div className="crumb"><Link href="/">Workspace</Link> <span>/</span> Platform health</div><div className="topbar-right"><span className="staff-email">{context.user.email || "Authorized staff"}</span><SignOutButton /></div></header>
+  return <AdminShell email={context.user.email} active="/platform-health" breadcrumb="Platform health">
       <div className="content">
         <div className="eyebrow"><span className="eyebrow-line" /> PLATFORM OBSERVABILITY</div>
         <div className="hero-row"><div><h1>Know what is<br /><em>operational.</em></h1><p className="hero-copy">Read-only probes from the live backend. An unavailable probe is never presented as healthy.</p></div></div>
@@ -63,6 +51,5 @@ export default async function PlatformHealthPage() {
         <section className="surface-card"><span className="section-kicker">SAFE DIAGNOSTICS</span><h3>Readiness details</h3><div className="record-list"><div className="record-row"><div><strong>Supabase configured</strong><span>Backend configuration presence only</span></div><State ok={ready.data?.supabaseConfigured === true ? true : ready.data?.supabaseConfigured === false ? false : null} label={ready.data?.supabaseConfigured === true ? "YES" : ready.data?.supabaseConfigured === false ? "NO" : "UNKNOWN"} /></div><div className="record-row"><div><strong>Supabase reachable</strong><span>Bounded database connectivity probe</span></div><State ok={databaseOk === true ? true : ready.data?.supabaseReachable === false ? false : null} label={databaseOk ? "YES" : ready.data?.supabaseReachable === false ? "NO" : "UNKNOWN"} /></div><div className="record-row"><div><strong>Sanitized diagnostic</strong><span>{ready.data?.diagnostic || "No diagnostic returned; endpoint unavailable or did not include a safe message."}</span></div></div></div></section>
         <p className="form-hint">This page is read-only. It does not restart services, change environment variables, run database migrations or expose secrets.</p>
       </div>
-    </section>
-  </main>;
+  </AdminShell>;
 }
