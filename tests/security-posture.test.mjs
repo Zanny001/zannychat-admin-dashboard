@@ -18,7 +18,7 @@ test("security posture is permission-gated in navigation and page rendering", ()
 
 test("security posture loads live database-derived metrics and fails closed", () => {
   assert.match(page, /\/admin\/platform\/security\/posture/);
-  for (const token of ["without_policy_tables", "without_policy_with_client_grants", "security_definer_authenticated", "security_definer_anon", "active_admin_sessions", "successful_actions_7d", "unsuccessful_actions_7d"]) {
+  for (const token of ["without_policy_tables", "without_policy_with_client_grants", "security_definer_authenticated", "security_definer_anon", "data.sessions.active", "successful_actions_7d", "unsuccessful_actions_7d"]) {
     assert.ok(page.includes(token), "missing posture field: " + token);
   }
   assert.match(page, /No estimated security status is shown/);
