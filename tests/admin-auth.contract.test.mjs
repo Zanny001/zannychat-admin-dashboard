@@ -172,3 +172,14 @@ test("staff governance uses protected backend role APIs and preserves payout sep
   assert.match(route, /proxyAdminRequest/);
   assert.doesNotMatch(manager, /password|service_role_key|secret/i);
 });
+
+test("navigation is filtered by backend-granted staff permissions", () => {
+  const auth = read("../lib/auth/admin.ts");
+  const shell = read("../components/AdminShell.tsx");
+  const overview = read("../app/page.tsx");
+  assert.match(auth, /permissions: string\[\]/);
+  assert.match(auth, /access\?\.permissions/);
+  assert.match(shell, /permissionByHref/);
+  assert.match(shell, /visibleGroups/);
+  assert.match(overview, /permissions=\{context\.permissions\}/);
+});
