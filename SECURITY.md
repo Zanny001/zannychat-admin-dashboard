@@ -2,16 +2,21 @@
 
 This repository is a browser-facing operations UI. It is not a trusted execution environment.
 
-## Non-negotiable controls
+## Implemented controls
 
-- Never place Supabase service-role keys, payment provider secrets, private signing keys, or webhook secrets in browser bundles or public-prefixed environment variables.
-- Never authorize staff based on a client-side role flag, local storage, URL parameter, or editable user metadata.
-- Every privileged request must be authenticated and authorized by the backend using a server-verified identity and a narrowly scoped permission.
-- Payout review access is separate from LIVE economy administration access.
-- All financial mutations require server-side validation, idempotency, explicit confirmation, and append-only audit records.
-- Readiness indicators must be derived from server-reported checks. Missing data is not a healthy state.
-- The UI must not invent metrics, simulate successful transfers, or expose raw bank account or identity data.
+- Supabase SSR verifies the user identity server-side; the backend independently checks the authenticated user's UUID against the LIVE economy administrator allowlist.
+- Protected pages and API routes re-check staff authorization. A client-side role flag is never trusted.
+- Browser code uses only the public Supabase anon/publishable key. No service-role, payment, webhook, or signing secrets are included.
+- Mutating API routes reject cross-origin requests and forward the authenticated user's access token to the backend.
+- The LIVE economy proxy does not expose payout-review routes. Payout review remains a separate permission.
+- Financial mutations are validated by the backend, require explicit activation confirmation, and write to append-only audit records.
+- Reconciliation indicators are server-derived. Missing backend data is shown as unavailable, never as healthy.
+- The UI does not fabricate financial metrics, simulate transfers, or display bank account/identity document data.
 
-## Release gate
+## Required deployment checks
 
-Do not deploy an operational dashboard until server-side session validation, staff role/permission mapping, CSRF/origin protections for mutations, secure session handling, and route-level authorization tests are implemented and verified.
+- Set the three values in `.env.example` in the hosting provider. The Supabase anon/publishable key is public; never set a service-role key.
+- Configure the deployed dashboard URL in Supabase Auth redirect/site URL settings.
+- Confirm the intended staff UUID is present in `LIVE_ECONOMY_ADMIN_USER_IDS` on the backend. Do not add it to payout-review allowlists unless separately authorized.
+- Verify login, expired-session refresh, denied-user behavior, logout, same-origin mutation rejection, and backend outage handling before enabling staff operations.
+- Keep purchase and payout environment gates unchanged until their independent provider setup and end-to-end tests are complete.
