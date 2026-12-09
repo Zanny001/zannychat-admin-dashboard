@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const manager = fs.readFileSync(path.join(root, "managers/SupportCaseManager.tsx"), "utf8");
+const manager = fs.readFileSync(path.join(root, "components/SupportCaseManager.tsx"), "utf8");
 const proxy = fs.readFileSync(path.join(root, "app/api/platform-support/cases/[caseId]/route.ts"), "utf8");
 
 test("support case manager exposes explicit unassignment without conflating it with keep-current", () => {
