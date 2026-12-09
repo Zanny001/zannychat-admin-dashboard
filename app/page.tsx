@@ -33,11 +33,18 @@ const modules = [
   { icon: "◉", title: "Platform health", desc: "Backend liveness and database-backed readiness diagnostics.", href: "/platform-health", state: "CONNECTED", tone: "good" },
   { icon: "⌁", title: "Audit trail", desc: "Append-only administrator access and operational read history.", href: "/audit", state: "CONNECTED", tone: "good" },
   { icon: "♧", title: "Staff access", desc: "Role-based permissions, operator status and audited role changes.", href: "/staff", state: "CONNECTED", tone: "good" },
+  { icon: "⛨", title: "Admin sessions", desc: "Review active administrator sessions and revoke untrusted access.", href: "/security/sessions", state: "CONNECTED", tone: "good" },
 ];
+const permissionByModule: Record<string,string> = {
+  "/people":"people.read","/creators":"creators.read","/safety":"safety.read","/content":"content.read",
+  "/live-operations":"live.rooms.read","/calls-operations":"calls.read","/live-economy":"finance.economy.read",
+  "/platform-health":"platform.health.read","/audit":"platform.audit.read","/staff":"platform.staff.read",
+  "/security/sessions":"platform.security.sessions.read",
+};
 const roadmap = [
   ["▣", "Community campaigns", "Editorial placements, announcements and audience delivery analytics."],
   ["▤", "Support centre", "Case assignment, user context and resolution timelines."],
-  ["⌖", "Security operations", "Session assurance, MFA, access reviews and incident response."],
+  ["⌖", "Advanced security", "MFA, step-up verification, access reviews and incident response."],
   ["⌗", "Advanced platform intelligence", "Trends, operational alerts, reliability and business analytics."],
 ];
 export default async function Home() {
@@ -56,6 +63,7 @@ export default async function Home() {
   const backendOk = live?.status === "ok";
   const databaseOk = ready?.supabaseReachable === true;
   const checkedAt = ready?.time || live?.time;
+  const visibleModules = modules.filter(item => context.permissions.includes(permissionByModule[item.href] || "platform.overview.read"));
   return <AdminShell email={context.user.email} permissions={context.permissions} active="/" breadcrumb="Overview">
     <div className="command-heading">
       <div><div className="eyebrow"><span className="eyebrow-line" /> ZANNYCHAT PLATFORM OPERATIONS</div><h1>Command <em>centre.</em></h1><p className="hero-copy">A live operational view of the services, experiences and controls behind ZannyChat.</p></div>
@@ -75,9 +83,9 @@ export default async function Home() {
       })}
     </div>
     <div className="section-heading command-section-heading"><div><span className="section-kicker">OPERATIONAL WORKSPACE</span><h2>Connected systems</h2></div><span className="section-meta">LIVE BACKEND DATA · NO MOCK METRICS</span></div>
-    <div className="command-module-grid">{modules.map((item,index)=><Link className="command-module-card" href={item.href} key={item.href}><div className="command-module-top"><span className="command-module-icon">{item.icon}</span><span className="module-index">0{index+1} / 02</span></div><div><span className="module-live-label"><i />{item.state}</span><h3>{item.title}</h3><p>{item.desc}</p></div><span className="command-module-open">OPEN MODULE <b>↗</b></span></Link>)}</div>
+    <div className="command-module-grid">{visibleModules.map((item,index)=><Link className="command-module-card" href={item.href} key={item.href}><div className="command-module-top"><span className="command-module-icon">{item.icon}</span><span className="module-index">{String(index+1).padStart(2,"0")} / {String(visibleModules.length).padStart(2,"0")}</span></div><div><span className="module-live-label"><i />{item.state}</span><h3>{item.title}</h3><p>{item.desc}</p></div><span className="command-module-open">OPEN MODULE <b>↗</b></span></Link>)}</div>
     <div className="section-heading command-section-heading"><div><span className="section-kicker">PLATFORM-WIDE COVERAGE</span><h2>Operations domains</h2></div><span className="section-meta">CAPABILITY BUILDOUT</span></div>
-    <div className="roadmap-grid">{roadmap.map(([icon,title,desc],index)=><article className="roadmap-card" key={title}><div className="roadmap-card-top"><span className="roadmap-icon">{icon}</span><span className="roadmap-number">{String(index+modules.length+1).padStart(2,"0")}</span></div><h3>{title}</h3><p>{desc}</p><span className="roadmap-status">NOT YET CONNECTED <i /></span></article>)}</div>
+    <div className="roadmap-grid">{roadmap.map(([icon,title,desc],index)=><article className="roadmap-card" key={title}><div className="roadmap-card-top"><span className="roadmap-icon">{icon}</span><span className="roadmap-number">{String(index+visibleModules.length+1).padStart(2,"0")}</span></div><h3>{title}</h3><p>{desc}</p><span className="roadmap-status">NOT YET CONNECTED <i /></span></article>)}</div>
     <section className="command-principles"><div><span className="section-kicker">NON-NEGOTIABLE STANDARD</span><h2>Operational truth.<br/><em>Accountable action.</em></h2></div><p>Every metric must have a real source. Every administrative action must be authorized by the backend, capture a reason where appropriate, and leave an auditable outcome. Sensitive finance, safety and staff permissions remain separated.</p></section>
     <footer className="page-footer"><span>© ZannyChat · Platform Control Room</span><span>CROWN AURORA · SECURE OPERATIONS</span></footer>
   </AdminShell>;

@@ -10,12 +10,12 @@ const groups = [
   { label: "PLATFORM", items: [{ href: "/platform-health", icon: "◉", label: "Platform health" }] },
   { label: "LIVE & REVENUE", items: [{ href: "/live-operations", icon: "◉", label: "LIVE operations" }, { href: "/live-economy", icon: "◈", label: "LIVE economy" }] },
   { label: "GOVERNANCE", items: [{ href: "/audit", icon: "⌁", label: "Audit trail" }, { href: "/staff", icon: "♧", label: "Staff access" }] },
+  { label: "SECURITY", items: [{ href: "/security/sessions", icon: "⛨", label: "Admin sessions" }] },
 ];
 const planned = [
 
   { icon: "▣", label: "Community campaigns" },
   { icon: "▤", label: "Support cases" },
-  { icon: "⌖", label: "Security operations" },
 ];
 const permissionByHref: Record<string, string> = {
   "/": "platform.overview.read",
@@ -29,6 +29,7 @@ const permissionByHref: Record<string, string> = {
   "/live-economy": "finance.economy.read",
   "/audit": "platform.audit.read",
   "/staff": "platform.staff.read",
+  "/security/sessions": "platform.security.sessions.read",
 };
 export function AdminShell({ email, active, breadcrumb, permissions, children }: { email: string; active: string; breadcrumb: string; permissions: string[]; children: React.ReactNode }) {
   const visibleGroups = groups.map(group => ({ ...group, items: group.items.filter(item => permissions.includes(permissionByHref[item.href] || "platform.overview.read")) })).filter(group => group.items.length > 0);

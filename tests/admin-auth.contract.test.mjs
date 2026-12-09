@@ -230,3 +230,30 @@ test("People account detail uses the audited read-only backend detail contract",
   assert.match(people, /Open profile/);
   assert.doesNotMatch(page, /email_address|phone_number|message_body|recording_url|media_token/);
 });
+
+test("administrator session security uses scoped backend permissions and same-origin revocation", () => {
+  const page = read("../app/security/sessions/page.tsx");
+  const manager = read("../components/AdminSessionManager.tsx");
+  const inventory = read("../app/api/auth/sessions/route.ts");
+  const revoke = read("../app/api/auth/sessions/[sessionId]/revoke/route.ts");
+  const logout = read("../app/api/auth/logout/route.ts");
+  const signOutButton = read("../components/SignOutButton.tsx");
+  const signIn = read("../app/sign-in/page.tsx");
+  const shell = read("../components/AdminShell.tsx");
+  const overview = read("../app/page.tsx");
+  assert.match(page, /\/admin-auth\/sessions/);
+  assert.match(shell, /platform.security.sessions.read/);
+  assert.match(manager, /Revoke session/);
+  assert.match(manager, /Revoke & sign out/);
+  assert.match(manager, /reason/);
+  assert.match(inventory, /proxyAdminRequest/);
+  assert.match(revoke, /isSameOriginMutation/);
+  assert.match(revoke, /proxyAdminRequest/);
+  assert.match(logout, /\/admin-auth\/logout/);
+  assert.match(logout, /revocationConfirmed/);
+  assert.match(signOutButton, /revocation=unconfirmed/);
+  assert.match(signIn, /backend could not confirm revocation/);
+  assert.match(shell, /"\/security\/sessions": "platform.security.sessions.read"/);
+  assert.match(overview, /href: "\/security\/sessions"/);
+  assert.match(overview, /visibleModules = modules.filter/);
+});

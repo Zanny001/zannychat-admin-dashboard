@@ -300,3 +300,13 @@
 .account-created small{max-width:230px;overflow:hidden;color:#74809f;text-overflow:ellipsis;font-size:9px}
 .account-metric-grid{margin:18px 0 4px}
 @media(max-width:680px){.account-identity-card{align-items:flex-start;flex-wrap:wrap;padding:18px}.account-created{width:100%;max-width:none;text-align:left;padding-left:84px}.account-created small{max-width:100%}}
+
+.session-row{grid-template-columns:minmax(220px,1.2fr) minmax(150px,.8fr) minmax(230px,1fr);align-items:start}
+.session-state{font-size:10px;letter-spacing:.1em}
+.session-state.active{color:#72dfc1}.session-state.expired{color:#9aa5c2}.session-state.revoked{color:#e5a1aa}
+.session-revoke-cell{display:grid;gap:8px;min-width:0}
+.session-revoke-cell label{color:#9ca8c6;font-size:10px;font-weight:700}
+.session-revoke-cell textarea{width:100%;min-height:56px;resize:vertical;border:1px solid rgba(146,161,207,.2);border-radius:9px;background:rgba(7,11,25,.72);padding:9px;color:#eef0ff;font:inherit;font-size:11px}
+.danger-button{justify-self:start;border-color:rgba(226,117,141,.25);color:#f0a3b2}
+@media(max-width:900px){.session-row{grid-template-columns:1fr 1fr}.session-revoke-cell{grid-column:1/-1}}
+@media(max-width:560px){.session-row{grid-template-columns:1fr}.session-revoke-cell{grid-column:auto}}
