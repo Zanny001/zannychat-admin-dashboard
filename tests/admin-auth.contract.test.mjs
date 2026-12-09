@@ -339,7 +339,7 @@ test("LIVE operations exposes room-scoped participant moderation only to authori
   assert.match(manager, /reason.trim\(\).length<5/);
   assert.match(manager, /This does not suspend their ZannyChat account/);
   assert.match(manager, /media disconnect is not confirmed/);
-  assert.match(manager, /canRequestToRejoin/);
+  assert.match(manager, /may request to rejoin/);
   assert.match(listProxy, /proxyAdminRequest/);
   assert.match(removeProxy, /isSameOriginMutation/);
   assert.match(restoreProxy, /isSameOriginMutation/);
