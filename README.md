@@ -24,7 +24,7 @@ A dedicated operations console for ZannyChat staff. This application is maintain
 
 Copy `.env.example` and configure:
 - `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY` (anon/publishable key only)
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (preferred; legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` remains supported)
 - `ZANNYCHAT_BACKEND_URL` (server-side backend URL)
 
 The signed-in user's Supabase access token is forwarded server-to-server to the backend. Never configure a service-role key in this application, including server-only environment variables.
