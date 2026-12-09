@@ -31,6 +31,7 @@ const modules = [
   { icon: "◌", title: "Calls & realtime", desc: "Direct and group call lifecycle, participant presence and call history.", href: "/calls-operations", state: "CONNECTED", tone: "good" },
   { icon: "◈", title: "LIVE economy", desc: "Creator share policy, tiers, ledger integrity and reconciliation.", href: "/live-economy", state: "CONNECTED", tone: "good" },
   { icon: "◉", title: "Platform health", desc: "Backend liveness and database-backed readiness diagnostics.", href: "/platform-health", state: "CONNECTED", tone: "good" },
+  { icon: "⌗", title: "Platform analytics", desc: "Verified user activity, messaging, calls, LIVE, finance, support and safety aggregates.", href: "/analytics", state: "CONNECTED", tone: "good" },
   { icon: "⌁", title: "Audit trail", desc: "Append-only administrator access and operational read history.", href: "/audit", state: "CONNECTED", tone: "good" },
   { icon: "♧", title: "Staff access", desc: "Role-based permissions, operator status and audited role changes.", href: "/staff", state: "CONNECTED", tone: "good" },
   { icon: "⛨", title: "Admin sessions", desc: "Review active administrator sessions and revoke untrusted access.", href: "/security/sessions", state: "CONNECTED", tone: "good" },
@@ -39,13 +40,12 @@ const modules = [
 const permissionByModule: Record<string,string> = {
   "/people":"people.read","/creators":"creators.read","/safety":"safety.read","/content":"content.read",
   "/live-operations":"live.rooms.read","/calls-operations":"calls.read","/live-economy":"finance.economy.read",
-  "/platform-health":"platform.health.read","/audit":"platform.audit.read","/staff":"platform.staff.read",
+  "/platform-health":"platform.health.read","/analytics":"platform.analytics.read","/audit":"platform.audit.read","/staff":"platform.staff.read",
   "/security/sessions":"platform.security.sessions.read","/support":"support.read",
 };
 const roadmap = [
   ["▣", "Community campaigns", "Editorial placements, announcements and audience delivery analytics."],
   ["⌖", "Advanced security", "MFA, step-up verification, access reviews and incident response."],
-  ["⌗", "Advanced platform intelligence", "Trends, operational alerts, reliability and business analytics."],
 ];
 export default async function Home() {
   const context = await getAdminContext();

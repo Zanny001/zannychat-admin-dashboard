@@ -398,3 +398,26 @@
 @media(max-width:760px){.live-room-action-stack{min-width:130px}.live-room-termination-confirm{min-width:min(320px,calc(100vw - 48px))}}
 
 .safety-assignee-unavailable{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+
+.analytics-window-switch{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025)}
+.analytics-window-switch a{padding:8px 12px;border-radius:8px;color:#8e9bb7;font-size:10px;font-weight:800}
+.analytics-window-switch a.active{background:linear-gradient(100deg,rgba(154,121,255,.22),rgba(89,217,232,.1));color:#f3f1ff;border:1px solid rgba(154,121,255,.22)}
+.analytics-status{margin-bottom:18px}
+.analytics-chart-legend{display:flex;flex-wrap:wrap;gap:16px;margin:4px 0 16px;color:#98a3bf;font-size:10px}
+.analytics-chart-legend span{display:flex;align-items:center;gap:7px}
+.analytics-chart-legend i{width:8px;height:8px;border-radius:3px;display:inline-block}
+.analytics-chart-legend i.users{background:var(--gold)}
+.analytics-chart-legend i.messages{background:var(--cyan)}
+.analytics-chart-legend i.calls{background:var(--violet)}
+.analytics-chart-legend i.live{background:#d08cff}
+.analytics-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:end;padding:12px 0 2px}
+.analytics-chart-30{grid-template-columns:repeat(10,minmax(0,1fr));gap:7px}
+.analytics-day{min-width:0;display:grid;justify-items:center;gap:8px}
+.analytics-bars{height:136px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:6px 4px;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;background:linear-gradient(180deg,rgba(154,121,255,.035),rgba(89,217,232,.015))}
+.analytics-bar{width:min(12px,19%);min-height:0;border-radius:5px 5px 0 0;box-shadow:0 0 12px rgba(154,121,255,.08);transition:height .2s ease}
+.analytics-bar.users{background:linear-gradient(180deg,#f0d995,var(--gold))}
+.analytics-bar.messages{background:linear-gradient(180deg,#8debf0,var(--cyan))}
+.analytics-bar.calls{background:linear-gradient(180deg,#c1aaff,var(--violet))}
+.analytics-bar.live{background:linear-gradient(180deg,#e7b5ff,#d08cff)}
+.analytics-day small{color:#7e8aa9;font:600 9px 'Space Grotesk',sans-serif;white-space:nowrap}
+@media(max-width:700px){.analytics-window-switch a{padding:7px 10px}.analytics-chart{gap:5px}.analytics-chart-30{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.analytics-bars{height:110px;gap:2px;padding:4px 2px}.analytics-bar{width:20%}.analytics-chart-legend{gap:10px;font-size:9px}}

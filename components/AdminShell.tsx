@@ -3,6 +3,7 @@ import { SignOutButton } from "@/components/SignOutButton";
 
 const groups = [
   { label: "COMMAND", items: [{ href: "/", icon: "⌂", label: "Overview" }] },
+  { label: "INTELLIGENCE", items: [{ href: "/analytics", icon: "⌗", label: "Platform analytics" }] },
   { label: "PEOPLE", items: [{ href: "/people", icon: "♙", label: "People directory" }, { href: "/creators", icon: "✧", label: "Creator operations" }] },
   { label: "TRUST & SAFETY", items: [{ href: "/safety", icon: "◇", label: "Safety operations" }] },
   { label: "CONTENT & COMMUNITY", items: [{ href: "/content", icon: "▣", label: "Channels & content" }] },
@@ -19,6 +20,7 @@ const planned = [
 ];
 const permissionByHref: Record<string, string> = {
   "/": "platform.overview.read",
+  "/analytics": "platform.analytics.read",
   "/people": "people.read",
   "/creators": "creators.read",
   "/safety": "safety.read",
