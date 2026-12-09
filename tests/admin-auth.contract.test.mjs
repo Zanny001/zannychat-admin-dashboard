@@ -68,3 +68,14 @@ test("people directory uses the platform-admin backend search and renders only b
   assert.doesNotMatch(page, /email\s*:\s*|status\s*:\s*|message_id/i);
   assert.match(shell, /href: "\/people"/);
 });
+
+test("audit explorer reads only the protected append-only audit API", () => {
+  const page = read("../app/audit/page.tsx");
+  const shell = read("../components/AdminShell.tsx");
+  assert.match(page, /\/admin\/platform\/audit/);
+  assert.match(page, /actorId/);
+  assert.match(page, /action/);
+  assert.match(page, /Metadata/);
+  assert.match(page, /append-only/i);
+  assert.match(shell, /href: "\/audit"/);
+});

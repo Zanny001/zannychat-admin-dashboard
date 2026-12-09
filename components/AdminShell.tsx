@@ -6,13 +6,14 @@ const groups = [
   { label: "PEOPLE", items: [{ href: "/people", icon: "♙", label: "People & creators" }] },
   { label: "PLATFORM", items: [{ href: "/platform-health", icon: "◉", label: "Platform health" }] },
   { label: "LIVE & REVENUE", items: [{ href: "/live-economy", icon: "◈", label: "LIVE economy" }] },
+  { label: "GOVERNANCE", items: [{ href: "/audit", icon: "⌁", label: "Audit trail" }] },
 ];
 const planned = [
   { icon: "◇", label: "Trust & Safety" },
   { icon: "▣", label: "Content & channels" },
   { icon: "◌", label: "Calls & realtime" },
   { icon: "▤", label: "Support cases" },
-  { icon: "⌁", label: "Staff & audit" },
+  { icon: "♧", label: "Staff access" },
 ];
 export function AdminShell({ email, active, breadcrumb, children }: { email: string; active: string; breadcrumb: string; children: React.ReactNode }) {
   return <main className="shell command-shell">
