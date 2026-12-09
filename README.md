@@ -31,4 +31,4 @@ The signed-in user's Supabase access token is forwarded server-to-server to the 
 
 ## Security and deployment
 
-See [SECURITY.md](./SECURITY.md). Do not deploy an operational dashboard until environment values are configured in the hosting provider and the security checks pass. Payout review is not exposed by the LIVE economy proxy.
+See [SECURITY.md](./SECURITY.md) and the [deployment runbook](./docs/DEPLOYMENT.md). Do not deploy an operational dashboard until environment values are configured in the hosting provider and the security checks pass. Payout review is not exposed by the LIVE economy proxy.
