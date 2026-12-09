@@ -12,7 +12,7 @@ type ReplyTemplate={id:string;label:string;body:string};
 const TEMPLATE_STORAGE_KEY="zannychat.support.replyTemplates.v1";
 function personalizeTemplate(body:string,detail:Detail){
  const values:Record<string,string>={customerName:detail.case.user_name||"there",caseNumber:String(detail.case.case_number),subject:detail.case.subject||"",category:detail.case.category||""};
- return body.replace(/\\{\\{(customerName|caseNumber|subject|category)\\}\\}/g,(_match,key:string)=>values[key]||"");
+ return body.replace(/\{\{(customerName|caseNumber|subject|category)\}\}/g,(_match,key:string)=>values[key]||"");
 }
 const QUICK_RESPONSES=[
  {label:"Acknowledgement",body:"Thanks for contacting ZannyChat. I’m reviewing the details you shared and will update you here."},
