@@ -28,6 +28,7 @@ const modules = [
   { icon: "◇", title: "Trust & Safety", desc: "Report intake, tracked investigations, reasons and private case notes.", href: "/safety", state: "CONNECTED", tone: "good" },
   { icon: "▣", title: "Channels & content", desc: "Channel inventory, post and comment reports, audited review decisions.", href: "/content", state: "CONNECTED", tone: "good" },
   { icon: "◉", title: "LIVE operations", desc: "Room inventory, creator activity, active participants and room reports.", href: "/live-operations", state: "CONNECTED", tone: "good" },
+  { icon: "◌", title: "Calls & realtime", desc: "Direct and group call lifecycle, participant presence and call history.", href: "/calls-operations", state: "CONNECTED", tone: "good" },
   { icon: "◈", title: "LIVE economy", desc: "Creator share policy, tiers, ledger integrity and reconciliation.", href: "/live-economy", state: "CONNECTED", tone: "good" },
   { icon: "◉", title: "Platform health", desc: "Backend liveness and database-backed readiness diagnostics.", href: "/platform-health", state: "CONNECTED", tone: "good" },
   { icon: "⌁", title: "Audit trail", desc: "Append-only administrator access and operational read history.", href: "/audit", state: "CONNECTED", tone: "good" },
@@ -35,7 +36,6 @@ const modules = [
 ];
 const roadmap = [
   ["▣", "Community campaigns", "Editorial placements, announcements and audience delivery analytics."],
-  ["◌", "Calls & realtime", "Call quality, media infrastructure and connection diagnostics."],
   ["▤", "Support centre", "Case assignment, user context and resolution timelines."],
   ["⌖", "Security operations", "Session assurance, MFA, access reviews and incident response."],
   ["⌗", "Advanced platform intelligence", "Trends, operational alerts, reliability and business analytics."],
