@@ -13,7 +13,7 @@ async function postJson(url: string, method: "POST" | "PATCH", body: unknown) {
   if(!response.ok) throw new Error(payload.error || "The operation could not be completed.");
   return payload;
 }
-export function SafetyCaseConsole({reports,cases}:{reports:Report[];cases:SafetyCase[]}) {
+export function SafetyCaseConsole({reports,cases,reportsAvailable,casesAvailable}:{reports:Report[];cases:SafetyCase[];reportsAvailable:boolean;casesAvailable:boolean}) {
   const router=useRouter();
   const [busy,setBusy]=useState<string|null>(null);
   const [message,setMessage]=useState<{kind:"success"|"error";text:string}|null>(null);
@@ -30,7 +30,7 @@ export function SafetyCaseConsole({reports,cases}:{reports:Report[];cases:Safety
     {message?<div className={"safety-flash "+message.kind} role="status">{message.text}</div>:null}
     <section className="safety-section">
       <div className="safety-section-head"><div><span className="section-kicker">REPORT INTAKE</span><h2>Incoming reports</h2><p>Original reports remain unchanged. Convert a report into a tracked staff case to begin investigation.</p></div><span className="section-meta">{reports.length} ON THIS PAGE</span></div>
-      {reports.length===0?<div className="safety-empty">No reports are present in this page of the intake queue.</div>:<div className="safety-report-list">{reports.map(report=><article className="safety-report" key={report.report_id}>
+      {!reportsAvailable?<div className="safety-empty">The report intake service is unavailable. No empty queue is assumed.</div>:reports.length===0?<div className="safety-empty">No reports are present in this page of the intake queue.</div>:<div className="safety-report-list">{reports.map(report=><article className="safety-report" key={report.report_id}>
         <div className="safety-report-head"><span className="safety-report-label">USER REPORT · {new Date(report.created_at).toLocaleString("en-NG")}</span><span className={report.case_id?"safety-case-tag":"safety-new-tag"}>{report.case_id?"CASE "+report.case_status?.toUpperCase():"NOT IN CASE"}</span></div>
         <div className="safety-parties"><div><small>REPORTED BY</small><strong>{report.reporter_name||"Unknown profile"}</strong><span>@{report.reporter_username||"unknown"}</span></div><span className="safety-arrow">→</span><div><small>REPORTED ACCOUNT</small><strong>{report.reported_name||"Unknown profile"}</strong><span>@{report.reported_username||"unknown"}</span></div></div>
         <div className="safety-reason"><small>REPORTED REASON</small><p>{report.reason}</p></div>
@@ -39,7 +39,7 @@ export function SafetyCaseConsole({reports,cases}:{reports:Report[];cases:Safety
     </section>
     <section className="safety-section">
       <div className="safety-section-head"><div><span className="section-kicker">INVESTIGATION WORKSPACE</span><h2>Tracked safety cases</h2><p>Update case status with a documented reason. Internal notes are private and append-only.</p></div><span className="section-meta">{cases.length} CASES</span></div>
-      {cases.length===0?<div className="safety-empty">No investigation cases have been opened yet.</div>:<div className="safety-case-list">{cases.map(item=><article className="safety-case" key={item.case_id}>
+      {!casesAvailable?<div className="safety-empty">The case service is unavailable. No empty case history is assumed.</div>:cases.length===0?<div className="safety-empty">No investigation cases have been opened yet.</div>:<div className="safety-case-list">{cases.map(item=><article className="safety-case" key={item.case_id}>
         <div className="safety-case-head"><div><span className="section-kicker">CASE {item.case_id.slice(0,8).toUpperCase()}</span><h3>{item.reported_name||"Reported account"} <span>@{item.reported_username||"unknown"}</span></h3></div><span className={"safety-severity "+item.severity}>{item.severity.toUpperCase()}</span></div>
         <p className="safety-case-reason">{item.report_reason}</p>
         <div className="safety-case-meta"><span>Reporter: {item.reporter_name||"Unknown"} (@{item.reporter_username||"unknown"})</span><span>Category: {item.category.replaceAll("_"," ")}</span><span>Updated: {new Date(item.updated_at).toLocaleString("en-NG")}</span></div>
