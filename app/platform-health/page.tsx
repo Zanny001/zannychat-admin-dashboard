@@ -37,7 +37,7 @@ export default async function PlatformHealthPage() {
   const readyOk = ready.httpOk && ready.data?.status === "ready";
   const databaseOk = ready.data?.supabaseReachable === true;
   const lastChecked = time(ready.data?.time || live.data?.time);
-  return <AdminShell email={context.user.email} active="/platform-health" breadcrumb="Platform health">
+  return <AdminShell email={context.user.email} permissions={context.permissions} active="/platform-health" breadcrumb="Platform health">
       <div className="content">
         <div className="eyebrow"><span className="eyebrow-line" /> PLATFORM OBSERVABILITY</div>
         <div className="hero-row"><div><h1>Know what is<br /><em>operational.</em></h1><p className="hero-copy">Read-only probes from the live backend. An unavailable probe is never presented as healthy.</p></div></div>
