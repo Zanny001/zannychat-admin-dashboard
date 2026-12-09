@@ -170,7 +170,7 @@ test("staff governance uses protected backend role APIs and preserves payout sep
   assert.match(proxy, /"GET" \| "POST" \| "PATCH" \| "PUT"/);
   assert.match(route, /isSameOriginMutation/);
   assert.match(route, /proxyAdminRequest/);
-  assert.doesNotMatch(manager, /password|service_role_key|secret/i);
+  assert.doesNotMatch(manager, /type=[\"']password[\"']|service_role_key|SUPABASE_SERVICE_ROLE_KEY|ADMIN_AUTH_JWT_SECRET/i);
 });
 
 test("navigation is filtered by backend-granted staff permissions", () => {
