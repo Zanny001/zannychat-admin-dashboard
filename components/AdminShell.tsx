@@ -12,7 +12,7 @@ const groups = [
   { label: "PLATFORM", items: [{ href: "/platform-health", icon: "◉", label: "Platform health" }] },
   { label: "LIVE & REVENUE", items: [{ href: "/live-operations", icon: "◉", label: "LIVE operations" }, { href: "/live-economy", icon: "◈", label: "LIVE economy" }] },
   { label: "GOVERNANCE", items: [{ href: "/audit", icon: "⌁", label: "Audit trail" }, { href: "/staff", icon: "♧", label: "Staff access" }] },
-  { label: "SECURITY", items: [{ href: "/security/sessions", icon: "⛨", label: "Admin sessions" }] },
+  { label: "SECURITY", items: [{ href: "/security", icon: "⛨", label: "Security posture" }, { href: "/security/sessions", icon: "◷", label: "Admin sessions" }] },
 ];
 const planned = [
 
@@ -32,6 +32,7 @@ const permissionByHref: Record<string, string> = {
   "/live-economy": "finance.economy.read",
   "/audit": "platform.audit.read",
   "/staff": "platform.staff.read",
+  "/security": "platform.security.read",
   "/security/sessions": "platform.security.sessions.read",
 };
 export function AdminShell({ email, active, breadcrumb, permissions, children }: { email: string; active: string; breadcrumb: string; permissions: string[]; children: React.ReactNode }) {
