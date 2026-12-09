@@ -56,3 +56,15 @@ test("platform overview uses backend aggregates and LIVE economy retains its own
   assert.match(economy, /\/live\/admin\/reward-policy\/access/);
   assert.match(economy, /economyAccess\?\.isAdmin !== true/);
 });
+
+test("people directory uses the platform-admin backend search and renders only bounded profile fields", () => {
+  const page = read("../app/people/page.tsx");
+  const shell = read("../components/AdminShell.tsx");
+  assert.match(page, /\/admin\/platform\/users/);
+  assert.match(page, /limit=25/);
+  assert.match(page, /encodeURIComponent\(query\)/);
+  assert.match(page, /username/);
+  assert.match(page, /No empty result is assumed/);
+  assert.doesNotMatch(page, /email\s*:\s*|status\s*:\s*|message_id/i);
+  assert.match(shell, /href: "\/people"/);
+});

@@ -65,3 +65,35 @@
 
 .command-content>.content{max-width:1500px;margin:0 auto;padding:34px 38px 24px}
 @media(max-width:700px){.command-content>.content{padding:24px 15px 18px}}
+
+/* People directory */
+.people-heading{display:flex;align-items:center;justify-content:space-between;min-height:165px;padding:4px 2px 25px}
+.people-heading h1{margin:17px 0 12px;font:700 clamp(40px,4.5vw,60px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.07em}
+.people-heading h1 em{font-style:normal;background:linear-gradient(100deg,#b49aff,#6cdae6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.people-seal{width:128px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(158,139,228,.2);border-radius:23px;background:radial-gradient(circle at 50% 30%,rgba(135,105,225,.17),transparent 66%),rgba(12,16,32,.7)}
+.people-seal span{color:#c1afff;font-size:35px}.people-seal small{color:#8f9bb8;text-align:center;font:700 7px/1.6 'Space Grotesk',sans-serif;letter-spacing:.18em}
+.people-search-panel{display:grid;grid-template-columns:.85fr 1.15fr;gap:25px;align-items:center;padding:22px;border:1px solid rgba(143,126,205,.2);border-radius:17px;background:linear-gradient(110deg,rgba(25,26,55,.85),rgba(10,21,35,.92));box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.people-search-panel h2,.people-results-head h2{margin:8px 0 6px;font:700 19px 'Manrope',sans-serif;letter-spacing:-.04em}
+.people-search-panel p{margin:0;color:#8f9bb8;font-size:10px;line-height:1.8}
+.people-search{display:grid;gap:8px}.people-search label{color:#c4cce0;font-size:10px;font-weight:700}
+.people-search-row{display:flex;gap:8px}.people-search-row input{flex:1;min-width:0;min-height:44px;padding:0 13px;border:1px solid rgba(160,177,226,.18);border-radius:10px;outline:none;background:rgba(5,9,20,.65);color:#f4f5ff;font:inherit;font-size:11px}
+.people-search-row input:focus{border-color:rgba(154,121,255,.65);box-shadow:0 0 0 3px rgba(154,121,255,.1)}
+.people-search-row .primary-button{min-height:44px;white-space:nowrap}
+.people-empty{margin-top:14px;padding:25px;border:1px dashed rgba(160,177,226,.2);border-radius:15px;background:rgba(13,18,34,.48)}
+.people-empty h3{margin:9px 0 5px;font:700 16px 'Manrope',sans-serif}.people-empty p{margin:0;color:#8995b2;font-size:10px;line-height:1.8}.people-empty.compact{margin:0;border:0;background:transparent}
+.people-results{margin-top:25px;padding:19px;border:1px solid rgba(160,177,226,.13);border-radius:16px;background:rgba(11,16,31,.78)}
+.people-results-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:15px}.people-results-head h2{margin-bottom:0}
+.people-table-wrap{overflow-x:auto;border:1px solid rgba(160,177,226,.11);border-radius:12px}
+.people-table{width:100%;border-collapse:collapse;min-width:720px;text-align:left}
+.people-table th{padding:12px 13px;background:rgba(255,255,255,.025);color:#73809f;font:700 8px 'Space Grotesk',sans-serif;letter-spacing:.12em;white-space:nowrap}
+.people-table td{padding:12px 13px;border-top:1px solid rgba(160,177,226,.09);color:#aeb8d0;font-size:10px;white-space:nowrap}
+.person-cell{display:flex;align-items:center;gap:9px}.person-cell strong{color:#f0f2ff;font:700 10px 'Manrope',sans-serif}
+.person-avatar{width:29px;height:29px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:10px;color:#fff;font:700 11px 'Manrope',sans-serif}
+.person-presence{display:inline-flex;align-items:center;gap:6px;color:#8995b2;font-size:9px}.person-presence i{width:6px;height:6px;border-radius:50%;background:#7b8499}.person-presence.online{color:#70d8b5}.person-presence.online i{background:#70d8b5;box-shadow:0 0 8px #70d8b5}
+.people-table code{color:#7f8ba8;font-size:9px}
+.people-pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;color:#8490ad;font-size:9px}.people-pagination>div{display:flex;gap:7px}
+.quiet-button.disabled{display:inline-flex;align-items:center;opacity:.35;cursor:not-allowed}
+.people-guardrail{margin-top:14px;padding:14px 17px;border:1px solid rgba(160,177,226,.1);border-radius:13px;background:rgba(255,255,255,.018)}
+.people-guardrail p{margin:7px 0 0;color:#8793af;font-size:9px;line-height:1.8}
+@media(max-width:800px){.people-search-panel{grid-template-columns:1fr;gap:16px}}
+@media(max-width:700px){.people-heading{min-height:135px}.people-heading h1{font-size:42px}.people-seal{width:78px;height:82px;border-radius:16px}.people-seal span{font-size:26px}.people-seal small{font-size:6px}.people-search-panel{padding:15px}.people-search-row{flex-direction:column}.people-search-row .primary-button{width:100%}.people-results{padding:12px}.people-results-head{align-items:flex-start;flex-direction:column}.people-pagination{align-items:flex-start;flex-direction:column}}
