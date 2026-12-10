@@ -101,7 +101,7 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
         <label>Reason for change<textarea value={reason} onChange={event=>setReason(event.target.value)} required minLength={5} maxLength={500} rows={3} placeholder="Explain why this staff role is being changed."/></label>
         <button className="primary-button" type="submit" disabled={busy||userId.trim().length!==36||reason.trim().length<5}>Save staff permissions</button>
       </form>
-    </section>
+    </section>:null}
     <div className="staff-security-notes"><div><strong>Independent administrator credentials</strong><p>New invitees set their own password. Credentials are scrypt-hashed in a private database table; no Render environment edit is needed for onboarding.</p></div><div><strong>Least privilege by default</strong><p>Invitations cannot grant super administrator access. Existing super administrator changes remain restricted by the PLATFORM_ADMIN_USER_IDS allowlist. Payout review and payout execution remain separately gated by the LIVE_PAYOUT_ADMIN_USER_IDS control.</p></div><div><strong>Verification before activation</strong><p>Invitation links expire after 48 hours. The backend validates the verified email against the pending invitation before creating staff access.</p></div></div>
   </div>;
 }
