@@ -10,7 +10,7 @@ const groups = [
   { label: "CALLS & REALTIME", items: [{ href: "/calls-operations", icon: "◌", label: "Calls & realtime" }] },
   { label: "SUPPORT", items: [{ href: "/support", icon: "▤", label: "Support centre" }] },
   { label: "PLATFORM", items: [{ href: "/platform-health", icon: "◉", label: "Platform health" }] },
-  { label: "LIVE & REVENUE", items: [{ href: "/live-operations", icon: "◉", label: "LIVE operations" }, { href: "/live-economy", icon: "◈", label: "LIVE economy" }] },
+  { label: "LIVE & REVENUE", items: [{ href: "/live-operations", icon: "◉", label: "LIVE operations" }, { href: "/live-economy", icon: "◈", label: "LIVE economy" }, { href: "/live-payout-review", icon: "⇢", label: "Payout verification" }] },
   { label: "GOVERNANCE", items: [{ href: "/audit", icon: "⌁", label: "Audit trail" }, { href: "/staff", icon: "♧", label: "Staff access" }] },
   { label: "SECURITY", items: [{ href: "/security", icon: "⛨", label: "Security posture" }, { href: "/security/sessions", icon: "◷", label: "Admin sessions" }] },
 ];
@@ -30,6 +30,7 @@ const permissionByHref: Record<string, string> = {
   "/support": "support.read",
   "/live-operations": "live.rooms.read",
   "/live-economy": "finance.economy.read",
+  "/live-payout-review": "finance.payouts.review",
   "/audit": "platform.audit.read",
   "/staff": "platform.staff.read",
   "/security": "platform.security.read",
