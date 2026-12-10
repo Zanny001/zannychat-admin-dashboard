@@ -8,6 +8,9 @@ const consoleComponent = fs.readFileSync(new URL("../components/PayoutVerificati
 const accessRoute = fs.readFileSync(new URL("../app/api/live-payout-review/access/route.ts", import.meta.url), "utf8");
 const queueRoute = fs.readFileSync(new URL("../app/api/live-payout-review/queue/route.ts", import.meta.url), "utf8");
 const decisionRoute = fs.readFileSync(new URL("../app/api/live-payout-review/[creatorId]/route.ts", import.meta.url), "utf8");
+const payoutQueue = fs.readFileSync(new URL("../components/PayoutRequestReviewQueue.tsx", import.meta.url), "utf8");
+const payoutQueueRoute = fs.readFileSync(new URL("../app/api/live-payout-review/payouts/queue/route.ts", import.meta.url), "utf8");
+const payoutDecisionRoute = fs.readFileSync(new URL("../app/api/live-payout-review/payouts/[payoutId]/route.ts", import.meta.url), "utf8");
 
 test("payout verification navigation is restricted to the dedicated finance permission", () => {
   assert.match(shell, /href: "\/live-payout-review"/);
@@ -36,4 +39,17 @@ test("payout review API proxies through the admin session and rejects cross-orig
   assert.match(decisionRoute, /isSameOriginMutation/);
   assert.match(decisionRoute, /proxyAdminRequest/);
   assert.match(decisionRoute, /Invalid creator id/);
+});
+
+test("creator withdrawals have a separate finance approval queue with masked bank details and audited decisions", () => {
+  assert.match(page, /PayoutRequestReviewQueue/);
+  assert.match(page, /\/live\/admin\/payout-review\/payouts\/queue/);
+  assert.match(payoutQueue, /account_last4/);
+  assert.match(payoutQueue, /Approve & submit to ZannyPay/);
+  assert.match(payoutQueue, /Reject & release reservation/);
+  assert.match(payoutQueue, /10–500 character reason/);
+  assert.match(payoutQueueRoute, /proxyAdminRequest/);
+  assert.match(payoutDecisionRoute, /isSameOriginMutation/);
+  assert.match(payoutDecisionRoute, /payoutId/);
+  assert.match(payoutDecisionRoute, /reason\.trim\(\)/);
 });
