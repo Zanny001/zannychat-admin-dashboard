@@ -25,7 +25,7 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
       const response=await fetch("/api/platform-admin/staff-invitations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,fullName,roleKey:inviteRole,reason:inviteReason})});
       const payload=await response.json().catch(()=>({error:"The server returned an unreadable response."}));
       if(!response.ok)throw new Error(payload.error||"Staff invitation failed.");
-      setMessage({kind:"success",text:"Invitation email sent. Access will activate only after the invitee verifies their email and creates an administrator password."});
+      setMessage({kind:"success",text:payload.delivery==="in_app"?"Crown Access invitation delivered to the existing verified ZannyChat member. They can review it in their account and accept or decline.":"Email invitation sent. Staff access remains pending until the invitee verifies their email and creates an independent administrator password."});
       setEmail("");setFullName("");setInviteReason("");router.refresh();
     }catch(error){setMessage({kind:"error",text:error instanceof Error?error.message:"Staff invitation failed."});}
     finally{setBusy(false);}
@@ -72,15 +72,15 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
         <label>Staff role<select value={inviteRole} onChange={event=>setInviteRole(event.target.value)}>{roles.map(([key,name])=><option key={key} value={key}>{name}</option>)}</select></label>
         <label>Reason for granting access<textarea value={inviteReason} onChange={event=>setInviteReason(event.target.value)} required minLength={5} maxLength={500} rows={3} placeholder="Business need and responsibilities for this staff member."/></label>
         <button className="primary-button" type="submit" disabled={busy||!email.trim()||fullName.trim().length<1||inviteReason.trim().length<5}>{busy?"Processing…":"Create staff invitation"}</button>
-        <span className="form-hint">Invitation expires after 48 hours. Super administrator access cannot be granted through invitations.</span>
+        <span className="form-hint">Existing verified ZannyChat members receive a private in-app invitation without email. New members require the configured verified-email invitation flow. Expires after 48 hours; super administrator access cannot be invited.</span>
       </form>
     </section>:null}
 {canManageStaff?    <section className="staff-panel">
-      <div className="staff-panel-head"><div><span className="section-kicker">INVITATION QUEUE</span><h2>Pending and recent invitations</h2><p>Only verified acceptance provisions an independent administrator login.</p></div><span className="section-meta">{invitations.filter(item=>item.status==="pending").length} PENDING</span></div>
+      <div className="staff-panel-head"><div><span className="section-kicker">INVITATION QUEUE</span><h2>Pending and recent invitations</h2><p>Existing verified members receive invitations in-app. New accounts use the email verification flow. Acceptance always provisions a separate administrator password.</p></div><span className="section-meta">{invitations.filter(item=>item.status==="pending").length} PENDING</span></div>
       {invitations.length===0?<div className="safety-empty">No invitations have been issued yet.</div>:<div className="staff-list">{invitations.map(item=><article className="staff-row" key={item.id}>
         <div className="staff-identity"><span className="staff-avatar">{(item.full_name||"S").slice(0,1).toUpperCase()}</span><div><strong>{item.full_name}</strong><span>{item.email}</span><code>{label(item.role_key)}</code></div></div>
         <div className="staff-role-cell"><strong>{item.status.toUpperCase()}</strong><span>{item.status==="pending"?"Expires "+new Date(item.expires_at).toLocaleString("en-NG"):"Created "+new Date(item.created_at).toLocaleDateString("en-NG")}</span></div>
-        {item.status==="pending"?<div className="staff-row-meta"><button className="quiet-button" type="button" disabled={busy} onClick={()=>resend(item.id)}>Resend email</button><button className="quiet-button" type="button" disabled={busy} onClick={()=>revoke(item.id)}>Revoke invite</button></div>:null}
+        {item.status==="pending"?<div className="staff-row-meta"><button className="quiet-button" type="button" disabled={busy} onClick={()=>resend(item.id)}>Resend invitation email</button><button className="quiet-button" type="button" disabled={busy} onClick={()=>revoke(item.id)}>Revoke invite</button></div>:null}
       </article>)}</div>}
       {invitations.some(item=>item.status==="pending")?<label className="staff-revoke-reason">Reason for revoking an invitation<input value={revokeReason} onChange={event=>setRevokeReason(event.target.value)} minLength={5} maxLength={500} placeholder="Reason required before revocation"/></label>:null}
     </section>:null}
