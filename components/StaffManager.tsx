@@ -18,6 +18,7 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
   const [revokeReason,setRevokeReason]=useState("");
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState<{kind:"success"|"error";text:string}|null>(null);
+  const [manualInviteUrl,setManualInviteUrl]=useState("");
   function edit(item:Staff){setUserId(item.user_id);setRoleKey(item.role_key);setEnabled(item.enabled);setReason("");setMessage(null);}
   async function invite(event:React.FormEvent<HTMLFormElement>){
     event.preventDefault();setBusy(true);setMessage(null);
@@ -25,7 +26,7 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
       const response=await fetch("/api/platform-admin/staff-invitations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,fullName,roleKey:inviteRole,reason:inviteReason})});
       const payload=await response.json().catch(()=>({error:"The server returned an unreadable response."}));
       if(!response.ok)throw new Error(payload.error||"Staff invitation failed.");
-      setMessage({kind:"success",text:payload.delivery==="in_app"?"Crown Access invitation delivered to the existing verified ZannyChat member. They can review it in their account and accept or decline.":"Email invitation sent. Staff access remains pending until the invitee verifies their email and creates an independent administrator password."});
+      setManualInviteUrl(payload.delivery==="manual_verified_account"?String(payload.inviteUrl||"https://zannychat.vercel.app"):"");setMessage({kind:"success",text:payload.delivery==="in_app"?"Crown Access invitation delivered to the existing verified ZannyChat member. They can review it in Notifications and accept or decline.":payload.delivery==="manual_verified_account"?"Invitation created without email delivery. Share the ZannyChat link privately; the invitee must sign in or register with this exact email using a verified identity, then open Notifications → Crown Access.":"Email invitation sent. Staff access remains pending until the invitee verifies their email and creates an independent administrator password."});
       setEmail("");setFullName("");setInviteReason("");router.refresh();
     }catch(error){setMessage({kind:"error",text:error instanceof Error?error.message:"Staff invitation failed."});}
     finally{setBusy(false);}
@@ -46,7 +47,7 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
       const response=await fetch("/api/platform-admin/staff-invitations/"+encodeURIComponent(id)+"/resend",{method:"POST"});
       const payload=await response.json().catch(()=>({error:"The server returned an unreadable response."}));
       if(!response.ok)throw new Error(payload.error||"Invitation email could not be resent.");
-      setMessage({kind:"success",text:payload.delivery==="in_app"?"The in-app invitation is still available in the member’s Crown Access inbox.":"A fresh verification email has been sent. The original invitation expiry still applies."});
+      setManualInviteUrl(payload.delivery==="manual_verified_account"?String(payload.inviteUrl||"https://zannychat.vercel.app"):"");setMessage({kind:"success",text:payload.delivery==="in_app"?"Crown Access invitation delivered to the existing verified ZannyChat member. They can review it in Notifications and accept or decline.":payload.delivery==="manual_verified_account"?"Invitation created without email delivery. Share the ZannyChat link privately; the invitee must sign in or register with this exact email using a verified identity, then open Notifications → Crown Access.":"Email invitation sent. Staff access remains pending until the invitee verifies their email and creates an independent administrator password."});
       router.refresh();
     }catch(error){setMessage({kind:"error",text:error instanceof Error?error.message:"Invitation email could not be resent."});}
     finally{setBusy(false);}
@@ -63,16 +64,16 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
     finally{setBusy(false);}
   }
   return <div className="staff-manager">
-    {message?<div className={"safety-flash "+message.kind} role="status">{message.text}</div>:null}
+    {message?<div className={"safety-flash "+message.kind} role="status">{message.text}{manualInviteUrl?<div className="staff-row-meta"><a href={manualInviteUrl} target="_blank" rel="noreferrer">{manualInviteUrl}</a><button className="quiet-button" type="button" onClick={async()=>{try{await navigator.clipboard.writeText(manualInviteUrl);setMessage({kind:"success",text:"ZannyChat onboarding link copied. Share it privately with the invited email address."});}catch{setMessage({kind:"error",text:"Clipboard access is unavailable. Copy the link shown above manually."});}}}>Copy onboarding link</button></div>:null}</div>:null}
 {canManageStaff?    <section className="staff-panel staff-editor">
-      <div><span className="section-kicker">NEW STAFF ONBOARDING</span><h2>Invite a team member</h2><p>Invite by email, even when the person has never registered with ZannyChat. Their staff access remains pending until email verification and password setup are complete.</p></div>
+      <div><span className="section-kicker">NEW STAFF ONBOARDING</span><h2>Invite a team member</h2><p>Invite an existing verified member instantly, or create a manual invitation for someone who will register or sign in with the invited email address. No SMTP delivery is required.</p></div>
       <form onSubmit={invite} className="staff-form">
         <label>Staff email address<input type="email" value={email} onChange={event=>setEmail(event.target.value)} required maxLength={254} autoComplete="email" placeholder="colleague@example.com"/></label>
         <label>Full name<input value={fullName} onChange={event=>setFullName(event.target.value)} required minLength={1} maxLength={120} autoComplete="name" placeholder="Staff member's name"/></label>
         <label>Staff role<select value={inviteRole} onChange={event=>setInviteRole(event.target.value)}>{roles.map(([key,name])=><option key={key} value={key}>{name}</option>)}</select></label>
         <label>Reason for granting access<textarea value={inviteReason} onChange={event=>setInviteReason(event.target.value)} required minLength={5} maxLength={500} rows={3} placeholder="Business need and responsibilities for this staff member."/></label>
         <button className="primary-button" type="submit" disabled={busy||!email.trim()||fullName.trim().length<1||inviteReason.trim().length<5}>{busy?"Processing…":"Create staff invitation"}</button>
-        <span className="form-hint">Existing verified ZannyChat members receive a private in-app invitation without email. New members require the configured verified-email invitation flow. Expires after 48 hours; super administrator access cannot be invited.</span>
+        <span className="form-hint">Existing verified members receive a private in-app invitation. For a new member, share the onboarding link privately; the invitee must authenticate with this exact email using a verified identity before the invitation appears. Expires after 48 hours; super administrator access cannot be invited.</span>
       </form>
     </section>:null}
 {canManageStaff?    <section className="staff-panel">
