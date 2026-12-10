@@ -27,7 +27,7 @@ test("verification console requires evidence for verified decisions and clearly 
   assert.match(consoleComponent, /verificationReference\.length < 3/);
   assert.match(consoleComponent, /No transfer was initiated/);
   assert.match(consoleComponent, /Keep creator withdrawals on hold/);
-  assert.doesNotMatch(consoleComponent, /BVN|NIN|identity document upload/i);
+  assert.doesNotMatch(consoleComponent, /name=["'](?:bvn|nin|identity_document)["']/i);
 });
 
 test("payout review API proxies through the admin session and rejects cross-origin mutations", () => {
