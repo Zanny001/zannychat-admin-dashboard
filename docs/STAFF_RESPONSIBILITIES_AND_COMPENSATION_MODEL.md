@@ -23,9 +23,22 @@ Last reviewed: 10 December 2026.
 | `creator_operations` | Onboard creators, explain LIVE rules and revenue statements, help resolve creator workflow issues and coordinate approved creator programmes. | Creator activation, support quality, retention and programme completion. | Base salary; any growth bonus must be documented, capped and tied to verified non-financial outcomes. |
 | `platform_operator` | Monitor LIVE availability, queues, room incidents and operational health; coordinate incident response and communicate service status. | Incident response time, uptime contribution, runbook adherence and incident follow-through. | Fixed salary or agreed shift/on-call contract. |
 | `finance_analyst` | Reconcile purchases, provider fees, refunds, creator earnings and finance reports; prepare payout batches and exception reports. | Reconciliation accuracy, close timeliness, exception ageing and audit completeness. | Fixed monthly salary. No commission based on payout volume or approval outcomes. |
-| `payout_reviewer` | Verify creator payout profiles through the approved external identity process, record non-sensitive evidence references, maintain payout holds and escalate discrepancies. | Review accuracy, turnaround, audit completeness and appeal quality. | Fixed salary or agreed review retainer. Never commission per approval or amount released. |
+| `payout_reviewer` | Verify creator payout profiles through the approved external identity process; separately review each reserved creator withdrawal; inspect masked beneficiary details, confirm eligibility and evidence, approve or reject with a documented reason, monitor provider reconciliation and escalate exceptions. | Review accuracy, turnaround, audit completeness, correct rejection/release handling, reconciliation ageing and appeal quality. | Fixed salary or agreed review retainer. Never commission per approval, payout volume or amount released. |
 | `security_admin` | Investigate security events, review privileged sessions and access anomalies, coordinate vulnerability response and protect credentials. | Incident response, remediation completion, access review coverage and control effectiveness. | Fixed salary or specialist contract with a defined scope. |
 | `super_admin` | Own platform governance, authorize high-impact access and policy changes, oversee incident escalation and approve operational controls. | Governance quality, risk reduction, audit readiness and delivery of approved objectives. | Founder/executive compensation set separately from staff payroll and approved by the company. |
+
+
+## Payout reviewer operating procedure
+
+The payout reviewer handles two distinct controls. Verifying a creator's identity profile does **not** approve a withdrawal.
+
+1. **Identity verification:** use the approved external verification provider, record only its name and a non-sensitive case/reference ID, and apply a payout hold when evidence is incomplete or inconsistent. Never enter BVN/NIN values, passwords, bank credentials or identity documents into ZannyChat review notes.
+2. **Withdrawal review:** open the restricted Creator Withdrawal Approvals queue. Confirm the creator, exact reserved NGN amount, verified profile state and masked beneficiary details (bank, account name and last four digits). Check for duplicate requests, active holds, disputes or risk alerts.
+3. **Decision:** every approval or rejection requires a 10–500 character reason. Approval sends the same reserved payout ID and amount to ZannyPay using the idempotent partner contract. Rejection cancels the request and releases the reserved creator earnings. The decision is recorded in an append-only audit trail.
+4. **Reconciliation:** monitor pending/processing items and provider reversals. An uncertain provider response must remain pending for reconciliation; never submit a replacement payout or manually mark a transfer paid.
+5. **Escalation:** send beneficiary mismatches, sanctions/KYC concerns, duplicate references, insufficient provider float, chargebacks and unexplained ledger differences to Finance/Trust & Safety. A reviewer cannot review their own creator payout, change revenue-share policy, fund the settlement float, edit provider credentials or approve their own staff access.
+
+Payout reviewers do not hold or receive creator funds. Their compensation is fixed salary or an agreed retainer, independent of approval rate, number of cases, payout amount or creator revenue.
 
 ## Payment structure
 
