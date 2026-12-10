@@ -73,7 +73,7 @@ export function PayoutRequestReviewQueue({ payouts, available }: { payouts: Payo
       <div>
         <span className="section-kicker">RESTRICTED FINANCE · WITHDRAWAL CONTROL</span>
         <h2>Creator withdrawal approvals</h2>
-        <p>Review the reserved amount and masked beneficiary details. Approval submits the same payout ID and amount to ZannyPay; rejection cancels the request and releases the creator's reservation.</p>
+        <p>Review the reserved amount and masked beneficiary details. Approval submits the same payout ID and amount to ZannyPay; rejection cancels the request and releases the creator&apos;s reservation.</p>
       </div>
       <span className="section-meta">{available ? payouts.length + " PENDING PAYOUTS" : "DATA UNAVAILABLE"}</span>
     </div>
