@@ -2,16 +2,34 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 type Staff={user_id:string;name:string|null;username:string|null;role_key:string;enabled:boolean;reason:string;created_at:string;updated_at:string};
-const roles=[["super_admin","Super administrator"],["platform_operator","Platform operations"],["trust_safety","Trust & Safety"],["creator_operations","Creator operations"],["finance_analyst","Finance analyst"],["payout_reviewer","Payout reviewer"],["support_agent","Support agent"],["content_moderator","Content moderator"],["security_admin","Security administrator"]];
-export function StaffManager({staff}:{staff:Staff[]}){
+type Invitation={id:string;email:string;full_name:string;role_key:string;reason:string;expires_at:string;status:"pending"|"accepted"|"revoked"|"expired";created_at:string};
+const roles=[["platform_operator","Platform operations"],["trust_safety","Trust & Safety"],["creator_operations","Creator operations"],["finance_analyst","Finance analyst"],["payout_reviewer","Payout reviewer"],["support_agent","Support agent"],["content_moderator","Content moderator"],["security_admin","Security administrator"]];
+const label=(key:string)=>roles.find(([value])=>value===key)?.[1]||key;
+export function StaffManager({staff,invitations}:{staff:Staff[];invitations:Invitation[]}){
   const router=useRouter();
   const [userId,setUserId]=useState("");
   const [roleKey,setRoleKey]=useState("support_agent");
   const [enabled,setEnabled]=useState(true);
   const [reason,setReason]=useState("");
+  const [email,setEmail]=useState("");
+  const [fullName,setFullName]=useState("");
+  const [inviteRole,setInviteRole]=useState("support_agent");
+  const [inviteReason,setInviteReason]=useState("");
+  const [revokeReason,setRevokeReason]=useState("");
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState<{kind:"success"|"error";text:string}|null>(null);
   function edit(item:Staff){setUserId(item.user_id);setRoleKey(item.role_key);setEnabled(item.enabled);setReason("");setMessage(null);}
+  async function invite(event:React.FormEvent<HTMLFormElement>){
+    event.preventDefault();setBusy(true);setMessage(null);
+    try{
+      const response=await fetch("/api/platform-admin/staff-invitations",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,fullName,roleKey:inviteRole,reason:inviteReason})});
+      const payload=await response.json().catch(()=>({error:"The server returned an unreadable response."}));
+      if(!response.ok)throw new Error(payload.error||"Staff invitation failed.");
+      setMessage({kind:"success",text:"Invitation email sent. Access will activate only after the invitee verifies their email and creates an administrator password."});
+      setEmail("");setFullName("");setInviteReason("");router.refresh();
+    }catch(error){setMessage({kind:"error",text:error instanceof Error?error.message:"Staff invitation failed."});}
+    finally{setBusy(false);}
+  }
   async function save(event:React.FormEvent<HTMLFormElement>){
     event.preventDefault();setBusy(true);setMessage(null);
     try{
@@ -22,26 +40,57 @@ export function StaffManager({staff}:{staff:Staff[]}){
     }catch(error){setMessage({kind:"error",text:error instanceof Error?error.message:"Staff role update failed."});}
     finally{setBusy(false);}
   }
+  async function revoke(id:string){
+    if(revokeReason.trim().length<5){setMessage({kind:"error",text:"Enter a reason of at least 5 characters before revoking an invitation."});return;}
+    setBusy(true);setMessage(null);
+    try{
+      const response=await fetch("/api/platform-admin/staff-invitations/"+encodeURIComponent(id)+"/revoke",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reason:revokeReason})});
+      const payload=await response.json().catch(()=>({error:"The server returned an unreadable response."}));
+      if(!response.ok)throw new Error(payload.error||"Invitation revocation failed.");
+      setMessage({kind:"success",text:"Invitation revoked. Its link can no longer activate staff access."});setRevokeReason("");router.refresh();
+    }catch(error){setMessage({kind:"error",text:error instanceof Error?error.message:"Invitation revocation failed."});}
+    finally{setBusy(false);}
+  }
   return <div className="staff-manager">
     {message?<div className={"safety-flash "+message.kind} role="status">{message.text}</div>:null}
+    <section className="staff-panel staff-editor">
+      <div><span className="section-kicker">NEW STAFF ONBOARDING</span><h2>Invite a team member</h2><p>Invite by email, even when the person has never registered with ZannyChat. Their staff access remains pending until email verification and password setup are complete.</p></div>
+      <form onSubmit={invite} className="staff-form">
+        <label>Staff email address<input type="email" value={email} onChange={event=>setEmail(event.target.value)} required maxLength={254} autoComplete="email" placeholder="colleague@example.com"/></label>
+        <label>Full name<input value={fullName} onChange={event=>setFullName(event.target.value)} required minLength={1} maxLength={120} autoComplete="name" placeholder="Staff member's name"/></label>
+        <label>Staff role<select value={inviteRole} onChange={event=>setInviteRole(event.target.value)}>{roles.map(([key,name])=><option key={key} value={key}>{name}</option>)}</select></label>
+        <label>Reason for granting access<textarea value={inviteReason} onChange={event=>setInviteReason(event.target.value)} required minLength={5} maxLength={500} rows={3} placeholder="Business need and responsibilities for this staff member."/></label>
+        <button className="primary-button" type="submit" disabled={busy||!email.trim()||fullName.trim().length<1||inviteReason.trim().length<5}>{busy?"Processing…":"Create staff invitation"}</button>
+        <span className="form-hint">Invitation expires after 48 hours. Super administrator access cannot be granted through invitations.</span>
+      </form>
+    </section>
+    <section className="staff-panel">
+      <div className="staff-panel-head"><div><span className="section-kicker">INVITATION QUEUE</span><h2>Pending and recent invitations</h2><p>Only verified acceptance provisions an independent administrator login.</p></div><span className="section-meta">{invitations.filter(item=>item.status==="pending").length} PENDING</span></div>
+      {invitations.length===0?<div className="safety-empty">No invitations have been issued yet.</div>:<div className="staff-list">{invitations.map(item=><article className="staff-row" key={item.id}>
+        <div className="staff-identity"><span className="staff-avatar">{(item.full_name||"S").slice(0,1).toUpperCase()}</span><div><strong>{item.full_name}</strong><span>{item.email}</span><code>{label(item.role_key)}</code></div></div>
+        <div className="staff-role-cell"><strong>{item.status.toUpperCase()}</strong><span>{item.status==="pending"?"Expires "+new Date(item.expires_at).toLocaleString("en-NG"):"Created "+new Date(item.created_at).toLocaleDateString("en-NG")}</span></div>
+        {item.status==="pending"?<div className="staff-row-meta"><button className="quiet-button" type="button" disabled={busy} onClick={()=>revoke(item.id)}>Revoke invite</button></div>:null}
+      </article>)}</div>}
+      {invitations.some(item=>item.status==="pending")?<label className="staff-revoke-reason">Reason for revoking an invitation<input value={revokeReason} onChange={event=>setRevokeReason(event.target.value)} minLength={5} maxLength={500} placeholder="Reason required before revocation"/></label>:null}
+    </section>
     <section className="staff-panel">
       <div className="staff-panel-head"><div><span className="section-kicker">STAFF DIRECTORY</span><h2>Authorized operators</h2><p>Platform roles are stored server-side and checked on every protected backend request.</p></div><span className="section-meta">{staff.length} STAFF</span></div>
       {staff.length===0?<div className="safety-empty">No platform staff records are configured.</div>:<div className="staff-list">{staff.map(item=><article className="staff-row" key={item.user_id}>
         <div className="staff-identity"><span className="staff-avatar">{(item.name||"S").slice(0,1).toUpperCase()}</span><div><strong>{item.name||"Unnamed operator"}</strong><span>@{item.username||"unknown"}</span><code title={item.user_id}>{item.user_id}</code></div></div>
-        <div className="staff-role-cell"><strong>{roles.find(([key])=>key===item.role_key)?.[1]||item.role_key}</strong><span className={item.enabled?"staff-enabled":"staff-disabled"}>{item.enabled?"ACTIVE":"DISABLED"}</span></div>
+        <div className="staff-role-cell"><strong>{item.role_key==="super_admin"?"Super administrator":label(item.role_key)}</strong><span className={item.enabled?"staff-enabled":"staff-disabled"}>{item.enabled?"ACTIVE":"DISABLED"}</span></div>
         <div className="staff-row-meta"><span>Updated {new Date(item.updated_at).toLocaleDateString("en-NG",{dateStyle:"medium"})}</span><button className="quiet-button" type="button" onClick={()=>edit(item)}>Manage role</button></div>
       </article>)}</div>}
     </section>
     <section className="staff-panel staff-editor">
-      <div><span className="section-kicker">ROLE GOVERNANCE</span><h2>Grant or update a platform role</h2><p>Enter the UUID of an existing ZannyChat profile. Changes require a reason and are written to the immutable audit ledger.</p></div>
+      <div><span className="section-kicker">ROLE GOVERNANCE</span><h2>Update existing staff permissions</h2><p>Select an existing operator to change their role or enabled status. Changes require a reason and are audited.</p></div>
       <form onSubmit={save} className="staff-form">
-        <label>Staff user UUID<input value={userId} onChange={event=>setUserId(event.target.value)} required pattern="[0-9a-fA-F-]{36}" placeholder="Existing profile UUID"/></label>
-        <label>Role<select value={roleKey} onChange={event=>setRoleKey(event.target.value)}>{roles.map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+        <label>Selected staff UUID<input value={userId} onChange={event=>setUserId(event.target.value)} required pattern="[0-9a-fA-F-]{36}" placeholder="Choose Manage role above"/></label>
+        <label>Role<select value={roleKey} onChange={event=>setRoleKey(event.target.value)}>{[["super_admin","Super administrator"],...roles].map(([key,name])=><option key={key} value={key}>{name}</option>)}</select></label>
         <label className="staff-enabled-toggle"><input type="checkbox" checked={enabled} onChange={event=>setEnabled(event.target.checked)}/> Staff access enabled</label>
-        <label>Reason for change<textarea value={reason} onChange={event=>setReason(event.target.value)} required minLength={5} maxLength={500} rows={3} placeholder="Explain why this staff role is being granted or changed."/></label>
-        <button className="primary-button" type="submit" disabled={busy||userId.trim().length!==36||reason.trim().length<5}>{busy?"Saving…":"Save staff permissions"}</button>
+        <label>Reason for change<textarea value={reason} onChange={event=>setReason(event.target.value)} required minLength={5} maxLength={500} rows={3} placeholder="Explain why this staff role is being changed."/></label>
+        <button className="primary-button" type="submit" disabled={busy||userId.trim().length!==36||reason.trim().length<5}>Save staff permissions</button>
       </form>
     </section>
-    <div className="staff-security-notes"><div><strong>Login credentials are separate</strong><p>This page grants platform permissions; it does not create an admin login or issue passwords. Admin login accounts remain controlled by the dedicated admin-auth configuration.</p></div><div><strong>Payout permission remains isolated</strong><p>The Payout reviewer role alone cannot review payouts. The separate LIVE_PAYOUT_ADMIN_USER_IDS backend allowlist remains mandatory. Super administrators do not inherit payout review or payout execution permission.</p></div><div><strong>Super administrator safeguard</strong><p>Granting another super administrator also requires their UUID to be in the PLATFORM_ADMIN_USER_IDS environment allowlist. The system prevents disabling or demoting the final enabled super administrator.</p></div></div>
+    <div className="staff-security-notes"><div><strong>Independent administrator credentials</strong><p>New invitees set their own password. Credentials are scrypt-hashed in a private database table; no Render environment edit is needed for onboarding.</p></div><div><strong>Least privilege by default</strong><p>Invitations cannot grant super administrator access. Payout review and payout execution remain separately gated.</p></div><div><strong>Verification before activation</strong><p>Invitation links expire after 48 hours. The backend validates the verified email against the pending invitation before creating staff access.</p></div></div>
   </div>;
 }
