@@ -6,7 +6,7 @@ import { AdminShell } from "@/components/AdminShell";
 import { StaffManager } from "@/components/StaffManager";
 type Staff={user_id:string;name:string|null;username:string|null;role_key:string;enabled:boolean;reason:string;created_at:string;updated_at:string};
 type StaffResponse={staff?:Staff[];observedAt?:string};
-type Invitation={id:string;email:string;full_name:string;role_key:string;reason:string;expires_at:string;status:'pending'|'accepted'|'revoked'|'expired';created_at:string};
+type Invitation={id:string;email:string;full_name:string;role_key:string;reason:string;expires_at:string;status:'pending'|'accepted'|'revoked'|'expired'|'declined';created_at:string;recipient_user_id:string|null;declined_at:string|null};
 type InvitationResponse={invitations?:Invitation[]};
 export default async function StaffPage(){
   const context=await getAdminContext();
