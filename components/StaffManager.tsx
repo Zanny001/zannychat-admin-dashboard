@@ -83,7 +83,7 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
         {item.status==="pending"?<div className="staff-row-meta"><button className="quiet-button" type="button" disabled={busy} onClick={()=>resend(item.id)}>Resend email</button><button className="quiet-button" type="button" disabled={busy} onClick={()=>revoke(item.id)}>Revoke invite</button></div>:null}
       </article>)}</div>}
       {invitations.some(item=>item.status==="pending")?<label className="staff-revoke-reason">Reason for revoking an invitation<input value={revokeReason} onChange={event=>setRevokeReason(event.target.value)} minLength={5} maxLength={500} placeholder="Reason required before revocation"/></label>:null}
-    </section>
+    </section>:null}
 {canManageStaff?    <section className="staff-panel">
       <div className="staff-panel-head"><div><span className="section-kicker">STAFF DIRECTORY</span><h2>Authorized operators</h2><p>Platform roles are stored server-side and checked on every protected backend request.</p></div><span className="section-meta">{staff.length} STAFF</span></div>
       {staff.length===0?<div className="safety-empty">No platform staff records are configured.</div>:<div className="staff-list">{staff.map(item=><article className="staff-row" key={item.user_id}>
@@ -91,7 +91,7 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
         <div className="staff-role-cell"><strong>{item.role_key==="super_admin"?"Super administrator":label(item.role_key)}</strong><span className={item.enabled?"staff-enabled":"staff-disabled"}>{item.enabled?"ACTIVE":"DISABLED"}</span></div>
         <div className="staff-row-meta"><span>Updated {new Date(item.updated_at).toLocaleDateString("en-NG",{dateStyle:"medium"})}</span><button className="quiet-button" type="button" onClick={()=>edit(item)}>Manage role</button></div>
       </article>)}</div>}
-    </section>:null}
+    </section>
 {canManageStaff?    <section className="staff-panel staff-editor">
       <div><span className="section-kicker">ROLE GOVERNANCE</span><h2>Update existing staff permissions</h2><p>Select an existing operator to change their role or enabled status. Changes require a reason and are audited.</p></div>
       <form onSubmit={save} className="staff-form">
