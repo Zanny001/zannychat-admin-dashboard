@@ -89,7 +89,7 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
       {staff.length===0?<div className="safety-empty">No platform staff records are configured.</div>:<div className="staff-list">{staff.map(item=><article className="staff-row" key={item.user_id}>
         <div className="staff-identity"><span className="staff-avatar">{(item.name||"S").slice(0,1).toUpperCase()}</span><div><strong>{item.name||"Unnamed operator"}</strong><span>@{item.username||"unknown"}</span><code title={item.user_id}>{item.user_id}</code></div></div>
         <div className="staff-role-cell"><strong>{item.role_key==="super_admin"?"Super administrator":label(item.role_key)}</strong><span className={item.enabled?"staff-enabled":"staff-disabled"}>{item.enabled?"ACTIVE":"DISABLED"}</span></div>
-        <div className="staff-row-meta"><span>Updated {new Date(item.updated_at).toLocaleDateString("en-NG",{dateStyle:"medium"})}</span><button className="quiet-button" type="button" onClick={()=>edit(item)}>Manage role</button></div>
+        <div className="staff-row-meta"><span>Updated {new Date(item.updated_at).toLocaleDateString("en-NG",{dateStyle:"medium"})}</span>{canManageStaff?<button className="quiet-button" type="button" onClick={()=>edit(item)}>Manage role</button>:null}</div>
       </article>)}</div>}
     </section>
 {canManageStaff?    <section className="staff-panel staff-editor">
