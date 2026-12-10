@@ -75,7 +75,7 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
         <span className="form-hint">Invitation expires after 48 hours. Super administrator access cannot be granted through invitations.</span>
       </form>
     </section>:null}
-    <section className="staff-panel">
+{canManageStaff?    <section className="staff-panel">
       <div className="staff-panel-head"><div><span className="section-kicker">INVITATION QUEUE</span><h2>Pending and recent invitations</h2><p>Only verified acceptance provisions an independent administrator login.</p></div><span className="section-meta">{invitations.filter(item=>item.status==="pending").length} PENDING</span></div>
       {invitations.length===0?<div className="safety-empty">No invitations have been issued yet.</div>:<div className="staff-list">{invitations.map(item=><article className="staff-row" key={item.id}>
         <div className="staff-identity"><span className="staff-avatar">{(item.full_name||"S").slice(0,1).toUpperCase()}</span><div><strong>{item.full_name}</strong><span>{item.email}</span><code>{label(item.role_key)}</code></div></div>
@@ -83,8 +83,8 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
         {item.status==="pending"?<div className="staff-row-meta"><button className="quiet-button" type="button" disabled={busy} onClick={()=>resend(item.id)}>Resend email</button><button className="quiet-button" type="button" disabled={busy} onClick={()=>revoke(item.id)}>Revoke invite</button></div>:null}
       </article>)}</div>}
       {invitations.some(item=>item.status==="pending")?<label className="staff-revoke-reason">Reason for revoking an invitation<input value={revokeReason} onChange={event=>setRevokeReason(event.target.value)} minLength={5} maxLength={500} placeholder="Reason required before revocation"/></label>:null}
-    </section>:null}
-{canManageStaff?    <section className="staff-panel">
+    </section>:null}:null}
+    <section className="staff-panel">
       <div className="staff-panel-head"><div><span className="section-kicker">STAFF DIRECTORY</span><h2>Authorized operators</h2><p>Platform roles are stored server-side and checked on every protected backend request.</p></div><span className="section-meta">{staff.length} STAFF</span></div>
       {staff.length===0?<div className="safety-empty">No platform staff records are configured.</div>:<div className="staff-list">{staff.map(item=><article className="staff-row" key={item.user_id}>
         <div className="staff-identity"><span className="staff-avatar">{(item.name||"S").slice(0,1).toUpperCase()}</span><div><strong>{item.name||"Unnamed operator"}</strong><span>@{item.username||"unknown"}</span><code title={item.user_id}>{item.user_id}</code></div></div>
@@ -101,7 +101,7 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
         <label>Reason for change<textarea value={reason} onChange={event=>setReason(event.target.value)} required minLength={5} maxLength={500} rows={3} placeholder="Explain why this staff role is being changed."/></label>
         <button className="primary-button" type="submit" disabled={busy||userId.trim().length!==36||reason.trim().length<5}>Save staff permissions</button>
       </form>
-    </section>:null}
+    </section>
     <div className="staff-security-notes"><div><strong>Independent administrator credentials</strong><p>New invitees set their own password. Credentials are scrypt-hashed in a private database table; no Render environment edit is needed for onboarding.</p></div><div><strong>Least privilege by default</strong><p>Invitations cannot grant super administrator access. Existing super administrator changes remain restricted by the PLATFORM_ADMIN_USER_IDS allowlist. Payout review and payout execution remain separately gated by the LIVE_PAYOUT_ADMIN_USER_IDS control.</p></div><div><strong>Verification before activation</strong><p>Invitation links expire after 48 hours. The backend validates the verified email against the pending invitation before creating staff access.</p></div></div>
   </div>;
 }
