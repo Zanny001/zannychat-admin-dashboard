@@ -1,11 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 
 export default function AcceptStaffInvitationPage(){
-  const params=useSearchParams();
-  const inviteId=params.get("inviteId")||"";
+  const [inviteId,setInviteId]=useState("");
   const [accessToken,setAccessToken]=useState("");
   const [password,setPassword]=useState("");
   const [confirm,setConfirm]=useState("");
@@ -13,6 +11,7 @@ export default function AcceptStaffInvitationPage(){
   const [ready,setReady]=useState(false);
   const [message,setMessage]=useState<{kind:"success"|"error";text:string}|null>(null);
   useEffect(()=>{
+    setInviteId(new URLSearchParams(window.location.search).get("inviteId")||"");
     const hash=window.location.hash.startsWith("#")?window.location.hash.slice(1):"";
     const values=new URLSearchParams(hash);
     const token=values.get("access_token")||"";
