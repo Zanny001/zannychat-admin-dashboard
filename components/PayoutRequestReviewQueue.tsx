@@ -56,9 +56,11 @@ export function PayoutRequestReviewQueue({ payouts, available }: { payouts: Payo
         kind: "success",
         text: decision === "reject"
           ? "Withdrawal rejected. Its reservation has been released and the decision audited."
-          : payload?.payout?.reconciliationPending
-            ? "Withdrawal approved. ZannyPay confirmation is pending reconciliation."
-            : "Withdrawal approved and submitted to ZannyPay.",
+          : payload?.payout?.submissionBlocked
+            ? "Withdrawal approved, but ZannyPay is not enabled. No transfer was submitted; the payout remains held safely."
+            : payload?.payout?.reconciliationPending
+              ? "Withdrawal approved. ZannyPay confirmation is pending reconciliation."
+              : "Withdrawal approved and submitted to ZannyPay.",
       });
       router.refresh();
     } catch (error) {
