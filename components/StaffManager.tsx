@@ -5,7 +5,7 @@ type Staff={user_id:string;name:string|null;username:string|null;role_key:string
 type Invitation={id:string;email:string;full_name:string;role_key:string;reason:string;expires_at:string;status:"pending"|"accepted"|"revoked"|"expired";created_at:string};
 const roles=[["platform_operator","Platform operations"],["trust_safety","Trust & Safety"],["creator_operations","Creator operations"],["finance_analyst","Finance analyst"],["payout_reviewer","Payout reviewer"],["support_agent","Support agent"],["content_moderator","Content moderator"],["security_admin","Security administrator"]];
 const label=(key:string)=>roles.find(([value])=>value===key)?.[1]||key;
-export function StaffManager({staff,invitations}:{staff:Staff[];invitations:Invitation[]}){
+export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];invitations:Invitation[];canManageStaff:boolean}){
   const router=useRouter();
   const [userId,setUserId]=useState("");
   const [roleKey,setRoleKey]=useState("support_agent");
@@ -64,7 +64,7 @@ export function StaffManager({staff,invitations}:{staff:Staff[];invitations:Invi
   }
   return <div className="staff-manager">
     {message?<div className={"safety-flash "+message.kind} role="status">{message.text}</div>:null}
-    <section className="staff-panel staff-editor">
+{canManageStaff?    <section className="staff-panel staff-editor">
       <div><span className="section-kicker">NEW STAFF ONBOARDING</span><h2>Invite a team member</h2><p>Invite by email, even when the person has never registered with ZannyChat. Their staff access remains pending until email verification and password setup are complete.</p></div>
       <form onSubmit={invite} className="staff-form">
         <label>Staff email address<input type="email" value={email} onChange={event=>setEmail(event.target.value)} required maxLength={254} autoComplete="email" placeholder="colleague@example.com"/></label>
@@ -74,8 +74,8 @@ export function StaffManager({staff,invitations}:{staff:Staff[];invitations:Invi
         <button className="primary-button" type="submit" disabled={busy||!email.trim()||fullName.trim().length<1||inviteReason.trim().length<5}>{busy?"Processing…":"Create staff invitation"}</button>
         <span className="form-hint">Invitation expires after 48 hours. Super administrator access cannot be granted through invitations.</span>
       </form>
-    </section>
-    <section className="staff-panel">
+    </section>:null}
+{canManageStaff?    <section className="staff-panel">
       <div className="staff-panel-head"><div><span className="section-kicker">INVITATION QUEUE</span><h2>Pending and recent invitations</h2><p>Only verified acceptance provisions an independent administrator login.</p></div><span className="section-meta">{invitations.filter(item=>item.status==="pending").length} PENDING</span></div>
       {invitations.length===0?<div className="safety-empty">No invitations have been issued yet.</div>:<div className="staff-list">{invitations.map(item=><article className="staff-row" key={item.id}>
         <div className="staff-identity"><span className="staff-avatar">{(item.full_name||"S").slice(0,1).toUpperCase()}</span><div><strong>{item.full_name}</strong><span>{item.email}</span><code>{label(item.role_key)}</code></div></div>
@@ -83,16 +83,16 @@ export function StaffManager({staff,invitations}:{staff:Staff[];invitations:Invi
         {item.status==="pending"?<div className="staff-row-meta"><button className="quiet-button" type="button" disabled={busy} onClick={()=>resend(item.id)}>Resend email</button><button className="quiet-button" type="button" disabled={busy} onClick={()=>revoke(item.id)}>Revoke invite</button></div>:null}
       </article>)}</div>}
       {invitations.some(item=>item.status==="pending")?<label className="staff-revoke-reason">Reason for revoking an invitation<input value={revokeReason} onChange={event=>setRevokeReason(event.target.value)} minLength={5} maxLength={500} placeholder="Reason required before revocation"/></label>:null}
-    </section>
+    </section>:null}
     <section className="staff-panel">
       <div className="staff-panel-head"><div><span className="section-kicker">STAFF DIRECTORY</span><h2>Authorized operators</h2><p>Platform roles are stored server-side and checked on every protected backend request.</p></div><span className="section-meta">{staff.length} STAFF</span></div>
       {staff.length===0?<div className="safety-empty">No platform staff records are configured.</div>:<div className="staff-list">{staff.map(item=><article className="staff-row" key={item.user_id}>
         <div className="staff-identity"><span className="staff-avatar">{(item.name||"S").slice(0,1).toUpperCase()}</span><div><strong>{item.name||"Unnamed operator"}</strong><span>@{item.username||"unknown"}</span><code title={item.user_id}>{item.user_id}</code></div></div>
         <div className="staff-role-cell"><strong>{item.role_key==="super_admin"?"Super administrator":label(item.role_key)}</strong><span className={item.enabled?"staff-enabled":"staff-disabled"}>{item.enabled?"ACTIVE":"DISABLED"}</span></div>
-        <div className="staff-row-meta"><span>Updated {new Date(item.updated_at).toLocaleDateString("en-NG",{dateStyle:"medium"})}</span><button className="quiet-button" type="button" onClick={()=>edit(item)}>Manage role</button></div>
+        <div className="staff-row-meta"><span>Updated {new Date(item.updated_at).toLocaleDateString("en-NG",{dateStyle:"medium"})}</span>{canManageStaff?<button className="quiet-button" type="button" onClick={()=>edit(item)}>Manage role</button>:null}</div>
       </article>)}</div>}
     </section>
-    <section className="staff-panel staff-editor">
+{canManageStaff?    <section className="staff-panel staff-editor">
       <div><span className="section-kicker">ROLE GOVERNANCE</span><h2>Update existing staff permissions</h2><p>Select an existing operator to change their role or enabled status. Changes require a reason and are audited.</p></div>
       <form onSubmit={save} className="staff-form">
         <label>Selected staff UUID<input value={userId} onChange={event=>setUserId(event.target.value)} required pattern="[0-9a-fA-F-]{36}" placeholder="Choose Manage role above"/></label>
@@ -101,7 +101,7 @@ export function StaffManager({staff,invitations}:{staff:Staff[];invitations:Invi
         <label>Reason for change<textarea value={reason} onChange={event=>setReason(event.target.value)} required minLength={5} maxLength={500} rows={3} placeholder="Explain why this staff role is being changed."/></label>
         <button className="primary-button" type="submit" disabled={busy||userId.trim().length!==36||reason.trim().length<5}>Save staff permissions</button>
       </form>
-    </section>
+    </section>:null}
     <div className="staff-security-notes"><div><strong>Independent administrator credentials</strong><p>New invitees set their own password. Credentials are scrypt-hashed in a private database table; no Render environment edit is needed for onboarding.</p></div><div><strong>Least privilege by default</strong><p>Invitations cannot grant super administrator access. Existing super administrator changes remain restricted by the PLATFORM_ADMIN_USER_IDS allowlist. Payout review and payout execution remain separately gated by the LIVE_PAYOUT_ADMIN_USER_IDS control.</p></div><div><strong>Verification before activation</strong><p>Invitation links expire after 48 hours. The backend validates the verified email against the pending invitation before creating staff access.</p></div></div>
   </div>;
 }
