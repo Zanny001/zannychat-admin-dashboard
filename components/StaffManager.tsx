@@ -40,6 +40,17 @@ export function StaffManager({staff,invitations}:{staff:Staff[];invitations:Invi
     }catch(error){setMessage({kind:"error",text:error instanceof Error?error.message:"Staff role update failed."});}
     finally{setBusy(false);}
   }
+  async function resend(id:string){
+    setBusy(true);setMessage(null);
+    try{
+      const response=await fetch("/api/platform-admin/staff-invitations/"+encodeURIComponent(id)+"/resend",{method:"POST"});
+      const payload=await response.json().catch(()=>({error:"The server returned an unreadable response."}));
+      if(!response.ok)throw new Error(payload.error||"Invitation email could not be resent.");
+      setMessage({kind:"success",text:"A fresh verification email has been sent. The original invitation expiry still applies."});
+      router.refresh();
+    }catch(error){setMessage({kind:"error",text:error instanceof Error?error.message:"Invitation email could not be resent."});}
+    finally{setBusy(false);}
+  }
   async function revoke(id:string){
     if(revokeReason.trim().length<5){setMessage({kind:"error",text:"Enter a reason of at least 5 characters before revoking an invitation."});return;}
     setBusy(true);setMessage(null);
@@ -69,7 +80,7 @@ export function StaffManager({staff,invitations}:{staff:Staff[];invitations:Invi
       {invitations.length===0?<div className="safety-empty">No invitations have been issued yet.</div>:<div className="staff-list">{invitations.map(item=><article className="staff-row" key={item.id}>
         <div className="staff-identity"><span className="staff-avatar">{(item.full_name||"S").slice(0,1).toUpperCase()}</span><div><strong>{item.full_name}</strong><span>{item.email}</span><code>{label(item.role_key)}</code></div></div>
         <div className="staff-role-cell"><strong>{item.status.toUpperCase()}</strong><span>{item.status==="pending"?"Expires "+new Date(item.expires_at).toLocaleString("en-NG"):"Created "+new Date(item.created_at).toLocaleDateString("en-NG")}</span></div>
-        {item.status==="pending"?<div className="staff-row-meta"><button className="quiet-button" type="button" disabled={busy} onClick={()=>revoke(item.id)}>Revoke invite</button></div>:null}
+        {item.status==="pending"?<div className="staff-row-meta"><button className="quiet-button" type="button" disabled={busy} onClick={()=>resend(item.id)}>Resend email</button><button className="quiet-button" type="button" disabled={busy} onClick={()=>revoke(item.id)}>Revoke invite</button></div>:null}
       </article>)}</div>}
       {invitations.some(item=>item.status==="pending")?<label className="staff-revoke-reason">Reason for revoking an invitation<input value={revokeReason} onChange={event=>setRevokeReason(event.target.value)} minLength={5} maxLength={500} placeholder="Reason required before revocation"/></label>:null}
     </section>
