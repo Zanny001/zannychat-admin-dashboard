@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 type Staff={user_id:string;name:string|null;username:string|null;role_key:string;enabled:boolean;reason:string;created_at:string;updated_at:string};
-type Invitation={id:string;email:string;full_name:string;role_key:string;reason:string;expires_at:string;status:"pending"|"accepted"|"revoked"|"expired";created_at:string};
+type Invitation={id:string;email:string;full_name:string;role_key:string;reason:string;expires_at:string;status:"pending"|"accepted"|"revoked"|"expired"|"declined";created_at:string;recipient_user_id:string|null;declined_at:string|null};
 const roles=[["platform_operator","Platform operations"],["trust_safety","Trust & Safety"],["creator_operations","Creator operations"],["finance_analyst","Finance analyst"],["payout_reviewer","Payout reviewer"],["support_agent","Support agent"],["content_moderator","Content moderator"],["security_admin","Security administrator"]];
 const label=(key:string)=>roles.find(([value])=>value===key)?.[1]||key;
 export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];invitations:Invitation[];canManageStaff:boolean}){
@@ -46,7 +46,7 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
       const response=await fetch("/api/platform-admin/staff-invitations/"+encodeURIComponent(id)+"/resend",{method:"POST"});
       const payload=await response.json().catch(()=>({error:"The server returned an unreadable response."}));
       if(!response.ok)throw new Error(payload.error||"Invitation email could not be resent.");
-      setMessage({kind:"success",text:"A fresh verification email has been sent. The original invitation expiry still applies."});
+      setMessage({kind:"success",text:payload.delivery==="in_app"?"The in-app invitation is still available in the member’s Crown Access inbox.":"A fresh verification email has been sent. The original invitation expiry still applies."});
       router.refresh();
     }catch(error){setMessage({kind:"error",text:error instanceof Error?error.message:"Invitation email could not be resent."});}
     finally{setBusy(false);}
@@ -80,7 +80,7 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
       {invitations.length===0?<div className="safety-empty">No invitations have been issued yet.</div>:<div className="staff-list">{invitations.map(item=><article className="staff-row" key={item.id}>
         <div className="staff-identity"><span className="staff-avatar">{(item.full_name||"S").slice(0,1).toUpperCase()}</span><div><strong>{item.full_name}</strong><span>{item.email}</span><code>{label(item.role_key)}</code></div></div>
         <div className="staff-role-cell"><strong>{item.status.toUpperCase()}</strong><span>{item.status==="pending"?"Expires "+new Date(item.expires_at).toLocaleString("en-NG"):"Created "+new Date(item.created_at).toLocaleDateString("en-NG")}</span></div>
-        {item.status==="pending"?<div className="staff-row-meta"><button className="quiet-button" type="button" disabled={busy} onClick={()=>resend(item.id)}>Resend invitation email</button><button className="quiet-button" type="button" disabled={busy} onClick={()=>revoke(item.id)}>Revoke invite</button></div>:null}
+        {item.status==="pending"?<div className="staff-row-meta"><button className="quiet-button" type="button" disabled={busy} onClick={()=>resend(item.id)}>{item.recipient_user_id?"Refresh in-app invitation":"Resend verification email"}</button><button className="quiet-button" type="button" disabled={busy} onClick={()=>revoke(item.id)}>Revoke invite</button></div>:null}
       </article>)}</div>}
       {invitations.some(item=>item.status==="pending")?<label className="staff-revoke-reason">Reason for revoking an invitation<input value={revokeReason} onChange={event=>setRevokeReason(event.target.value)} minLength={5} maxLength={500} placeholder="Reason required before revocation"/></label>:null}
     </section>:null}
@@ -102,6 +102,6 @@ export function StaffManager({staff,invitations,canManageStaff}:{staff:Staff[];i
         <button className="primary-button" type="submit" disabled={busy||userId.trim().length!==36||reason.trim().length<5}>Save staff permissions</button>
       </form>
     </section>:null}
-    <div className="staff-security-notes"><div><strong>Independent administrator credentials</strong><p>New invitees set their own password. Credentials are scrypt-hashed in a private database table; no Render environment edit is needed for onboarding.</p></div><div><strong>Least privilege by default</strong><p>Invitations cannot grant super administrator access. Existing super administrator changes remain restricted by the PLATFORM_ADMIN_USER_IDS allowlist. Payout review and payout execution remain separately gated by the LIVE_PAYOUT_ADMIN_USER_IDS control.</p></div><div><strong>Verification before activation</strong><p>Invitation links expire after 48 hours. The backend validates the verified email against the pending invitation before creating staff access.</p></div></div>
+    <div className="staff-security-notes"><div><strong>Independent administrator credentials</strong><p>New invitees set their own password. Credentials are scrypt-hashed in a private database table; no Render environment edit is needed for onboarding.</p></div><div><strong>Least privilege by default</strong><p>Invitations cannot grant super administrator access. Existing super administrator changes remain restricted by the PLATFORM_ADMIN_USER_IDS allowlist. Payout review and payout execution remain separately gated by the LIVE_PAYOUT_ADMIN_USER_IDS control.</p></div><div><strong>Verification before activation</strong><p>Invitations expire after 48 hours. Existing members are bound to their verified account ID; email-link invitees must verify the matching address before staff access is created.</p></div></div>
   </div>;
 }
