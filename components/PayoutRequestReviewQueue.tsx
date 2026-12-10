@@ -95,9 +95,9 @@ export function PayoutRequestReviewQueue({ payouts, available }: { payouts: Payo
         </div>
         <form className="content-report-form" onSubmit={(event) => { event.preventDefault(); void decide(payout, "approve"); }}>
           <label>Audited decision reason<textarea value={reasons[payout.id] || ""} onChange={(event) => setReasons((current) => ({ ...current, [payout.id]: event.target.value }))} maxLength={500} minLength={10} rows={3} placeholder="Record the evidence and control checks supporting this decision." required /></label>
-          <div className="review-actions">
-            <button className="quiet-button" type="button" disabled={busy === payout.id || (reasons[payout.id] || "").trim().length < 10} onClick={() => void decide(payout, "reject")}>{busy === payout.id ? "Saving audited decision…" : "Reject & release reservation"}</button>
-            <button className="primary-button" type="submit" disabled={busy === payout.id || (reasons[payout.id] || "").trim().length < 10}>{busy === payout.id ? "Submitting…" : "Approve & submit to ZannyPay"}</button>
+          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+            <button className="quiet-button" style={{ flex: 1 }} type="button" disabled={busy === payout.id || (reasons[payout.id] || "").trim().length < 10} onClick={() => void decide(payout, "reject")}>{busy === payout.id ? "Saving audited decision…" : "Reject & release reservation"}</button>
+            <button className="primary-button" style={{ flex: 1 }} type="submit" disabled={busy === payout.id || (reasons[payout.id] || "").trim().length < 10}>{busy === payout.id ? "Submitting…" : "Approve & submit to ZannyPay"}</button>
           </div>
           <p className="form-hint">The system prevents self-review, duplicate decisions and direct wallet transfers. Every decision is recorded in an append-only audit.</p>
         </form>
