@@ -1,24 +1,24 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 
 export default function AcceptStaffInvitationPage(){
-  const [inviteId,setInviteId]=useState("");
-  const [accessToken,setAccessToken]=useState("");
+  const locationSnapshot=useSyncExternalStore(
+    (notify)=>{window.addEventListener("hashchange",notify);return ()=>window.removeEventListener("hashchange",notify);},
+    ()=>window.location.search+"|"+window.location.hash,
+    ()=>""
+  );
+  const [search,hash]=locationSnapshot.split("|");
+  const inviteId=new URLSearchParams(search||"").get("inviteId")||"";
+  const accessToken=new URLSearchParams((hash||"").replace(/^#/,"")).get("access_token")||"";
+  const ready=locationSnapshot!=="";
   const [password,setPassword]=useState("");
   const [confirm,setConfirm]=useState("");
   const [busy,setBusy]=useState(false);
-  const [ready,setReady]=useState(false);
   const [message,setMessage]=useState<{kind:"success"|"error";text:string}|null>(null);
   useEffect(()=>{
-    setInviteId(new URLSearchParams(window.location.search).get("inviteId")||"");
-    const hash=window.location.hash.startsWith("#")?window.location.hash.slice(1):"";
-    const values=new URLSearchParams(hash);
-    const token=values.get("access_token")||"";
-    setAccessToken(token);
-    setReady(true);
-    if(token) window.history.replaceState(null,"",window.location.pathname+window.location.search);
-  },[]);
+    if(accessToken) window.history.replaceState(null,"",window.location.pathname+window.location.search);
+  },[accessToken]);
   async function submit(event:React.FormEvent<HTMLFormElement>){
     event.preventDefault();setMessage(null);
     if(password.length<16){setMessage({kind:"error",text:"Use at least 16 characters for your administrator password."});return;}
