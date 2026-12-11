@@ -5,7 +5,7 @@ import { readBackendJson } from "@/lib/backend/read";
 import { AdminShell } from "@/components/AdminShell";
 import { SafetyCaseConsole } from "@/components/SafetyCaseConsole";
 
-type Report = { report_id: string; reporter_id: string; reporter_name: string | null; reporter_username: string | null; reported_user_id: string; reported_name: string | null; reported_username: string | null; reason: string; created_at: string; case_id: string | null; case_status: string | null; case_severity: string | null };
+type Report = { report_id: string; reporter_id: string; reporter_name: string | null; reporter_username: string | null; reported_user_id: string; reported_name: string | null; reported_username: string | null; reason: string; created_at: string; case_id: string | null; case_status: string | null; case_severity: string | null; status_id?: string | null; status_text?: string | null; status_media_kind?: string | null; status_created_at?: string | null; status_expires_at?: string | null };
 type SafetyCase = { case_id: string; report_id: string; status: string; severity: string; category: string; assigned_to: string | null; created_at: string; updated_at: string; reporter_name: string | null; reporter_username: string | null; reported_name: string | null; reported_username: string | null; report_reason: string };
 type ReportsResponse = { reports?: Report[] };
 type CasesResponse = { cases?: SafetyCase[] };
