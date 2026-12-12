@@ -29,7 +29,7 @@ const decisions = [
   { key: "rejected", label: "Reject application" },
 ] as const;
 
-export function VerificationQueue() {
+export function VerificationQueue({ canReview = false }: { canReview?: boolean }) {
   const [status, setStatus] = useState("submitted");
   const [applications, setApplications] = useState<Application[]>([]);
   const [selected, setSelected] = useState<Application | null>(null);
@@ -113,11 +113,11 @@ export function VerificationQueue() {
           <div className="verification-evidence"><div className="verification-section-head"><div><span className="section-kicker">PRIVATE EVIDENCE</span><h3>Supporting documents</h3></div><span>{evidence.length} files</span></div>
             {evidence.length ? evidence.map((file) => <div className="verification-file" key={file.evidenceId}><span className="verification-file-icon">▤</span><div><strong>{file.kind.replaceAll("_", " ")}</strong><small>{file.mimeType} · {formatSize(file.byteSize)}</small></div>{file.signedUrl ? <a href={file.signedUrl} target="_blank" rel="noreferrer">Open securely ↗</a> : <span>Unavailable</span>}</div>) : <p className="form-hint">No evidence was returned. Confirm the application record before deciding.</p>}
           </div>
-          {selected.status !== "approved" && selected.status !== "rejected" ? <div className="verification-review">
+          {canReview && selected.status !== "approved" && selected.status !== "rejected" ? <div className="verification-review">
             <label htmlFor="verification-reason">Review reason (required)</label><textarea id="verification-reason" value={reason} onChange={(e) => setReason(e.target.value)} minLength={5} maxLength={500} placeholder="Record the reason for this decision…" />
             <label htmlFor="verification-notes">Applicant-facing notes (optional)</label><textarea id="verification-notes" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={2000} placeholder="Guidance shown to the applicant when more information is needed…" />
             <div className="verification-actions">{decisions.map((decision) => <button key={decision.key} className={decision.key === "approved" ? "primary-button" : decision.key === "rejected" ? "danger-button" : "quiet-button"} disabled={busy || reason.trim().length < 5} onClick={() => void review(decision.key)}>{busy ? "Saving…" : decision.label}</button>)}</div>
-          </div> : <p className="form-hint">This application has a final decision. A new review requires a separate application.</p>}
+          </div> : <p className="form-hint">{canReview ? "This application has a final decision. A new review requires a separate application." : "Read-only access: you can inspect the application but cannot change its review state."}</p>}
         </> : <div className="people-empty compact"><h3>Select an application.</h3><p>Applicant details and private evidence will appear here.</p></div>}
       </section>
     </div>
