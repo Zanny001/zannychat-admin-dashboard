@@ -19,6 +19,6 @@ export default async function CreatorVerificationPage() {
       <div className="people-seal"><span>♛</span><small>TRUSTED<br/>PUBLISHERS</small></div>
     </div>
     <div className="verification-guardrail"><strong>Evidence handling</strong><span>Documents are stored in a private bucket. Reviewer links expire after five minutes. Every review decision is written to the platform audit trail.</span></div>
-    <VerificationQueue />
+    <VerificationQueue canReview={context.permissions.includes("creator.verification.review")} />
   </AdminShell>;
 }
