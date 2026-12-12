@@ -54,7 +54,7 @@ export function VerificationQueue() {
     finally { setLoading(false); }
   }, [status]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load); }, [load]);
 
   useEffect(() => {
     let active = true;
