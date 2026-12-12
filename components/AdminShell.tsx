@@ -4,7 +4,7 @@ import { SignOutButton } from "@/components/SignOutButton";
 const groups = [
   { label: "COMMAND", items: [{ href: "/", icon: "⌂", label: "Overview" }] },
   { label: "INTELLIGENCE", items: [{ href: "/analytics", icon: "⌗", label: "Platform analytics" }] },
-  { label: "PEOPLE", items: [{ href: "/people", icon: "♙", label: "People directory" }, { href: "/creators", icon: "✧", label: "Creator operations" }] },
+  { label: "PEOPLE", items: [{ href: "/people", icon: "♙", label: "People directory" }, { href: "/creators", icon: "✧", label: "Creator operations" }, { href: "/creators/verification", icon: "♛", label: "Publisher verification" }] },
   { label: "TRUST & SAFETY", items: [{ href: "/safety", icon: "◇", label: "Safety operations" }] },
   { label: "CONTENT & COMMUNITY", items: [{ href: "/content", icon: "▣", label: "Channels & content" }] },
   { label: "CALLS & REALTIME", items: [{ href: "/calls-operations", icon: "◌", label: "Calls & realtime" }] },
@@ -23,6 +23,7 @@ const permissionByHref: Record<string, string> = {
   "/analytics": "platform.analytics.read",
   "/people": "people.read",
   "/creators": "creators.read",
+  "/creators/verification": "creator.verification.read",
   "/safety": "safety.read",
   "/content": "content.read",
   "/platform-health": "platform.health.read",
