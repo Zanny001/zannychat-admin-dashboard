@@ -29,7 +29,7 @@ export default async function CreatorsPage({ searchParams }: { searchParams: Pro
   return <AdminShell email={context.user.email} permissions={context.permissions} active="/creators" breadcrumb="Creator operations">
     <div className="people-heading">
       <div><div className="eyebrow"><span className="eyebrow-line" /> CREATOR INTELLIGENCE</div><h1>Creator <em>operations.</em></h1><p className="hero-copy">A verified view of creators identified by LIVE activity, earnings ledger records or reviewed tier assignments.</p></div>
-      <div className="people-seal"><span>✧</span><small>CREATOR<br/>OVERSIGHT</small></div>
+      <div className="people-seal"><span>✧</span><small>CREATOR<br/>OVERSIGHT</small></div><Link className="primary-button link-button" href="/creators/verification">Review publisher applications</Link>
     </div>
     <section className="people-search-panel">
       <div><span className="section-kicker">CREATOR LOOKUP</span><h2>Find a creator</h2><p>Results include profile identity, LIVE stream activity and assigned creator tier. Earnings and payout details remain in their separately permissioned finance modules.</p></div>
