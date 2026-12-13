@@ -15,6 +15,8 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - name: Enforce moderate dependency audit
+        run: npm audit --audit-level=moderate
       - run: npm audit --audit-level=high
       - run: npm run typecheck
       - run: npm run lint
